@@ -33,3 +33,21 @@ ENV/
 
 # Docker
 .docker/
+
+# Backend-specific output
+out
+*.tgz
+
+# Code coverage
+coverage
+*.lcov
+
+# Backend logs
+logs
+*.log
+report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+
+# Backend caches
+.eslintcache
+.cache/
+*.tsbuildinfo
