@@ -1,0 +1,8 @@
+stages:
+  - test
+
+hello:
+  stage: test
+  script:
+    - echo "Runner funkar"
+
