@@ -17,6 +17,8 @@ function validateConfig() {
 }
 
 async function registerPlugins(clientOrigin: string) {
+  // TODO: Review CORS and helmet settings for deployment compatibility.
+
   await fastifyServer.register(fastifyCors, {
     origin: clientOrigin,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
