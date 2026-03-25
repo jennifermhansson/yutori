@@ -1,6 +1,7 @@
 services:
   backend:
     build: backend
+    command: bun run --hot src/index.ts
     ports:
       - 3000:3000
     env_file:
