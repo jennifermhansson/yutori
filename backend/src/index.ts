@@ -1,8 +1,9 @@
 import { fastify, type FastifyInstance } from "fastify";
 import fastifyCors from "@fastify/cors";
 import fastifyHelmet from "@fastify/helmet";
-import db from "./src/db";
-import userRoutes from "./src/modules/users/route";
+import db from "./db";
+import userRoutes from "./modules/users/route";
+import { fastifyErrorHandler } from "./errors/fastifyErrorHandler";
 
 const fastifyServer: FastifyInstance = fastify({ logger: true });
 
@@ -16,9 +17,8 @@ function validateConfig() {
   return clientOrigin;
 }
 
+// TODO: Review CORS and helmet settings for deployment compatibility.
 async function registerPlugins(clientOrigin: string) {
-  // TODO: Review CORS and helmet settings for deployment compatibility.
-
   await fastifyServer.register(fastifyCors, {
     origin: clientOrigin,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
@@ -39,9 +39,7 @@ async function checkDatabase() {
   }
 }
 
-fastifyServer.setErrorHandler((error: unknown, request, reply): void => {
-  // TODO: set up error handler
-});
+fastifyServer.setErrorHandler(fastifyErrorHandler);
 
 async function start(): Promise<void> {
   const clientOrigin = validateConfig();
