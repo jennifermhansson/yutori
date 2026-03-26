@@ -1,15 +1,9 @@
 # 14-olives
-
 Välkomna till projektet! 
 Andryan, Anna, Christoffer, Jennifer, Juri, Leo, Moises, Philip, Viktor
 
-## GitHub vs GitLab
-
-Den stora skillnaden är att en Pull Request i GitHub heter Merge Request i GitLab.
-GitHub Actions motsvaras av GitLab CI/CD (hanteras av Viktor/DevOps).
-
+## Komma igång
 ### 1. Klona repot
-
 Klona repot med SSH eller HTTPS
 
 Obs! SSH kräver att du har lagt till en ssh-nyckel i ditt GitLabskonto.
@@ -25,39 +19,83 @@ git clone https://git.chas-lab.dev/chas-challenge-2026/grupp-14/14-olives.git
 cd 14-olives 
 ```
 
-### 2. Skapa ny feature-branch
+### 2. Installera Docker (Obligatoriskt!)
+##### Windows/MacOS 
+Ladda ner [Docker Desktop](https://docs.docker.com/desktop/) och följ instruktionerna.
 
-Innan du börjar koda se till att du har den senaste versionen av main. 
-Gå aldrig direkt mot main!
+##### Linux 
+Installera [Docker Engine](https://docs.docker.com/engine/).
 
+### 3. Starta utvecklingsmiljön 
 ```bash
-# 1. Gå till main
-git checkout main 
-
-# 2. Hämta senaste ändringar
-git pull origin main
-
-# 3. Skapa din nya feature-branch
-git branch [namn på branch/feature]
-git checkout [namn på branch/feature]
-
-Alternativt
-
-git checkout -b [namn på branch/feature]
+cp .env.example .env
+docker compose up
 ```
 
-### Pusha din kod 
+- Backend: http://localhost:3000
+- PostgreSQL: localhost:5432
 
+### 4. Stoppa utvecklingsmiljön
+```bash
+docker compose down
+```
+
+### 5. Rensa allt (tar bort databasdata)
+```bash
+docker compose down -v
+```
+
+## Arbetsflöde
+### Branch-namngivning
+feature/kort-beskrivning - ny funktionalitet
+fix/kort-beskrivning - buggfix
+chore/kort-beskrivning - underhåll
+docs/kort-beskrivning - dokumentation
+
+Exempel: feature/user-auth, fix/login-crash
+
+### Commit-meddelanden
+feat: ny funktionalitet
+fix: buggfix
+chore: underhåll
+docs: dokumentation
+
+Exempel: git commit -m "feat: add user authentication"
+
+### 1. Skapa ny branch
+Innan du börjar koda se till att du har den senaste versionen av main. 
+
+1. Gå till main
+```bash
+git checkout main 
+```
+2. Hämta senaste ändringar
+```bash
+git pull origin main
+```
+3. Skapa din nya branch
+```bash
+git branch <namn-på-branch>
+git checkout <namn-på-branch>
+```
+3. (Alternativt)
+```bash
+git checkout -b <namn-på-branch>
+```
+
+### 2. Skriva kod 
+Redigera filer i din editor. Ändringar syns direkt via hot reload.
+
+### 3. Pusha din kod 
 När du är klar med dina ändringar eller vill ha feedback:
 
 ```bash
 git add .
 git commit -m "Kort beskrivning"
-git push -u origin [namn på branch/feature]
+git push -u origin <namn-på-branch>
 ```
 
-### Skapa Merge Request
-
+### 4. Skapa Merge Request
 1. Gå till webbsidan https://git.chas-lab.dev/chas-challenge-2026/grupp-14/14-olives
 2. Klicka på knappen "Merge Request"
 3. Välj en teammedlem som "Reviewer"
