@@ -21,17 +21,23 @@ cd 14-olives
 
 ### 2. Installera Docker (Obligatoriskt!)
 ##### Windows/MacOS 
-Ladda ner [Docker Desktop](https://docs.docker.com/desktop/) och följ instruktionerna.
+- Ladda ner [Docker Desktop](https://docs.docker.com/desktop/) och följ instruktionerna.
 
 ##### Linux 
-Installera [Docker Engine](https://docs.docker.com/engine/).
+- Installera [Docker Engine](https://docs.docker.com/engine/).
 
 ### 3. Starta utvecklingsmiljön 
 ```bash
 cp .env.example .env
 docker compose up
 ```
-
+Kör med flaggan '-d' för att starta i bakgrunden:
+```bash
+docker compose up -d
+docker compose logs -f backend  # se alla loggar
+docker compose logs -f backend  # se loggar för backend
+docker compose logs -f db       # se loggar för databas
+```
 - Backend: http://localhost:3000
 - PostgreSQL: localhost:5432
 
