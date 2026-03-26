@@ -53,20 +53,20 @@ docker compose down -v
 
 ## Arbetsflöde
 ### Branch-namngivning
-feature/kort-beskrivning - ny funktionalitet
-fix/kort-beskrivning - buggfix
-chore/kort-beskrivning - underhåll
-docs/kort-beskrivning - dokumentation
+- feature/kort-beskrivning - ny funktionalitet
+- fix/kort-beskrivning - buggfix
+- chore/kort-beskrivning - underhåll
+- docs/kort-beskrivning - dokumentation
 
-Exempel: feature/user-auth, fix/login-crash
+- Exempel: feature/user-auth, fix/login-crash
 
 ### Commit-meddelanden
-feat: ny funktionalitet
-fix: buggfix
-chore: underhåll
-docs: dokumentation
+- feat: ny funktionalitet
+- fix: buggfix
+- chore: underhåll
+- docs: dokumentation
 
-Exempel: git commit -m "feat: add user authentication"
+- Exempel: git commit -m "feat: add user authentication"
 
 ### 1. Skapa ny branch
 Innan du börjar koda se till att du har den senaste versionen av main. 
