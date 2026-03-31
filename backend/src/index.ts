@@ -49,10 +49,12 @@ async function start(): Promise<void> {
   await fastifyServer.register(userRoutes);
 
   try {
+    const port = Number(Bun.env.PORT) || 3000;
+
     await fastifyServer.listen({
       // NOTE: For development only
       host: "0.0.0.0",
-      port: 3000,
+      port: port,
     });
   } catch (error) {
     fastifyServer.log.error(error);
