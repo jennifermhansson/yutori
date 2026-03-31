@@ -34,12 +34,14 @@ docker compose up
 Kör med flaggan '-d' för att starta i bakgrunden:
 ```bash
 docker compose up -d
-docker compose logs -f backend  # se alla loggar
+docker compose logs -f          # se alla loggar
 docker compose logs -f backend  # se loggar för backend
 docker compose logs -f db       # se loggar för databas
+docker compose logs -f frontend # se loggar för frontend
 ```
-- Backend: http://localhost:3000
-- PostgreSQL: localhost:5432
+- Backend:      http://localhost:3000
+- Frontend:     http://localhost:5173
+- PostgreSQL:   localhost:5432
 
 ### 4. Stoppa utvecklingsmiljön
 ```bash
@@ -49,6 +51,12 @@ docker compose down
 ### 5. Rensa allt (tar bort databasdata)
 ```bash
 docker compose down -v
+```
+
+### 6. Om Dockerfile eller docker-compose ändrats
+När någon av dessa filer ändrats så kör följande:
+```bash
+docker compose up --build
 ```
 
 ## Arbetsflöde
