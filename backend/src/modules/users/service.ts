@@ -3,6 +3,7 @@ import type { User, UserPayload, UserPublic } from "./types";
 import * as repository from "./repository";
 import UserMapper from "./mapper";
 import type { NormalizedAuth0Claims } from "./auth0Claims";
+import { assertNonEmptyString } from "../../utils/typeGuards";
 
 export async function createOrLoginUser(
   claims: NormalizedAuth0Claims,
@@ -13,10 +14,13 @@ export async function createOrLoginUser(
     return { user: UserMapper.toPublic(existingUser), isNew: false };
   }
 
+  const emailPrefix = claims.email.split("@")[0];
+  assertNonEmptyString(emailPrefix);
+
   const payload: UserPayload = {
     id: crypto.randomUUID(),
     auth0Sub: claims.sub,
-    username: claims.nickname ?? claims.email,
+    username: claims.nickname ?? emailPrefix,
     email: claims.email,
   };
 
