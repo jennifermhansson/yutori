@@ -1,16 +1,7 @@
 import type { FastifySchema } from "fastify";
 
 export const createUserSchema: FastifySchema = {
-  body: {
-    type: "object",
-    required: ["username", "email"],
-    properties: {
-      username: { type: "string", minLength: 1, maxLength: 30 },
-      email: { type: "string", format: "email" },
-      auth0Sub: { type: "string" },
-    },
-    additionalProperties: false,
-  },
+  // Request body is intentionally unused for login; Auth0 token claims are source of truth.
 };
 
 export const getUserByIdSchema: FastifySchema = {

@@ -1,12 +1,14 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
 import type { UserCreateRequest } from "./types";
 import * as service from "./service";
+import { requireAuthClaims } from "../../auth/attachNormalizedClaims";
 
 export async function createOrLoginUser(
-  request: FastifyRequest<{ Body: UserCreateRequest }>,
+  request: FastifyRequest,
   reply: FastifyReply,
 ): Promise<void> {
-  const { user, isNew } = await service.createOrLoginUser(request.body);
+  const claims = requireAuthClaims(request);
+  const { user, isNew } = await service.createOrLoginUser(claims);
 
   reply.status(isNew ? 201 : 200).send(user);
 }

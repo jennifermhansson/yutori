@@ -1,27 +1,55 @@
 import { fastify, type FastifyInstance } from "fastify";
 import fastifyCors from "@fastify/cors";
 import fastifyHelmet from "@fastify/helmet";
+import fastifyAuth0Api from "@auth0/auth0-fastify-api";
 import db from "./db";
 import userRoutes from "./modules/users/route";
 import { fastifyErrorHandler } from "./errors/fastifyErrorHandler";
+import { InternalError } from "./errors/errors";
+import { assertNonEmptyString } from "./utils/typeGuards";
 
 const fastifyServer: FastifyInstance = fastify({ logger: true });
 
-function validateConfig() {
-  const clientOrigin = Bun.env.CLIENT_ORIGIN;
-
-  if (!clientOrigin) {
-    throw new Error("CLIENT_ORIGIN is not set in environment variables");
+function requireEnv(name: string, value: string | undefined): string {
+  try {
+    assertNonEmptyString(value);
+  } catch {
+    throw new InternalError({
+      message: `Missing environment variable: ${name}`,
+    });
   }
 
-  return clientOrigin;
+  return value;
 }
+
+function getServerConfig() {
+  const clientOrigin = requireEnv("CLIENT_ORIGIN", Bun.env.CLIENT_ORIGIN);
+  const port = Number(Bun.env.PORT) || 3000;
+
+  return {
+    clientOrigin,
+    port,
+  };
+}
+
+function getAuth0Config() {
+  return {
+    domain: requireEnv("AUTH0_DOMAIN", Bun.env.AUTH0_DOMAIN),
+    audience: requireEnv("AUTH0_AUDIENCE", Bun.env.AUTH0_AUDIENCE),
+  };
+}
+
+const { domain, audience } = getAuth0Config();
+const { clientOrigin, port } = getServerConfig();
+
+await fastifyServer.register(fastifyAuth0Api, { domain, audience });
 
 // TODO: Review CORS and helmet settings for deployment compatibility.
 async function registerPlugins(clientOrigin: string) {
   await fastifyServer.register(fastifyCors, {
     origin: clientOrigin,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Authorization", "Content-Type"],
   });
 
   await fastifyServer.register(fastifyHelmet);
@@ -42,26 +70,21 @@ async function checkDatabase() {
 fastifyServer.setErrorHandler(fastifyErrorHandler);
 
 async function start(): Promise<void> {
-  const clientOrigin = validateConfig();
-
   await checkDatabase();
   await registerPlugins(clientOrigin);
   await fastifyServer.register(userRoutes);
 
   try {
-    const port = Number(Bun.env.PORT) || 3000;
-
     await fastifyServer.listen({
-      // NOTE: For development only
-      host: "0.0.0.0",
-      port: port,
+      host: "0.0.0.0", // NOTE: For development only
+      port,
     });
   } catch (error) {
     fastifyServer.log.error(error);
     process.exit(1);
   }
 
-  fastifyServer.log.info(`API server running at ${clientOrigin}`);
+  fastifyServer.log.info(`API server running at http://localhost:${port}`);
 }
 
 start();
