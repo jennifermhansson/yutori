@@ -13,7 +13,6 @@ export default async function userRoutes(
     method: "POST",
     url: "/users",
     preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
-    schema: schemas.createUserSchema,
     handler: controller.createOrLoginUser,
   });
 
