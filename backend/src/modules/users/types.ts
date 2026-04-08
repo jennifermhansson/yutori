@@ -14,18 +14,18 @@
 |--------------------------------------------------
 */
 export type UserCreateRequest = {
-  auth0Sub: string;
   username: string;
   email: string;
 };
 
 /**
 |--------------------------------------------------
-| Internal: Payload with id (for domain logic, before DB mapping)
+| Internal: Payload with id and auth0Sub (for domain logic, before DB mapping)
 |--------------------------------------------------
 */
 export type UserPayload = UserCreateRequest & {
   id: string;
+  auth0Sub: string;
 };
 
 /**
