@@ -10,7 +10,9 @@
     "docker-down": "docker compose --project-directory .. down",
     "docker-stop": "docker compose --project-directory .. stop",
     "docker-shell": "docker compose --project-directory .. exec backend sh",
-    "docker-logs": "docker compose --project-directory .. logs -f backend"
+    "docker-logs": "docker compose --project-directory .. logs -f backend",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "devDependencies": {
     "@types/bun": "latest",
