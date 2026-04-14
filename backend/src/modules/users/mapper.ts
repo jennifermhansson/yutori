@@ -20,7 +20,6 @@ export const UserMapper = {
 
   toEntityPayload(user: UserPayload): UserEntityPayload {
     return {
-      id: user.id,
       auth0_sub: user.auth0Sub,
       username: user.username,
       email: user.email,
@@ -41,6 +40,7 @@ export const UserMapper = {
   toPublic(input: User | UserEntity): UserPublic {
     return {
       id: input.id,
+      email: input.email,
       username: input.username,
     };
   },

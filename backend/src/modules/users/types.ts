@@ -24,7 +24,6 @@ export type UserCreateRequest = {
 |--------------------------------------------------
 */
 export type UserPayload = UserCreateRequest & {
-  id: string;
   auth0Sub: string;
 };
 
@@ -34,7 +33,7 @@ export type UserPayload = UserCreateRequest & {
 |--------------------------------------------------
 */
 export type UserEntity = {
-  id: string;
+  id: number;
   auth0_sub: string;
   email: string;
   username: string;
@@ -49,7 +48,7 @@ export type UserEntity = {
 */
 export type UserEntityPayload = Pick<
   UserEntity,
-  "id" | "auth0_sub" | "email" | "username"
+  "auth0_sub" | "email" | "username"
 >;
 
 /**
@@ -58,7 +57,7 @@ export type UserEntityPayload = Pick<
  |--------------------------------------------------
  */
 export type User = {
-  id: string;
+  id: number;
   auth0Sub: string;
   username: string;
   email: string;
@@ -71,4 +70,4 @@ export type User = {
  | API: Public user data (exposed to frontend)
  |--------------------------------------------------
  */
-export type UserPublic = Pick<User, "id" | "username">;
+export type UserPublic = Pick<User, "id" | "email" | "username">;

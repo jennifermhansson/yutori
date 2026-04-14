@@ -4,6 +4,7 @@ import fastifyHelmet from "@fastify/helmet";
 import fastifyAuth0Api from "@auth0/auth0-fastify-api";
 import db from "./db";
 import userRoutes from "./modules/users/route";
+import entriesRoutes from "./modules/entries/route";
 import { fastifyErrorHandler } from "./errors/fastifyErrorHandler";
 import { InternalError } from "./errors/errors";
 import { assertNonEmptyString } from "./utils/typeGuards";
@@ -73,6 +74,7 @@ async function start(): Promise<void> {
   await checkDatabase();
   await registerPlugins(clientOrigin);
   await fastifyServer.register(userRoutes);
+  await fastifyServer.register(entriesRoutes);
 
   try {
     await fastifyServer.listen({
