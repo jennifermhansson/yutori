@@ -1,5 +1,5 @@
 import { NotFoundError } from "../../errors/errors";
-import type { User, UserPayload, UserPublic } from "./types";
+import type { UserPayload, UserPublic } from "./types";
 import * as repository from "./repository";
 import UserMapper from "./mapper";
 import type { NormalizedAuth0Claims } from "./auth0Claims";
@@ -18,7 +18,7 @@ export async function createOrLoginUser(
   assertNonEmptyString(emailPrefix);
 
   const payload: UserPayload = {
-    id: crypto.randomUUID(),
+    /*   id: crypto.randomUUID(), */
     auth0Sub: claims.sub,
     username: claims.nickname ?? emailPrefix,
     email: claims.email,
@@ -31,7 +31,7 @@ export async function createOrLoginUser(
   return { user: UserMapper.toPublic(result), isNew: true };
 }
 
-export async function getUserById(id: string): Promise<UserPublic> {
+export async function getUserById(id: number): Promise<UserPublic> {
   const result = await repository.getUserById(id);
 
   if (!result) {
@@ -62,7 +62,7 @@ export async function getAllUsers(): Promise<UserPublic[]> {
 }
 
 export async function updateUser(
-  id: string,
+  id: number,
   updates: Partial<UserPayload>,
 ): Promise<UserPublic> {
   const updateFields = UserMapper.toPartialEntityPayload(updates);
@@ -76,7 +76,7 @@ export async function updateUser(
   return UserMapper.toPublic(result);
 }
 
-export async function deleteUser(id: string): Promise<boolean> {
+export async function deleteUser(id: number): Promise<boolean> {
   const deleted = await repository.deleteUser(id);
 
   if (!deleted) {

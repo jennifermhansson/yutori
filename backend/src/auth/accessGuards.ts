@@ -19,8 +19,14 @@ export function requireRole(role: Role) {
 }
 
 export async function requireOwnAccount(
-  request: FastifyRequest<{ Params: { id: string } }>,
+  request: FastifyRequest<{ Params: { id: number } }>,
 ): Promise<void> {
+  if (!Number.isInteger(request.params.id) || request.params.id <= 0) {
+    throw new ForbiddenError({
+      message: "Forbidden: Invalid user id",
+    });
+  }
+
   const authenticatedUser = await usersService.getUserByAuth0Sub(
     request.user.sub,
   );
@@ -33,7 +39,7 @@ export async function requireOwnAccount(
 }
 
 export async function requireOwnAccountOrAdmin(
-  request: FastifyRequest<{ Params: { id: string } }>,
+  request: FastifyRequest<{ Params: { id: number } }>,
 ): Promise<void> {
   if (isAdmin(request)) {
     return;

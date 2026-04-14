@@ -14,7 +14,7 @@ export async function createOrLoginUser(
 }
 
 export async function getUserById(
-  request: FastifyRequest<{ Params: { id: string } }>,
+  request: FastifyRequest<{ Params: { id: number } }>,
   reply: FastifyReply,
 ): Promise<void> {
   const user = await service.getUserById(request.params.id);
@@ -42,7 +42,7 @@ export async function getAllUsers(
 
 export async function updateUser(
   request: FastifyRequest<{
-    Params: { id: string };
+    Params: { id: number };
     Body: Partial<UserCreateRequest>;
   }>,
   reply: FastifyReply,
@@ -53,7 +53,7 @@ export async function updateUser(
 }
 
 export async function deleteUser(
-  request: FastifyRequest<{ Params: { id: string } }>,
+  request: FastifyRequest<{ Params: { id: number } }>,
   reply: FastifyReply,
 ): Promise<void> {
   const deleted = await service.deleteUser(request.params.id);

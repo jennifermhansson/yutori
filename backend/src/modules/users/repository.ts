@@ -21,7 +21,7 @@ export async function insertUser(user: UserEntityPayload): Promise<UserEntity> {
   }
 }
 
-export async function getUserById(id: string): Promise<UserEntity | null> {
+export async function getUserById(id: number): Promise<UserEntity | null> {
   try {
     const [result] = await db<UserEntity[]>`
     SELECT * FROM users
@@ -79,7 +79,7 @@ export async function getAllUsers(): Promise<UserEntity[] | null> {
 }
 
 export async function updateUser(
-  id: string,
+  id: number,
   updates: Partial<UserEntityPayload>,
 ): Promise<UserEntity | null> {
   try {
@@ -96,9 +96,9 @@ export async function updateUser(
   }
 }
 
-export async function deleteUser(id: string): Promise<boolean> {
+export async function deleteUser(id: number): Promise<boolean> {
   try {
-    const [result] = await db<{ id: string }[]>`
+    const [result] = await db<{ id: number }[]>`
     DELETE FROM users 
     WHERE id = ${id}
     RETURNING id

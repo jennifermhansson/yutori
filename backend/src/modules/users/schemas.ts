@@ -17,7 +17,7 @@ export const getUserByIdSchema: FastifySchema = {
     type: "object",
     required: ["id"],
     properties: {
-      id: { type: "string", format: "uuid" },
+      id: { type: "integer", minimum: 1 },
     },
     additionalProperties: false,
   },
@@ -28,7 +28,7 @@ export const updateUserSchema: FastifySchema = {
     type: "object",
     required: ["id"],
     properties: {
-      id: { type: "string", format: "uuid" },
+      id: { type: "integer", minimum: 1 },
     },
     additionalProperties: false,
   },
@@ -47,7 +47,7 @@ export const deleteUserSchema: FastifySchema = {
     type: "object",
     required: ["id"],
     properties: {
-      id: { type: "string", format: "uuid" },
+      id: { type: "integer", minimum: 1 },
     },
     additionalProperties: false,
   },
