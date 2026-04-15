@@ -13,16 +13,16 @@ lint frontend:
     - changes:
         - "frontend/**/*"
 
-# lint backend:
-#   stage: lint
-#   image: oven/bun:1.3-alpine
-#   script:
-#     - cd backend
-#     - bun install
-#     - bun lint
-#   rules:
-#     - changes:
-#         - "backend/**/*"
+lint backend:
+  stage: lint
+  image: oven/bun:1.3-alpine
+  script:
+    - cd backend
+    - bun install
+    - bun lint
+  rules:
+    - changes:
+        - "backend/**/*"
 
 lint dockerfile:
   stage: lint
