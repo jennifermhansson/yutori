@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyPluginOptions } from "fastify";
 import { attachNormalizedClaims } from "../../auth/attachNormalizedClaims";
-import { createDailyCheckInSchema } from "./schemas";
+import { createDailyCheckInSchema } from "./schema";
 import * as controller from "../entries/controller";
 
 export default async function entriesRoutes(

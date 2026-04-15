@@ -1,7 +1,7 @@
 import db from "../../db";
 import { BaseError, DatabaseError } from "../../errors/errors";
 import { mapPostgresError } from "../../errors/helpers";
-import { mapRowToDailyCheckIn } from "./mapper";
+import { mapRowToDailyCheckIn, toDailyCheckInDbObject } from "./mapper";
 import type {
   CreateDailyCheckInInput,
   DailyCheckIn,
@@ -12,33 +12,11 @@ export async function create(
   input: CreateDailyCheckInInput,
 ): Promise<DailyCheckIn> {
   try {
+    const data = toDailyCheckInDbObject(input);
+
     const rows = await db<DailyCheckInRow[]>`
-      INSERT INTO daily_check_ins (
-        user_id,
-        is_healthy,
-        sleep_quality,
-        has_exercised,
-        mood_level,
-        check_in_date
-      )
-      VALUES (
-        ${input.userId},
-        ${input.isHealthy},
-        ${input.sleepQuality},
-        ${input.hasExercised},
-        ${input.moodLevel},
-        ${input.checkInDate ?? new Date().toISOString().slice(0, 10)}
-      )
-      RETURNING
-        id,
-        user_id,
-        is_healthy,
-        sleep_quality,
-        has_exercised,
-        mood_level,
-        check_in_date,
-        created_at,
-        updated_at
+      INSERT INTO daily_check_ins ${db(data)}
+      RETURNING *
     `;
 
     const [row] = rows;
