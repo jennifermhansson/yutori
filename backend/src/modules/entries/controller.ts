@@ -1,21 +1,14 @@
 import type { FastifyReply } from "fastify";
-import type { CreateDailyCheckInRequest } from "./types";
 import * as service from "./service";
+import type { CreateDailyCheckInRequest } from "./types";
+import { toCreateDailyCheckInInput } from "./mapper";
 
 export async function createDailyCheckIn(
   request: CreateDailyCheckInRequest,
   reply: FastifyReply,
 ) {
-  const userId = Number(request.params.userId);
-
-  const dailyCheckIn = await service.createDailyCheckIn({
-    userId,
-    isHealthy: request.body.isHealthy,
-    sleepQuality: request.body.sleepQuality,
-    hasExercised: request.body.hasExercised,
-    moodLevel: request.body.moodLevel,
-    checkInDate: request.body.checkInDate,
-  });
+  const input = toCreateDailyCheckInInput(request);
+  const dailyCheckIn = await service.createDailyCheckIn(input);
 
   return reply.status(201).send({
     success: true,
