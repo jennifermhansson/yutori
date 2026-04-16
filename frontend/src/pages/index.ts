@@ -1,3 +1,3 @@
-export * from './home';
+export * from './Home';
 export * from './About';
 export * from './Dashboard';
