@@ -2,17 +2,10 @@ import type { FastifySchema } from "fastify";
 import { BOOLEAN_CHECK_IN_FIELDS } from "../../utils/constants";
 
 const booleanFieldProperties = Object.fromEntries(
-  BOOLEAN_CHECK_IN_FIELDS.map((field) => [field, { type: "boolean" }]),
+  BOOLEAN_CHECK_IN_FIELDS.map((field) => [field.key, { type: "boolean" }]),
 );
 
 export const createDailyCheckInSchema: FastifySchema = {
-  params: {
-    type: "object",
-    required: ["userId"],
-    properties: {
-      userId: { type: "integer" },
-    },
-  },
   body: {
     type: "object",
     additionalProperties: false,
