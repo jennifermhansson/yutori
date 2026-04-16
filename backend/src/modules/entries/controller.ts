@@ -1,14 +1,17 @@
 import type { FastifyReply } from "fastify";
 import * as service from "./service";
 import type { CreateDailyCheckInRequest } from "./types";
-import { toCreateDailyCheckInInput } from "./mapper";
+import { requireAuthClaims } from "../../auth/attachNormalizedClaims";
 
 export async function createDailyCheckIn(
   request: CreateDailyCheckInRequest,
   reply: FastifyReply,
 ) {
-  const input = toCreateDailyCheckInInput(request);
-  const dailyCheckIn = await service.createDailyCheckIn(input);
+  const claims = requireAuthClaims(request);
+  const dailyCheckIn = await service.createDailyCheckIn(
+    claims.sub,
+    request.body,
+  );
 
   return reply.status(201).send({
     success: true,

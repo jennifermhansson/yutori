@@ -1,10 +1,16 @@
-
+import DailyCheckInForm from "../components/dailyCheckIn/DailyCheckInForm";
+import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 
 const Home = () => {
+  const { isAuthenticated, accessToken } = useAuthenticatedUser();
   return (
     <div>
       <h1>Välkommen till Burnout Radar</h1>
       <p>Projekt av dom 14 olivier</p>
+
+      {isAuthenticated && accessToken ? (
+        <DailyCheckInForm accessToken={accessToken} />
+      ) : null}
     </div>
   );
 };
