@@ -1,5 +1,4 @@
-import type { ErrorObject } from "ajv";
-import type { FastifyRequest } from "fastify";
+import type { FastifyRequest, FastifySchemaValidationError } from "fastify";
 import {
   BadRequestError,
   ConflictError,
@@ -10,10 +9,12 @@ import {
 
 export interface FastifyValidationError {
   code: string;
-  validation: ErrorObject[];
+  validation: FastifySchemaValidationError[];
 }
 
-export function formatValidationErrors(validation: ErrorObject[]) {
+export function formatValidationErrors(
+  validation: FastifySchemaValidationError[],
+) {
   return validation.map((error) => ({
     field: error.instancePath || error.params?.missingProperty || "",
     message: error.message,
