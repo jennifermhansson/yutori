@@ -7,6 +7,7 @@ import type {
 import { initialDailyCheckInFormData } from "../../constants/initialFormData";
 import { createDailyCheckIn } from "../../api/dailyCheckIn";
 import { BOOLEAN_FIELD_GROUPS } from "../../constants/dailyCheckInFields";
+import { resolveSleepHours, type SleepInputMode } from "../../utils/sleepHours";
 
 export default function DailyCheckInForm({
   accessToken,
@@ -14,6 +15,9 @@ export default function DailyCheckInForm({
   const [formData, setFormData] = useState<DailyCheckInFormData>(
     initialDailyCheckInFormData,
   );
+  const [sleepMode, setSleepMode] = useState<SleepInputMode>("hours");
+  const [sleepFrom, setSleepFrom] = useState("");
+  const [sleepTo, setSleepTo] = useState("");
 
   function toggleField(field: DailyCheckInBooleanField) {
     setFormData((prev) => ({
@@ -25,8 +29,23 @@ export default function DailyCheckInForm({
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
+    const sleepHours = resolveSleepHours(
+      sleepMode,
+      formData.sleepHours,
+      sleepFrom,
+      sleepTo,
+    );
+
+    if (!sleepHours) {
+      alert("Invalid sleep input");
+      return;
+    }
+
     try {
-      await createDailyCheckIn(accessToken, formData);
+      await createDailyCheckIn(accessToken, {
+        ...formData,
+        sleepHours,
+      });
     } catch (error) {
       console.error(error);
     }
@@ -37,17 +56,48 @@ export default function DailyCheckInForm({
       <h2>Daily check-in</h2>
 
       <div>
-        <label>Sleep hours</label>
-        <input
-          type="number"
-          value={formData.sleepHours}
-          onChange={(e) =>
-            setFormData((prev) => ({
-              ...prev,
-              sleepHours: Number(e.target.value),
-            }))
-          }
-        />
+        <label>Sleep Hours</label>
+
+        <div>
+          <button
+            type="button"
+            onClick={() => setSleepMode("hours")}
+          >
+            Hours
+          </button>
+          <button
+            type="button"
+            onClick={() => setSleepMode("time-range")}
+          >
+            From / Till
+          </button>
+        </div>
+
+        {sleepMode === "hours" ? (
+          <input
+            type="number"
+            value={formData.sleepHours}
+            onChange={(e) =>
+              setFormData((prev) => ({
+                ...prev,
+                sleepHours: Number(e.target.value),
+              }))
+            }
+          />
+        ) : (
+          <>
+            <input
+              type="time"
+              value={sleepFrom}
+              onChange={(e) => setSleepFrom(e.target.value)}
+            />
+            <input
+              type="time"
+              value={sleepTo}
+              onChange={(e) => setSleepTo(e.target.value)}
+            />
+          </>
+        )}
       </div>
 
       <div>
@@ -78,7 +128,7 @@ export default function DailyCheckInForm({
               type="button"
               onClick={() => toggleField(field.name)}
             >
-              {field.label}: {formData[field.name] ? "Yes" : "No"}
+              {field.emoji} {field.label}: {formData[field.name] ? "Yes" : "No"}
             </button>
           ))}
         </div>

@@ -5,6 +5,7 @@ type BooleanFieldGroup = {
   fields: {
     name: DailyCheckInBooleanField;
     label: string;
+    emoji?: string;
   }[];
 };
 export const BOOLEAN_FIELD_GROUPS: BooleanFieldGroup[] = [
@@ -39,26 +40,43 @@ export const BOOLEAN_FIELD_GROUPS: BooleanFieldGroup[] = [
   {
     title: "Feelings",
     fields: [
-      { name: "feelsFocused", label: "Focused" },
-      { name: "feelsExcited", label: "Excited" },
-      { name: "feelsHappy", label: "Happy" },
-      { name: "feelsEnergetic", label: "Energetic" },
-      { name: "feelsInspired", label: "Inspired" },
-      { name: "feelsCalm", label: "Calm" },
-      { name: "feelsConfident", label: "Confident" },
-      { name: "feelsDrivenMotivated", label: "Driven / motivated" },
-      { name: "feelsOptimisticUplifted", label: "Optimistic / uplifted" },
-      { name: "feelsAnxious", label: "Anxious" },
-      { name: "feelsStressed", label: "Stressed" },
-      { name: "feelsUnfocused", label: "Unfocused" },
-      { name: "feelsTired", label: "Tired" },
-      { name: "feelsNumb", label: "Numb" },
-      { name: "feelsDrained", label: "Drained" },
-      { name: "feelsIrritable", label: "Irritable" },
-      { name: "feelsWithdrawnIsolated", label: "Withdrawn / isolated" },
-      { name: "feelsSelfCritical", label: "Self-critical" },
-      { name: "feelsGuilty", label: "Guilty" },
-      { name: "feelsObsessiveThoughts", label: "Obsessive thoughts" },
+      { name: "feelsFocused", label: "Focused", emoji: "🎯" },
+      { name: "feelsExcited", label: "Excited", emoji: "🤩" },
+      { name: "feelsHappy", label: "Happy", emoji: "😊" },
+      { name: "feelsEnergetic", label: "Energetic", emoji: "⚡" },
+      { name: "feelsInspired", label: "Inspired", emoji: "💡" },
+      { name: "feelsCalm", label: "Calm", emoji: "😌" },
+      { name: "feelsConfident", label: "Confident", emoji: "😎" },
+      {
+        name: "feelsDrivenMotivated",
+        label: "Driven / motivated",
+        emoji: "🔥",
+      },
+      {
+        name: "feelsOptimisticUplifted",
+        label: "Optimistic / uplifted",
+        emoji: "🌈",
+      },
+
+      { name: "feelsAnxious", label: "Anxious", emoji: "😟" },
+      { name: "feelsStressed", label: "Stressed", emoji: "😰" },
+      { name: "feelsUnfocused", label: "Unfocused", emoji: "😵‍💫" },
+      { name: "feelsTired", label: "Tired", emoji: "😴" },
+      { name: "feelsNumb", label: "Numb", emoji: "😶" },
+      { name: "feelsDrained", label: "Drained", emoji: "🪫" },
+      { name: "feelsIrritable", label: "Irritable", emoji: "😤" },
+      {
+        name: "feelsWithdrawnIsolated",
+        label: "Withdrawn / isolated",
+        emoji: "🚪",
+      },
+      { name: "feelsSelfCritical", label: "Self-critical", emoji: "🪞" },
+      { name: "feelsGuilty", label: "Guilty", emoji: "😔" },
+      {
+        name: "feelsObsessiveThoughts",
+        label: "Obsessive thoughts",
+        emoji: "🔁",
+      },
     ],
   },
 ];
