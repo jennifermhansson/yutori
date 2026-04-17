@@ -16,7 +16,8 @@
     "migrate": "node-pg-migrate -j ts",
     "migrate:create": "node-pg-migrate -j ts create",
     "migrate:up": "node-pg-migrate up -j ts",
-    "migrate:down": "node-pg-migrate down -j ts"
+    "migrate:down": "node-pg-migrate down -j ts",
+    "build": "tsc --noEmit && bun build ./src/index.ts --target=bun --outdir=./dist"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
