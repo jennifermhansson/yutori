@@ -2,18 +2,29 @@ import { useState, type FormEvent } from "react";
 import type {
   DailyCheckInBooleanField,
   DailyCheckInFormData,
-  DailyCheckInFormProps,
+  DailyCheckInPayload,
 } from "../../types/dailyCheckin";
 import { initialDailyCheckInFormData } from "../../constants/initialFormData";
-import { createDailyCheckIn } from "../../api/dailyCheckIn";
 import { BOOLEAN_FIELD_GROUPS } from "../../constants/dailyCheckInFields";
 import { resolveSleepHours, type SleepInputMode } from "../../utils/sleepHours";
+import { createTodaysReport } from "../../api/createTodaysReport";
+import { editTodaysReport } from "../../api/editTodayReport";
+
+type Props = {
+  accessToken: string;
+  initialData?: DailyCheckInFormData;
+  mode?: "create" | "edit";
+  onSuccess?: (data: DailyCheckInFormData) => void;
+};
 
 export default function DailyCheckInForm({
   accessToken,
-}: DailyCheckInFormProps) {
+  initialData,
+  mode = "create",
+  onSuccess,
+}: Props) {
   const [formData, setFormData] = useState<DailyCheckInFormData>(
-    initialDailyCheckInFormData,
+    initialData ?? initialDailyCheckInFormData,
   );
   const [sleepMode, setSleepMode] = useState<SleepInputMode>("hours");
   const [sleepFrom, setSleepFrom] = useState("");
@@ -36,16 +47,42 @@ export default function DailyCheckInForm({
       sleepTo,
     );
 
-    if (!sleepHours) {
+    if (sleepHours === null) {
       alert("Invalid sleep input");
       return;
     }
 
+    const checkInDate = formData.checkInDate?.slice(0, 10);
+    if (!checkInDate) {
+      alert("Check-in date is required");
+      return;
+    }
+
+    const booleanPayload = Object.fromEntries(
+      BOOLEAN_FIELD_GROUPS.flatMap((group) =>
+        group.fields
+          .map((field) => [field.name, formData[field.name]] as const)
+          .filter(([, value]) => value !== null),
+      ),
+    ) as Partial<Record<DailyCheckInBooleanField, boolean>>;
+
+    const payload: DailyCheckInPayload = {
+      sleepHours,
+      sleepRating: formData.sleepRating,
+      checkInDate,
+      ...booleanPayload,
+    };
+
+    console.log("mode:", mode);
+    console.log("payload:", payload);
+
     try {
-      await createDailyCheckIn(accessToken, {
-        ...formData,
-        sleepHours,
-      });
+      const savedData =
+        mode === "edit"
+          ? await editTodaysReport(accessToken, payload)
+          : await createTodaysReport(accessToken, payload);
+
+      onSuccess?.(savedData);
     } catch (error) {
       console.error(error);
     }
@@ -53,7 +90,7 @@ export default function DailyCheckInForm({
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2>Daily check-in</h2>
+      <h2>{mode === "edit" ? "Edit daily check-in" : "Daily check-in"}</h2>
 
       <div>
         <label>Sleep Hours</label>
@@ -128,13 +165,18 @@ export default function DailyCheckInForm({
               type="button"
               onClick={() => toggleField(field.name)}
             >
-              {field.emoji} {field.label}: {formData[field.name] ? "Yes" : "No"}
+              {field.emoji} {field.label}:{" "}
+              {formData[field.name] === null
+                ? "Not set"
+                : formData[field.name]
+                  ? "Yes"
+                  : "No"}
             </button>
           ))}
         </div>
       ))}
 
-      <button type="submit">Save</button>
+      <button type="submit">{mode === "edit" ? "Update" : "Save"}</button>
     </form>
   );
 }

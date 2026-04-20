@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyPluginOptions } from "fastify";
 import { attachNormalizedClaims } from "../../auth/attachNormalizedClaims";
-import { createDailyCheckInSchema } from "./schema";
+import { createDailyCheckInSchema, updateTodayCheckInSchema } from "./schema";
 import * as controller from "./controller";
 
 export default async function dailyCheckInRoutes(
@@ -9,9 +9,24 @@ export default async function dailyCheckInRoutes(
 ) {
   fastifyServer.route({
     method: "POST",
-    url: "/me/daily-check-ins",
+    url: "/me/daily-report/today",
     preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
     schema: createDailyCheckInSchema,
-    handler: controller.createDailyCheckIn,
+    handler: controller.createDailyReport,
+  });
+
+  fastifyServer.route({
+    method: "GET",
+    url: "/me/daily-report/today",
+    preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
+    handler: controller.getTodaysReport,
+  });
+
+  fastifyServer.route({
+    method: "PATCH",
+    url: "/me/daily-report/today",
+    preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
+    schema: updateTodayCheckInSchema,
+    handler: controller.updateTodaysReport,
   });
 }
