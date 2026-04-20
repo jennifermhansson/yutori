@@ -1,52 +1,119 @@
-import { useAuth0 } from '@auth0/auth0-react';
-import { useEffect, useState } from 'react';
-import { syncAuthenticatedUser } from '../api/users'; 
+import { useEffect, useState } from "react";
+import { getTodaysReport } from "../api/getTodaysReport";
+import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
+import type { DailyCheckInFormData } from "../types/dailyCheckin";
+import DailyCheckInForm from "../components/dailyCheckIn/DailyCheckInForm";
 
-const Dashboard = () => {
-  const { isAuthenticated, isLoading, user, error, getAccessTokenSilently } = useAuth0();
-  const [syncError, setSyncError] = useState<string | null>(null);
-  const [isSyncing, setIsSyncing] = useState(false);
+export default function Dashboard() {
+  const { accessToken, isAuthenticated, isLoading } = useAuthenticatedUser();
+
+  const [report, setReport] = useState<DailyCheckInFormData | null>(null);
+  const [loadingReport, setLoadingReport] = useState(true);
+
+  const [viewMode, setViewMode] = useState<"view" | "create" | "edit">("view");
 
   useEffect(() => {
-    if (!isAuthenticated) return;
-    let cancelled = false;
+    if (isLoading) return;
 
-    const syncUser = async () => {
-      setIsSyncing(true);
+    if (!isAuthenticated || !accessToken) {
+      setLoadingReport(false);
+      return;
+    }
+
+    const token = accessToken;
+
+    async function fetchReport() {
       try {
-        const accessToken = await getAccessTokenSilently({
-          authorizationParams: {
-            audience: 'https://burnoutradar.com/api',
-            scope: 'openid profile email',
-          },
-        });
-        await syncAuthenticatedUser(accessToken);
-        if (!cancelled) setSyncError(null);
-      } catch (err) {
-        if (!cancelled) setSyncError(err instanceof Error ? err.message : 'Misslyckades att synka användare');
+        const data = await getTodaysReport(token);
+        setReport(data);
+      } catch (error: unknown) {
+        if (
+          error instanceof Error &&
+          "status" in error &&
+          error.status === 404
+        ) {
+          setReport(null);
+        } else {
+          console.error(error);
+        }
       } finally {
-        if (!cancelled) setIsSyncing(false);
+        setLoadingReport(false);
       }
-    };
+    }
 
-    void syncUser();
-    return () => { cancelled = true; };
-  }, [isAuthenticated, getAccessTokenSilently]);
+    void fetchReport();
+  }, [accessToken, isAuthenticated, isLoading]);
 
-  if (isLoading) return <div>Laddar...</div>;
-  if (error) return <p>Något gick fel: {error.message}</p>;
-  
-  if (!isAuthenticated) return <p>Du måste logga in för att se denna sida.</p>;
+  //  loading state
+  if (isLoading || loadingReport) return <p>Laddar...</p>;
 
+  //  CREATE MODE
+  if (viewMode === "create") {
+    return (
+      <div>
+        <DailyCheckInForm
+          accessToken={accessToken!}
+          mode="create"
+          onSuccess={(data) => {
+            setReport(data);
+            setViewMode("view");
+          }}
+        />
+
+        <button onClick={() => setViewMode("view")}>Cancel</button>
+      </div>
+    );
+  }
+
+  // EDIT MODE
+  if (viewMode === "edit") {
+    return (
+      <div>
+        <DailyCheckInForm
+          accessToken={accessToken!}
+          initialData={report ?? undefined}
+          mode="edit"
+          onSuccess={(data) => {
+            setReport(data);
+            setViewMode("view");
+          }}
+        />
+
+        <button onClick={() => setViewMode("view")}>Cancel</button>
+      </div>
+    );
+  }
+
+  // VIEW MODE
+
+  // Ingen report
+  if (!report) {
+    return (
+      <div>
+        <p>Finns inget att hämta</p>
+
+        <button onClick={() => setViewMode("create")}>
+          Create today’s check-in
+        </button>
+      </div>
+    );
+  }
+
+  // Report finns
   return (
     <div>
-      <h1>Välkommen tillbaka{user?.name ? `, ${user.name}` : ''}</h1>
-      {isSyncing ? <p>Synkar data...</p> : null}
-      {syncError ? <p style={{ color: 'red' }}>{syncError}</p> : null}
-      
-      <p>Här kommer er dashboard att ligga framöver.</p>
+      <h2>Dagens rapport</h2>
+
+      <ul>
+        <li>Sleep: {report.sleepHours}h</li>
+        <li>Rating: {report.sleepRating}</li>
+        <li>Walked: {report.didWalk ? "Yes" : "No"}</li>
+        <li>Workout: {report.didWorkout ? "Yes" : "No"}</li>
+        <li>Reflection: {report.didReflection ? "Yes" : "No"}</li>
+        <li>Sick: {report.isSick ? "Yes" : "No"}</li>
+      </ul>
+
+      <button onClick={() => setViewMode("edit")}>Edit today's check-in</button>
     </div>
   );
-};
-
-export default Dashboard
+}

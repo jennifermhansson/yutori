@@ -5,56 +5,22 @@ const booleanFieldProperties = Object.fromEntries(
   BOOLEAN_CHECK_IN_FIELDS.map((field) => [field.key, { type: "boolean" }]),
 );
 
+const dailyCheckInBodySchema = {
+  type: "object",
+  additionalProperties: false,
+  required: ["sleepHours", "sleepRating"],
+  properties: {
+    checkInDate: { type: "string", format: "date" },
+    sleepHours: { type: "integer", minimum: 1, maximum: 12 },
+    sleepRating: { type: "integer", minimum: 1, maximum: 6 },
+    ...booleanFieldProperties,
+  },
+};
+
 export const createDailyCheckInSchema: FastifySchema = {
-  body: {
-    type: "object",
-    additionalProperties: false,
-    required: ["sleepHours", "sleepRating"],
-    properties: {
-      checkInDate: { type: "string", format: "date" },
-
-      sleepHours: { type: "integer", minimum: 1, maximum: 12 },
-      sleepRating: { type: "integer", minimum: 1, maximum: 6 },
-
-      ...booleanFieldProperties,
-    },
-  },
+  body: dailyCheckInBodySchema,
 };
 
-export const getDailyCheckInByDateSchema: FastifySchema = {
-  params: {
-    type: "object",
-    required: ["userId", "date"],
-    properties: {
-      userId: { type: "integer" },
-      date: { type: "string", format: "date" },
-    },
-  },
-};
-
-export const getTodayDailyCheckInSchema: FastifySchema = {
-  params: {
-    type: "object",
-    required: ["userId"],
-    properties: {
-      userId: { type: "integer" },
-    },
-  },
-};
-
-export const listDailyCheckInsSchema: FastifySchema = {
-  params: {
-    type: "object",
-    required: ["userId"],
-    properties: {
-      userId: { type: "integer" },
-    },
-  },
-  querystring: {
-    type: "object",
-    additionalProperties: false,
-    properties: {
-      limit: { type: "integer", minimum: 1, maximum: 365 },
-    },
-  },
+export const updateTodayCheckInSchema: FastifySchema = {
+  body: dailyCheckInBodySchema,
 };
