@@ -7,8 +7,7 @@ import type {
 import { initialDailyCheckInFormData } from "../../constants/initialFormData";
 import { BOOLEAN_FIELD_GROUPS } from "../../constants/dailyCheckInFields";
 import { resolveSleepHours, type SleepInputMode } from "../../utils/sleepHours";
-import { createTodaysReport } from "../../api/createTodaysReport";
-import { editTodaysReport } from "../../api/editTodayReport";
+import { createDailyReport, updateTodayDailyReport } from "../../api/dailyReport";
 
 type Props = {
   accessToken: string;
@@ -52,12 +51,6 @@ export default function DailyCheckInForm({
       return;
     }
 
-    const checkInDate = formData.checkInDate?.slice(0, 10);
-    if (!checkInDate) {
-      alert("Check-in date is required");
-      return;
-    }
-
     const booleanPayload = Object.fromEntries(
       BOOLEAN_FIELD_GROUPS.flatMap((group) =>
         group.fields
@@ -69,18 +62,14 @@ export default function DailyCheckInForm({
     const payload: DailyCheckInPayload = {
       sleepHours,
       sleepRating: formData.sleepRating,
-      checkInDate,
       ...booleanPayload,
     };
-
-    console.log("mode:", mode);
-    console.log("payload:", payload);
 
     try {
       const savedData =
         mode === "edit"
-          ? await editTodaysReport(accessToken, payload)
-          : await createTodaysReport(accessToken, payload);
+          ? await updateTodayDailyReport(accessToken, payload)
+          : await createDailyReport(accessToken, payload);
 
       onSuccess?.(savedData);
     } catch (error) {
