@@ -12,7 +12,7 @@ export default async function dailyCheckInRoutes(
     url: "/me/daily-report/today",
     preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
     schema: createDailyCheckInSchema,
-    handler: controller.createDailyReport,
+    handler: controller.createDailyCheckIn,
   });
 
   fastifyServer.route({
@@ -27,6 +27,6 @@ export default async function dailyCheckInRoutes(
     url: "/me/daily-report/today",
     preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
     schema: updateTodayCheckInSchema,
-    handler: controller.updateTodaysReport,
+    handler: controller.updateTodaysCheckIn,
   });
 }

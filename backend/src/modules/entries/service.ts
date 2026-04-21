@@ -22,7 +22,7 @@ function normalizeBooleanFields(
   ) as Partial<CreateDailyCheckInInput>;
 }
 
-export async function createDailyReport(
+export async function createDailyCheckIn(
   auth0Sub: string,
   body: CreateDailyCheckInBody,
 ): Promise<DailyCheckIn> {
@@ -53,7 +53,7 @@ export async function getTodaysReport(
   return todaysReport;
 }
 
-export async function updateTodaysReport(
+export async function updateTodaysCheckIn(
   auth0Sub: string,
   body: UpdateTodayDailyCheckInInput,
 ): Promise<DailyCheckIn> {
