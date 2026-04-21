@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { getTodaysReport } from "../api/getTodaysReport";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 import type { DailyCheckInFormData } from "../types/dailyCheckin";
 import DailyCheckInForm from "../components/dailyCheckIn/DailyCheckInForm";
+import { getTodayDailyReport } from "../api/dailyReport";
 
 export default function Dashboard() {
   const { accessToken, isAuthenticated, isLoading } = useAuthenticatedUser();
@@ -24,18 +24,9 @@ export default function Dashboard() {
 
     async function fetchReport() {
       try {
-        const data = await getTodaysReport(token);
-        setReport(data);
-      } catch (error: unknown) {
-        if (
-          error instanceof Error &&
-          "status" in error &&
-          error.status === 404
-        ) {
-          setReport(null);
-        } else {
-          console.error(error);
-        }
+        setReport(await getTodayDailyReport(token));
+      } catch (error) {
+        console.error(error);
       } finally {
         setLoadingReport(false);
       }
@@ -44,7 +35,6 @@ export default function Dashboard() {
     void fetchReport();
   }, [accessToken, isAuthenticated, isLoading]);
 
-  //  loading state
   if (isLoading || loadingReport) return <p>Laddar...</p>;
 
   //  CREATE MODE
@@ -90,7 +80,7 @@ export default function Dashboard() {
   if (!report) {
     return (
       <div>
-        <p>Finns inget att hämta</p>
+        <p>No daily check-in created yet</p>
 
         <button onClick={() => setViewMode("create")}>
           Create today’s check-in

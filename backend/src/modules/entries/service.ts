@@ -38,15 +38,13 @@ export async function createDailyReport(
 
 export async function getTodaysReport(
   auth0Sub: string,
-): Promise<TodaysDailyReport> {
+): Promise<TodaysDailyReport | null> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
   const dailyCheckInRow = await repository.getTodayByUserId(user.id);
 
   if (!dailyCheckInRow) {
-    throw new NotFoundError({
-      message: "No daily check-in found for today",
-    });
+    return null;
   }
 
   const dailyCheckIn = mapRowToDailyCheckIn(dailyCheckInRow);

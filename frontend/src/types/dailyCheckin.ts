@@ -49,7 +49,6 @@ export type DailyCheckInBooleanField = Exclude<
 export type DailyCheckInPayload = {
   sleepHours: number;
   sleepRating: number;
-  checkInDate: string;
 } & Partial<Record<DailyCheckInBooleanField, boolean>>;
 
 export type DailyCheckInFormProps = {
