@@ -6,7 +6,7 @@ const Home = () => {
   return (
     <div>
       <h1>Welcome {user?.name} to Burnout Radar</h1>
-      <p>A project by the 14 olivies</p>
+      <p>A project by the 14 olives</p>
 
       {isAuthenticated && accessToken ? (
         <DailyCheckInForm accessToken={accessToken} />
