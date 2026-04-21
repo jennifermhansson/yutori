@@ -20,7 +20,7 @@ function App() {
       <AuthSync />
       <Navbar />
 
-      <main className="app-container" style={{ padding: "2rem" }}>
+      <main className="flex-grow w-full max-w-[400px] mx-auto p-4 bg-surface shadow-md md:my-6 md:rounded-2xl">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -29,8 +29,9 @@ function App() {
             <Route path="/dashboard" element={<Dashboard />} />
           </Route>
         </Routes>
-        <Footer />
       </main>
+
+      <Footer />
     </Router>
   );
 }

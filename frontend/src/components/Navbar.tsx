@@ -5,7 +5,7 @@ export const Navbar = () => {
   const { isAuthenticated, loginWithRedirect, logout } = useAuth0();
 
   return (
-    <nav>
+    <nav className="mx-auto flex gap-2.5 p-2.5">
       <NavLink to="/">Hem</NavLink>
       <NavLink to="/about">Om oss</NavLink>
 
