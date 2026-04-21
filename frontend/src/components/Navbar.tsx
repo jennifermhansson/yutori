@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useAuth0 } from "@auth0/auth0-react";
 
 export const Navbar = () => {
@@ -6,10 +6,10 @@ export const Navbar = () => {
 
   return (
     <nav>
-      <Link to="/">Hem</Link>
-      <Link to="/about">Om oss</Link>
+      <NavLink to="/">Hem</NavLink>
+      <NavLink to="/about">Om oss</NavLink>
 
-      {isAuthenticated && <Link to="/dashboard">Min Sida</Link>}
+      {isAuthenticated && <NavLink to="/dashboard">Min Sida</NavLink>}
 
       <div>
         {!isAuthenticated ? (
