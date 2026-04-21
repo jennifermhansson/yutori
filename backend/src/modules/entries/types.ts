@@ -90,7 +90,7 @@ export type DailyCheckIn = {
   updatedAt: string;
 };
 
-export type TodaysDailyReport = Omit<DailyCheckIn, "id" | "userId">;
+export type DailyReport = Omit<DailyCheckIn, "id" | "userId">;
 
 export type CreateDailyCheckInRequest = FastifyRequest<{
   Body: CreateDailyCheckInBody;
