@@ -42,11 +42,28 @@ export async function getTodayByUserId(
     SELECT *
     FROM daily_check_ins
     WHERE user_id = ${userId}
-      AND check_in_date = CURRENT_DATE
+    AND check_in_date = CURRENT_DATE
     LIMIT 1
   `;
 
   return rows[0] ?? null;
+}
+
+export async function getAllCheckInsByUser(
+  userId: number,
+): Promise<DailyCheckInRow[] | null> {
+  try {
+    const rows = await db<DailyCheckInRow[]>`
+    SELECT * from daily_check_ins
+    WHERE user_id = ${userId}
+    `;
+
+    return rows.length ? rows : null;
+  } catch (error) {
+    if (error instanceof BaseError) throw error;
+
+    throw mapPostgresError(error);
+  }
 }
 
 export async function updateTodayByUserId(
@@ -59,7 +76,7 @@ export async function updateTodayByUserId(
       UPDATE daily_check_ins
       SET ${db(data)}
       WHERE user_id = ${input.userId}
-        AND check_in_date = CURRENT_DATE
+      AND check_in_date = CURRENT_DATE
       RETURNING *
     `;
 
