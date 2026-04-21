@@ -1,10 +1,9 @@
 const About = () => {
   return (
     <div>
-      <h1>Om Oss</h1>
+      <h1>About Us</h1>
       <p>
-        Vi är ett team på 4 utvecklare, 3 UXare som bygger detta för en
-        skoluppgift för Chas Challange
+        We are a team of 4 FOS25 developers, 3 UX designers and a DevOps engeenier, doing a assigment to Chas Challange 2026
       </p>
     </div>
   );

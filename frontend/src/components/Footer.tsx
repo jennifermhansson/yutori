@@ -1,7 +1,7 @@
 const Footer = () => {
   return (
     <footer>
-      <p>Här har vi en footer</p>
+      <p>=== This is a footer === </p>
     </footer>
   );
 };
