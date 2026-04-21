@@ -6,12 +6,12 @@ import type {
 } from "./types";
 import { requireAuthClaims } from "../../auth/attachNormalizedClaims";
 
-export async function createDailyReport(
+export async function createDailyCheckIn(
   request: CreateDailyCheckInRequest,
   reply: FastifyReply,
 ) {
   const claims = requireAuthClaims(request);
-  const dailyCheckIn = await service.createDailyReport(
+  const dailyCheckIn = await service.createDailyCheckIn(
     claims.sub,
     request.body,
   );
@@ -35,12 +35,12 @@ export async function getTodaysReport(
   });
 }
 
-export async function updateTodaysReport(
+export async function updateTodaysCheckIn(
   request: UpdateTodayDailyCheckInRequest,
   reply: FastifyReply,
 ) {
   const claims = requireAuthClaims(request);
-  const dailyReport = await service.updateTodaysReport(
+  const dailyReport = await service.updateTodaysCheckIn(
     claims.sub,
     request.body,
   );
