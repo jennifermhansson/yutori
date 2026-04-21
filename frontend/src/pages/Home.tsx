@@ -5,8 +5,8 @@ const Home = () => {
   const { user, isAuthenticated, accessToken } = useAuthenticatedUser();
   return (
     <div>
-      <h1>Välkommen till {user?.name} Burnout Radar</h1>
-      <p>Projekt av dom 14 olivier</p>
+      <h1>Welcome {user?.name} to Burnout Radar</h1>
+      <p>A project by the 14 olivies</p>
 
       {isAuthenticated && accessToken ? (
         <DailyCheckInForm accessToken={accessToken} />
