@@ -2,7 +2,7 @@ import type {
   CreateDailyCheckInBody,
   CreateDailyCheckInInput,
   DailyCheckIn,
-  TodaysDailyReport,
+  DailyReport,
   UpdateTodayDailyCheckInInput,
 } from "./types";
 import * as repository from "./repository";
@@ -38,7 +38,7 @@ export async function createDailyCheckIn(
 
 export async function getTodaysReport(
   auth0Sub: string,
-): Promise<TodaysDailyReport | null> {
+): Promise<DailyReport | null> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
   const dailyCheckInRow = await repository.getTodayByUserId(user.id);
@@ -52,6 +52,8 @@ export async function getTodaysReport(
 
   return todaysReport;
 }
+
+export async function getAllReports(auth0Sub: string): Promise<> {}
 
 export async function updateTodaysCheckIn(
   auth0Sub: string,
