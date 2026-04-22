@@ -27,13 +27,14 @@ export async function createDailyCheckIn(
   body: CreateDailyCheckInBody,
 ): Promise<DailyCheckIn> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
+
   const input = toCreateDailyCheckInInput(body, user.id);
   const normalizedInput: CreateDailyCheckInInput = {
     ...input,
     ...normalizeBooleanFields(input),
   };
 
-  return repository.create(normalizedInput);
+  return repository.insertDailyCheckIn(normalizedInput);
 }
 
 export async function getTodaysReport(
@@ -52,8 +53,6 @@ export async function getTodaysReport(
 
   return todaysReport;
 }
-
-export async function getAllReports(auth0Sub: string): Promise<> {}
 
 export async function updateTodaysCheckIn(
   auth0Sub: string,
