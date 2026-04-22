@@ -8,8 +8,11 @@ import entriesRoutes from "./modules/entries/route";
 import { fastifyErrorHandler } from "./errors/fastifyErrorHandler";
 import { InternalError } from "./errors/errors";
 import { assertNonEmptyString } from "./utils/typeGuards";
+import authDecorators from "./auth/authDecorators";
 
 const fastifyServer: FastifyInstance = fastify({ logger: true });
+
+await fastifyServer.register(authDecorators);
 
 function requireEnv(name: string, value: string | undefined): string {
   try {
