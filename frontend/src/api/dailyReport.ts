@@ -24,6 +24,18 @@ export async function getTodayDailyReport(
   return response.data;
 }
 
+export async function getAllDailyReports(token: string) {
+  const response = await apiFetch<ApiSuccess<DailyCheckInFormData[]>>(
+    "/me/daily-report/all",
+    {
+      method: "GET",
+      token,
+    },
+  );
+
+  return response.data;
+}
+
 export async function createDailyReport(
   token: string,
   payload: DailyCheckInPayload,
