@@ -2,7 +2,7 @@ stages:
   - lint
   - build_validation
   - build
-  # - deploy
+  - deploy
   # - cleanup
 
 lint frontend:
@@ -74,7 +74,7 @@ build_validation backend:
   script:
     - cd backend
     - bun install
-    - bun build --target=bun ./src/index.ts
+    - bun run build
   rules:
     - changes:
         - "backend/**/*"
@@ -128,20 +128,21 @@ build backend:
     - if: $CI_COMMIT_REF_NAME =~ /\//
 
 
-# deploy burnout:
-#   stage: deploy
-#   image: python:3.14-alpine
-#   environment:
-#     name: $CI_COMMIT_REF_SLUG
-#     url: https://$CI_PROJECT_NAMESPACE_SLUG-$CI_PROJECT_NAME-$CI_COMMIT_REF_SLUG.doe25.swarm.chas-lab.dev/docs
-#     on_stop: stop_review
-#   before_script:
-#     - pip install requests
-#   script:
-#     - python scripts/deploy.py
-#   rules:
-#     - if: $CI_MERGE_REQUEST_ID
-#     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+deploy burnout:
+  stage: deploy
+  image: python:3.14-alpine
+  environment:
+    name: $CI_COMMIT_REF_SLUG
+    url: https://$CI_PROJECT_NAMESPACE_SLUG-$CI_PROJECT_NAME-$CI_COMMIT_REF_SLUG.doe25.swarm.chas-lab.dev/docs
+    # on_stop: stop_review
+  before_script:
+    - pip install requests
+  script:
+    - python scripts/deploy.py
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_REF_NAME =~ /\//
 #
 # stop_review:
 #   stage: cleanup
