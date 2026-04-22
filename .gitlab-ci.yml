@@ -85,16 +85,16 @@ build frontend:
   before_script:
     - docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
   script:
-      - |
-        if test $CI_COMMIT_REF_NAME = $CI_DEFAULT_BRANCH; then REGISTRY_TAG=latest; 
-        else REGISTRY_TAG=$CI_COMMIT_REF_SLUG; fi
-        docker buildx build \
-        --provenance=false \
-        -f frontend/Dockerfile \
-        -t $CI_REGISTRY_IMAGE/frontend:$REGISTRY_TAG \
-        --cache-from=$CI_REGISTRY_IMAGE/frontend:$REGISTRY_TAG \
-        --push frontend/
-        echo "REGISTRY_TAG=$REGISTRY_TAG" >> build.env
+    - |
+      if test $CI_COMMIT_REF_NAME = $CI_DEFAULT_BRANCH; then REGISTRY_TAG=latest;
+      else REGISTRY_TAG=$CI_COMMIT_REF_SLUG; fi
+      docker buildx build \
+      --provenance=false \
+      -f frontend/Dockerfile \
+      -t $CI_REGISTRY_IMAGE/frontend:$REGISTRY_TAG \
+      --cache-from=$CI_REGISTRY_IMAGE/frontend:$REGISTRY_TAG \
+      --push frontend/
+      echo "REGISTRY_TAG=$REGISTRY_TAG" >> build.env
   artifacts:
     reports:
       dotenv: build.env
@@ -109,16 +109,16 @@ build backend:
   before_script:
     - docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
   script:
-      - |
-        if test $CI_COMMIT_REF_NAME = $CI_DEFAULT_BRANCH; then REGISTRY_TAG=latest; 
-        else REGISTRY_TAG=$CI_COMMIT_REF_SLUG; fi
-        docker buildx build \
-        --provenance=false \
-        -f backend/Dockerfile \
-        -t $CI_REGISTRY_IMAGE/backend:$REGISTRY_TAG \
-        --cache-from=$CI_REGISTRY_IMAGE/backend:$REGISTRY_TAG \
-        --push backend/
-        echo "REGISTRY_TAG=$REGISTRY_TAG" >> build.env
+    - |
+      if test $CI_COMMIT_REF_NAME = $CI_DEFAULT_BRANCH; then REGISTRY_TAG=latest;
+      else REGISTRY_TAG=$CI_COMMIT_REF_SLUG; fi
+      docker buildx build \
+      --provenance=false \
+      -f backend/Dockerfile \
+      -t $CI_REGISTRY_IMAGE/backend:$REGISTRY_TAG \
+      --cache-from=$CI_REGISTRY_IMAGE/backend:$REGISTRY_TAG \
+      --push backend/
+      echo "REGISTRY_TAG=$REGISTRY_TAG" >> build.env
   artifacts:
     reports:
       dotenv: build.env
