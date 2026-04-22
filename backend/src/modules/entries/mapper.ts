@@ -3,6 +3,7 @@ import type {
   CreateDailyCheckInInput,
   DailyCheckIn,
   DailyCheckInRow,
+  DailyReport,
 } from "./types";
 
 // REVIEW[epic=rename]: Could this be renamed to `toDailyCheckInDomain` (alternatively `CheckInMapper.toDomain`) to align with `UserMapper.toDomain`?
@@ -137,4 +138,9 @@ export function toCreateDailyCheckInInput(
     feelsGuilty: body.feelsGuilty,
     feelsObsessiveThoughts: body.feelsObsessiveThoughts,
   };
+}
+
+export function toDailyReport(dailyCheckIn: DailyCheckIn): DailyReport {
+  const { id: _id, userId: _userId, ...todaysReport } = dailyCheckIn;
+  return todaysReport;
 }

@@ -8,7 +8,11 @@ import type {
 import * as repository from "./repository";
 import { BOOLEAN_CHECK_IN_FIELDS } from "../../utils/constants";
 import * as usersService from "../users/service";
-import { mapRowToDailyCheckIn, toCreateDailyCheckInInput } from "./mapper";
+import {
+  mapRowToDailyCheckIn,
+  toCreateDailyCheckInInput,
+  toDailyReport,
+} from "./mapper";
 import { NotFoundError } from "../../errors/errors";
 
 function normalizeBooleanFields(
@@ -37,12 +41,37 @@ export async function createDailyCheckIn(
   return repository.insertDailyCheckIn(normalizedInput);
 }
 
+export async function getAllReports(
+  auth0Sub: string,
+): Promise<DailyReport[] | null> {
+  const user = await usersService.getUserByAuth0Sub(auth0Sub);
+
+  const checkInRows = await repository.getAllCheckInsByUserId(user.id);
+
+  if (!checkInRows) {
+    throw new NotFoundError({ message: "No check-ins found" });
+  }
+
+  const dailyCheckIns = checkInRows.map(
+    (row): DailyCheckIn => mapRowToDailyCheckIn(row),
+  );
+
+  const dailyReports = dailyCheckIns.map(
+    (dailyCheckIn): DailyReport => toDailyReport(dailyCheckIn),
+  );
+
+  return dailyReports;
+}
+
 export async function getTodaysReport(
   auth0Sub: string,
 ): Promise<DailyReport | null> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
-  const dailyCheckInRow = await repository.getCheckInByUserIdAndDate(user.id, null);
+  const dailyCheckInRow = await repository.getCheckInByUserIdAndDate(
+    user.id,
+    null,
+  );
 
   if (!dailyCheckInRow) {
     return null;
@@ -70,7 +99,10 @@ export async function updateTodaysCheckIn(
     ...normalizeBooleanFields(input),
   };
 
-  const updated = await repository.updateCheckInByUserIdAndDate(normalizedInput, null);
+  const updated = await repository.updateCheckInByUserIdAndDate(
+    normalizedInput,
+    null,
+  );
 
   if (!updated) {
     throw new NotFoundError({
