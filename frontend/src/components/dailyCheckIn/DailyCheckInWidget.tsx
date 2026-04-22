@@ -7,7 +7,9 @@ interface DailyCheckInWidgetProps {
   accessToken: string;
 }
 
-export const DailyCheckInWidget = ({ accessToken }: DailyCheckInWidgetProps) => {
+export const DailyCheckInWidget = ({
+  accessToken,
+}: DailyCheckInWidgetProps) => {
   const [report, setReport] = useState<DailyCheckInFormData | null>(null);
   const [loadingReport, setLoadingReport] = useState(true);
   const [viewMode, setViewMode] = useState<"view" | "create" | "edit">("view");
@@ -65,14 +67,22 @@ export const DailyCheckInWidget = ({ accessToken }: DailyCheckInWidgetProps) => 
 
   // VIEW MODE
 
-  // Ingen report
+  // No report and encorage to fill the daylyreport
   if (!report) {
     return (
-      <div>
-        <p>No daily check-in created yet</p>
-        <button onClick={() => setViewMode("create")}>
-          Create today’s check-in
-        </button>
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+        <div className="bg-white w-52 max-w-sm rounded-xl p-7 text-center shadow-xl shadow-black/30">
+          <p className="mb-4 text-s text-main">
+            You haven't created <br />a report for today!
+          </p>
+
+          <button
+            className="rounded-lg bg-primary px-3 py-3 font-semibold text-inverted shadow-sm transition hover:bg-primary-hover mx-auto"
+            onClick={() => setViewMode("create")}
+          >
+            Register your day
+          </button>
+        </div>
       </div>
     );
   }
@@ -81,7 +91,7 @@ export const DailyCheckInWidget = ({ accessToken }: DailyCheckInWidgetProps) => 
   return (
     <div>
       <h2>Todays report</h2>
-      
+
       <ul>
         <li>Sleep: {report.sleepHours}h</li>
         <li>Rating: {report.sleepRating}</li>
