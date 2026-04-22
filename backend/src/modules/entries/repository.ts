@@ -42,22 +42,26 @@ export async function insertDailyCheckIn(
   }
 }
 
-// TODO[epic=entries]: refactor to get any DailyCheckIn, not just today's
-export async function getTodayByUserId(
+export async function getCheckInByUserIdAndDate(
   userId: number,
+  date: string | null,
 ): Promise<DailyCheckInRow | null> {
-  const rows = await db<DailyCheckInRow[]>`
-    SELECT *
-    FROM daily_check_ins
-    WHERE user_id = ${userId}
-    AND check_in_date = CURRENT_DATE
-    LIMIT 1
-  `;
+  try {
+    const rows = await db<DailyCheckInRow[]>`
+      SELECT *
+      FROM daily_check_ins
+      WHERE user_id = ${userId}
+      AND check_in_date = COALESCE(${date}, CURRENT_DATE)
+      LIMIT 1
+    `;
 
-  return rows[0] ?? null;
+    return rows[0] ?? null;
+  } catch (error) {
+    throw mapPostgresError(error);
+  }
 }
 
-export async function getAllCheckInsByUser(
+export async function getAllCheckInsByUserId(
   userId: number,
 ): Promise<DailyCheckInRow[] | null> {
   try {
@@ -74,9 +78,9 @@ export async function getAllCheckInsByUser(
   }
 }
 
-// TODO[epic=entries]: rename and refactor to work with any DailyCheckIn
-export async function updateTodayByUserId(
+export async function updateCheckInByUserIdAndDate(
   input: CreateDailyCheckInInput,
+  date: string | null,
 ): Promise<DailyCheckIn | null> {
   try {
     // *TODO[epic=entries]: move data transformation to service layer
@@ -86,7 +90,7 @@ export async function updateTodayByUserId(
       UPDATE daily_check_ins
       SET ${db(data)}
       WHERE user_id = ${input.userId}
-      AND check_in_date = CURRENT_DATE
+      AND check_in_date = COALESCE(${date}, CURRENT_DATE)
       RETURNING *
     `;
 
