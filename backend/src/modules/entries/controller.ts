@@ -35,6 +35,19 @@ export async function getTodaysReport(
   });
 }
 
+export async function getAllReports(
+  request: FastifyRequest,
+  reply: FastifyReply,
+) {
+  const claims = requireAuthClaims(request);
+  const dailyReports = await service.getAllReports(claims.sub);
+
+  return reply.status(200).send({
+    success: true,
+    data: dailyReports,
+  });
+}
+
 export async function updateTodaysCheckIn(
   request: UpdateTodayDailyCheckInRequest,
   reply: FastifyReply,
