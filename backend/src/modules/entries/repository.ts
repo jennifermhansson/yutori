@@ -8,10 +8,17 @@ import type {
   DailyCheckInRow,
 } from "./types";
 
+/**
+|--------------------------------------------------
+| *TODO[epic=entries]: Move data transformation to service layer
+|--------------------------------------------------
+*/
+
 export async function insertDailyCheckIn(
   input: CreateDailyCheckInInput,
 ): Promise<DailyCheckIn> {
   try {
+    // TODO[epic=entries]: Move data transformation to service layer
     const data = toDailyCheckInDbObject(input);
     const rows = await db<DailyCheckInRow[]>`
       INSERT INTO daily_check_ins ${db(data)}
@@ -24,6 +31,7 @@ export async function insertDailyCheckIn(
       throw new DatabaseError({ message: "No row returned" });
     }
 
+    // TODO[epic=entries]: Move data transformation to service layer
     return mapRowToDailyCheckIn(row);
   } catch (error) {
     if (error instanceof BaseError) {
@@ -34,6 +42,7 @@ export async function insertDailyCheckIn(
   }
 }
 
+// TODO[epic=entries]: refactor to get any DailyCheckIn, not just today's
 export async function getTodayByUserId(
   userId: number,
 ): Promise<DailyCheckInRow | null> {
@@ -65,10 +74,12 @@ export async function getAllCheckInsByUser(
   }
 }
 
+// TODO[epic=entries]: rename and refactor to work with any DailyCheckIn
 export async function updateTodayByUserId(
   input: CreateDailyCheckInInput,
 ): Promise<DailyCheckIn | null> {
   try {
+    // *TODO[epic=entries]: move data transformation to service layer
     const data = toDailyCheckInDbObject(input);
 
     const rows = await db<DailyCheckInRow[]>`
@@ -85,6 +96,7 @@ export async function updateTodayByUserId(
       return null;
     }
 
+    // *TODO[epic=entries]: move data transformation to service layer
     return mapRowToDailyCheckIn(row);
   } catch (error) {
     if (error instanceof BaseError) {
