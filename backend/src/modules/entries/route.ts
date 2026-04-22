@@ -3,6 +3,7 @@ import { attachNormalizedClaims } from "../../auth/attachNormalizedClaims";
 import { createDailyCheckInSchema, updateTodayCheckInSchema } from "./schema";
 import * as controller from "./controller";
 
+// TODO[epic=auth]: add preHandler `requireOwnAccount`
 export default async function dailyCheckInRoutes(
   fastifyServer: FastifyInstance,
   _options: FastifyPluginOptions,
