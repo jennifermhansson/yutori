@@ -24,6 +24,13 @@ export default async function dailyCheckInRoutes(
   });
 
   fastifyServer.route({
+    method: "GET",
+    url: "/me/daily-report/all",
+    preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
+    handler: controller.getAllReports,
+  });
+
+  fastifyServer.route({
     method: "PATCH",
     url: "/me/daily-report/today",
     preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
