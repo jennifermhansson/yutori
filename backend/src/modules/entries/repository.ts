@@ -8,12 +8,11 @@ import type {
   DailyCheckInRow,
 } from "./types";
 
-export async function create(
+export async function insertDailyCheckIn(
   input: CreateDailyCheckInInput,
 ): Promise<DailyCheckIn> {
   try {
     const data = toDailyCheckInDbObject(input);
-
     const rows = await db<DailyCheckInRow[]>`
       INSERT INTO daily_check_ins ${db(data)}
       RETURNING *
