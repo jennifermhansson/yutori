@@ -5,6 +5,7 @@ import type {
   DailyCheckInRow,
 } from "./types";
 
+// REVIEW[epic=rename]: Could this be renamed to `toDailyCheckInDomain` (alternatively `CheckInMapper.toDomain`) to align with `UserMapper.toDomain`?
 export function mapRowToDailyCheckIn(row: DailyCheckInRow): DailyCheckIn {
   return {
     id: row.id,
@@ -50,6 +51,7 @@ export function mapRowToDailyCheckIn(row: DailyCheckInRow): DailyCheckIn {
   };
 }
 
+// REVIEW[epic=rename]: Could this be renamed to  `toDailyCheckInEntity` (alternatively `CheckInMapper.toEntity`) to align with `UserMapper.toEntity´?
 export function toDailyCheckInDbObject(input: CreateDailyCheckInInput) {
   return {
     user_id: input.userId,

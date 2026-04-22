@@ -1,5 +1,6 @@
 import type { FastifyRequest } from "fastify";
 
+// REVIEW[epic=rename]: Could this be renamed to  `DailyCheckInCreateRequest`, to align with `UserCreateRequest`?
 export type CreateDailyCheckInInput = {
   userId: number;
   sleepHours: number;
