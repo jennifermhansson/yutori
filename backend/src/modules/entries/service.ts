@@ -42,7 +42,7 @@ export async function getTodaysReport(
 ): Promise<DailyReport | null> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
-  const dailyCheckInRow = await repository.getTodayByUserId(user.id);
+  const dailyCheckInRow = await repository.getCheckInByUserIdAndDate(user.id, null);
 
   if (!dailyCheckInRow) {
     return null;
@@ -70,7 +70,7 @@ export async function updateTodaysCheckIn(
     ...normalizeBooleanFields(input),
   };
 
-  const updated = await repository.updateTodayByUserId(normalizedInput);
+  const updated = await repository.updateCheckInByUserIdAndDate(normalizedInput, null);
 
   if (!updated) {
     throw new NotFoundError({
