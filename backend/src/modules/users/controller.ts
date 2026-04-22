@@ -10,7 +10,7 @@ export async function createOrLoginUser(
   const claims = requireAuthClaims(request);
   const { user, isNew } = await service.createOrLoginUser(claims);
 
-  reply.status(isNew ? 201 : 200).send(user);
+  reply.status(isNew ? 201 : 200).send({ success: true, data: user });
 }
 
 export async function getUserById(
@@ -19,7 +19,7 @@ export async function getUserById(
 ): Promise<void> {
   const user = await service.getUserById(request.params.id);
 
-  reply.status(200).send(user);
+  reply.status(200).send({ success: true, data: user });
 }
 
 export async function getUserByAuth0Sub(
@@ -28,7 +28,7 @@ export async function getUserByAuth0Sub(
 ): Promise<void> {
   const user = await service.getUserByAuth0Sub(request.params.auth0Sub);
 
-  reply.status(200).send(user);
+  reply.status(200).send({ success: true, data: user });
 }
 
 export async function getAllUsers(
@@ -37,7 +37,7 @@ export async function getAllUsers(
 ): Promise<void> {
   const users = await service.getAllUsers();
 
-  reply.status(200).send(users);
+  reply.status(200).send({ success: true, data: users });
 }
 
 export async function updateUser(
@@ -49,14 +49,14 @@ export async function updateUser(
 ): Promise<void> {
   const updatedUser = await service.updateUser(request.params.id, request.body);
 
-  reply.status(200).send(updatedUser);
+  reply.status(200).send({ success: true, data: updatedUser });
 }
 
 export async function deleteUser(
   request: FastifyRequest<{ Params: { id: number } }>,
   reply: FastifyReply,
 ): Promise<void> {
-  const deleted = await service.deleteUser(request.params.id);
+  await service.deleteUser(request.params.id);
 
-  reply.status(204).send(deleted);
+  reply.status(204).send();
 }
