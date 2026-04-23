@@ -2,7 +2,7 @@ import { apiFetch } from "./client";
 import type {
   DailyCheckInFormData,
   DailyCheckInPayload,
-} from "../features/daily-check-in/types/dailyCheckin";
+} from "../features/daily-check-in/types/dailyCheckIn";
 
 type ApiSuccess<T> = {
   success: boolean;

@@ -3,7 +3,7 @@ import { getTodayDailyReport } from "../../../api/dailyReport";
 import type {
   DailyCheckInData,
   DailyCheckInViewMode,
-} from "../types/dailyCheckin";
+} from "../types/dailyCheckIn";
 
 type UseTodayDailyCheckInProps = {
   accessToken: string;

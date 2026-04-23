@@ -1,4 +1,4 @@
-import type { DailyCheckInFormData } from "../types/dailyCheckin";
+import type { DailyCheckInFormData } from "../types/dailyCheckIn";
 
 export const initialDailyCheckInFormData: DailyCheckInFormData = {
   sleepHours: 0,
