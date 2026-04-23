@@ -1,9 +1,4 @@
 import { useState, type FormEvent } from "react";
-import type {
-  DailyCheckInBooleanField,
-  DailyCheckInData,
-  DailyCheckInPayload,
-} from "../types/dailyCheckin";
 import { initialDailyCheckInFormData } from "../constants/initialFormData";
 import { BOOLEAN_FIELD_GROUPS } from "../constants/dailyCheckInFields";
 import { resolveSleepHours, type SleepInputMode } from "../utils/sleepHours";
@@ -11,6 +6,11 @@ import {
   createDailyReport,
   updateTodayDailyReport,
 } from "../../../api/dailyReport";
+import type {
+  DailyCheckInBooleanField,
+  DailyCheckInData,
+  DailyCheckInPayload,
+} from "../types/dailyCheckIn";
 
 type Props = {
   accessToken: string;

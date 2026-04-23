@@ -1,4 +1,4 @@
-import type { DailyCheckInData } from "../types/dailyCheckin";
+import type { DailyCheckInData } from "../types/dailyCheckIn";
 
 type Props = {
   checkIn: DailyCheckInData;
