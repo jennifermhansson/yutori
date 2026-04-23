@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import type { DailyCheckInFormData } from "../../types/dailyCheckin";
+import type { DailyCheckInFormData } from "../types/dailyCheckin";
 import DailyCheckInForm from "./DailyCheckInForm";
-import { getTodayDailyReport } from "../../api/dailyReport";
+import { getTodayDailyReport } from "../../../api/dailyReport";
 import DailyCheckInPrompt from "./DailyCheckInPrompt";
-import { getTodayDateKey } from "../../utils/getTodaysDate";
+import { getTodayDateKey } from "../utils/getTodaysDate";
 
 const PROMPT_DISMISSED = "daily-checkin-prompt-dismissed";
 
