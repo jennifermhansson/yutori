@@ -2,6 +2,10 @@ import { useEffect, useState } from "react";
 import type { DailyCheckInFormData } from "../../types/dailyCheckin";
 import DailyCheckInForm from "./DailyCheckInForm";
 import { getTodayDailyReport } from "../../api/dailyReport";
+import DailyCheckInPrompt from "./DailyCheckInPrompt";
+import { getTodayDateKey } from "../../utils/getTodaysDate";
+
+const PROMPT_DISMISSED = "daily-checkin-prompt-dismissed";
 
 interface DailyCheckInWidgetProps {
   accessToken: string;
@@ -13,6 +17,9 @@ export const DailyCheckInWidget = ({
   const [report, setReport] = useState<DailyCheckInFormData | null>(null);
   const [loadingReport, setLoadingReport] = useState(true);
   const [viewMode, setViewMode] = useState<"view" | "create" | "edit">("view");
+  const [isPromptDismissed, setIsPromptDismissed] = useState(() => {
+    return localStorage.getItem(PROMPT_DISMISSED) === getTodayDateKey();
+  });
 
   useEffect(() => {
     async function fetchReport() {
@@ -66,23 +73,32 @@ export const DailyCheckInWidget = ({
   }
 
   // VIEW MODE
+  if (!report && !isPromptDismissed) {
+    return (
+      <DailyCheckInPrompt
+        isOpen={true}
+        onClose={() => {
+          localStorage.setItem(PROMPT_DISMISSED, getTodayDateKey());
+          setIsPromptDismissed(true);
+        }}
+        onRegister={() => setViewMode("create")}
+      />
+    );
+  }
 
-  // No report and encorage to fill the daylyreport
   if (!report) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-        <div className="bg-white w-52 max-w-sm rounded-xl p-7 text-center shadow-xl shadow-black/30">
-          <p className="mb-4 text-s text-main">
-            You haven't created <br />a report for today!
-          </p>
+      <div className="bg-white w-52 max-w-sm rounded-xl p-7 text-center shadow-xl shadow-black/30">
+        <p className="mb-4 text-s text-main">
+          You haven't created a report for today.
+        </p>
 
-          <button
-            className="rounded-lg bg-primary px-3 py-3 font-semibold text-inverted shadow-sm transition hover:bg-primary-hover mx-auto"
-            onClick={() => setViewMode("create")}
-          >
-            Register your day
-          </button>
-        </div>
+        <button
+          className="rounded-lg bg-primary px-3 py-2 font-semibold text-inverted shadow-sm transition hover:bg-primary-hover"
+          onClick={() => setViewMode("create")}
+        >
+          Create today's check-in
+        </button>
       </div>
     );
   }

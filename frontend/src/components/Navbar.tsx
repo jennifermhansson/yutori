@@ -6,21 +6,21 @@ export const Navbar = () => {
 
   return (
     <nav className="mx-auto flex gap-2.5 p-2.5">
-      <NavLink to="/">Hem</NavLink>
-      <NavLink to="/about">Om oss</NavLink>
+      <NavLink to="/">Home</NavLink>
+      <NavLink to="/about">About</NavLink>
 
-      {isAuthenticated && <NavLink to="/dashboard">Min Sida</NavLink>}
+      {isAuthenticated && <NavLink to="/dashboard">Dashboard</NavLink>}
 
       <div>
         {!isAuthenticated ? (
-          <button onClick={() => loginWithRedirect()}>Logga in</button>
+          <button onClick={() => loginWithRedirect()}>Log in</button>
         ) : (
           <button
             onClick={() =>
               logout({ logoutParams: { returnTo: window.location.origin } })
             }
           >
-            Logga ut
+            Log out
           </button>
         )}
       </div>
