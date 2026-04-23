@@ -1,8 +1,11 @@
+import { NavLink } from "react-router-dom";
+
 const Footer = () => {
   return (
-    <footer className="mx-auto max-w-[400px] flex-grow w-full ">
-      <p className="text-xs text-center text-main">Team 14 Olives</p>
-      <p className="text-[6px] text-center text-gray-400 uppercase text-muted">
+    <footer className="mx-auto max-w-400px grow w-full ">
+      <NavLink to="about">
+      <p className="text-xs text-center text-main">Team 14 Olives</p></NavLink>
+      <p className="text-[6px] text-center uppercase text-muted">
         © Copy it! It's your right 2026
       </p>
     </footer>

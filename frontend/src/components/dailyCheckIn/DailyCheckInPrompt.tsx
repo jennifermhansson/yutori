@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Icons } from '../../utils/iconsLibrary';
 
 type Props = {
   isOpen: boolean;
@@ -43,13 +44,13 @@ export default function DailyCheckInPrompt({
         <button
           type="button"
           aria-label="Close prompt"
-          className="absolute right-2 top-2 bg-transparent p-1 text-sm text-main/70 transition hover:text-main"
+          className="absolute right-1 top-1 bg-transparent p-1 text-sm text-main/70 transition hover:text-main"
           onClick={onClose}
         >
-          x
+          <Icons.Close className="" />
         </button>
 
-        <p className="mb-4 text-s text-main">
+        <p className="mb-4 mt-5 text-s text-main">
           You haven't created <br />a report for today!
         </p>
 

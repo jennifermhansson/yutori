@@ -1,11 +1,12 @@
-import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
+import LoginButton from "../components/LoginButton";
 
 const Home = () => {
-  const { user } = useAuthenticatedUser();
   return (
     <div>
-      <h1>Welcome {user?.name} to Burnout Radar</h1>
+      <h1>Welcome to Burnout Radar</h1>
       <p>A project by the 14 olives</p>
+      <div className="bg-base w-full h-40 m-1 p-1"></div>
+      <LoginButton />
     </div>
   );
 };
