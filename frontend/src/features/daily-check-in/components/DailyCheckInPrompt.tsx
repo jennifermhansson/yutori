@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Icons } from '../../utils/iconsLibrary';
+import { Icons } from "../../../utils/iconsLibrary";
 
 type Props = {
   isOpen: boolean;
