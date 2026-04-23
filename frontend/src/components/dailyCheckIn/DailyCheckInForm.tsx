@@ -7,7 +7,10 @@ import type {
 import { initialDailyCheckInFormData } from "../../constants/initialFormData";
 import { BOOLEAN_FIELD_GROUPS } from "../../constants/dailyCheckInFields";
 import { resolveSleepHours, type SleepInputMode } from "../../utils/sleepHours";
-import { createDailyReport, updateTodayDailyReport } from "../../api/dailyReport";
+import {
+  createDailyReport,
+  updateTodayDailyReport,
+} from "../../api/dailyReport";
 
 type Props = {
   accessToken: string;
@@ -95,7 +98,7 @@ export default function DailyCheckInForm({
             type="button"
             onClick={() => setSleepMode("time-range")}
           >
-            From / Till
+            From / To
           </button>
         </div>
 
