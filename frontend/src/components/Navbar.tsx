@@ -1,29 +1,23 @@
 import { NavLink } from "react-router-dom";
 import { useAuth0 } from "@auth0/auth0-react";
+import { Icons } from '../utils/iconsLibrary';
 
 export const Navbar = () => {
-  const { isAuthenticated, loginWithRedirect, logout } = useAuth0();
+  const { isAuthenticated } = useAuth0();
 
   return (
-    <nav className="mx-auto flex gap-2.5 p-2.5">
-      <NavLink to="/">Home</NavLink>
-      <NavLink to="/about">About</NavLink>
+    <>
+      {isAuthenticated && (
+        <nav className="w-full h-20 mx-auto gap-10 flex p-2.5 pt-5 border border-gray-50 bg-base">
+          <NavLink to="/dashboard">
+            <Icons.Start className="w-10 h-10 text-muted" />
+          </NavLink>
 
-      {isAuthenticated && <NavLink to="/dashboard">Dashboard</NavLink>}
-
-      <div>
-        {!isAuthenticated ? (
-          <button onClick={() => loginWithRedirect()}>Log in</button>
-        ) : (
-          <button
-            onClick={() =>
-              logout({ logoutParams: { returnTo: window.location.origin } })
-            }
-          >
-            Log out
-          </button>
-        )}
-      </div>
-    </nav>
+          <NavLink to="/profile">
+            <Icons.Profile className="w-10 h-10 mb-1 text-muted" />
+          </NavLink>
+        </nav>
+      )}
+    </>
   );
 };
