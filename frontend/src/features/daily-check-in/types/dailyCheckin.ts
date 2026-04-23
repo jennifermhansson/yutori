@@ -1,4 +1,4 @@
-export type DailyCheckInFormData = {
+export type DailyCheckInData = {
   sleepHours: number;
   sleepRating: number;
   checkInDate: string;
@@ -42,7 +42,7 @@ export type DailyCheckInFormData = {
 };
 
 export type DailyCheckInBooleanField = Exclude<
-  keyof DailyCheckInFormData,
+  keyof DailyCheckInData,
   "sleepHours" | "sleepRating" | "checkInDate"
 >;
 
@@ -51,9 +51,4 @@ export type DailyCheckInPayload = {
   sleepRating: number;
 } & Partial<Record<DailyCheckInBooleanField, boolean>>;
 
-export type DailyCheckInFormProps = {
-  accessToken: string;
-  initialData?: DailyCheckInFormData;
-  mode?: "create" | "edit";
-  onSuccess?: (data: DailyCheckInFormData) => void;
-};
+export type DailyCheckInViewMode = "view" | "create" | "edit";

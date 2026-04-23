@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { useAuth0 } from "@auth0/auth0-react";
-import { Icons } from '../utils/iconsLibrary';
+import { Icons } from "./ui/iconsLibrary";
 
 export const Navbar = () => {
   const { isAuthenticated } = useAuth0();

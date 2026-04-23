@@ -1,15 +1,12 @@
 import { useState, type FormEvent } from "react";
 import type {
   DailyCheckInBooleanField,
-  DailyCheckInFormData,
+  DailyCheckInData,
   DailyCheckInPayload,
 } from "../types/dailyCheckin";
 import { initialDailyCheckInFormData } from "../constants/initialFormData";
 import { BOOLEAN_FIELD_GROUPS } from "../constants/dailyCheckInFields";
-import {
-  resolveSleepHours,
-  type SleepInputMode,
-} from "../utils/sleepHours";
+import { resolveSleepHours, type SleepInputMode } from "../utils/sleepHours";
 import {
   createDailyReport,
   updateTodayDailyReport,
@@ -17,23 +14,28 @@ import {
 
 type Props = {
   accessToken: string;
-  initialData?: DailyCheckInFormData;
+  initialData?: DailyCheckInData;
   mode?: "create" | "edit";
-  onSuccess?: (data: DailyCheckInFormData) => void;
+  onSuccess?: (data: DailyCheckInData) => void;
+  onCancel?: () => void;
 };
+
+// Handles form state and submit for create or edit check-in
 
 export default function DailyCheckInForm({
   accessToken,
   initialData,
   mode = "create",
   onSuccess,
+  onCancel,
 }: Props) {
-  const [formData, setFormData] = useState<DailyCheckInFormData>(
+  const [formData, setFormData] = useState<DailyCheckInData>(
     initialData ?? initialDailyCheckInFormData,
   );
   const [sleepMode, setSleepMode] = useState<SleepInputMode>("hours");
   const [sleepFrom, setSleepFrom] = useState("");
   const [sleepTo, setSleepTo] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   function toggleField(field: DailyCheckInBooleanField) {
     setFormData((prev) => ({
@@ -72,34 +74,46 @@ export default function DailyCheckInForm({
     };
 
     try {
-      const savedData =
+      setIsSubmitting(true);
+
+      const savedCheckIn =
         mode === "edit"
           ? await updateTodayDailyReport(accessToken, payload)
           : await createDailyReport(accessToken, payload);
 
-      onSuccess?.(savedData);
+      onSuccess?.(savedCheckIn);
     } catch (error) {
       console.error(error);
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>{mode === "edit" ? "Edit daily check-in" : "Daily check-in"}</h2>
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-6"
+    >
+      <h2 className="text-lg font-semibold text-main">
+        {mode === "edit" ? "Edit daily check-in" : "Daily check-in"}
+      </h2>
 
       <div>
-        <label>Sleep Hours</label>
+        <label className="mb-2 block font-medium">Sleep Hours</label>
 
-        <div>
+        <div className="mb-3 flex gap-2">
           <button
             type="button"
             onClick={() => setSleepMode("hours")}
+            className="rounded-md border px-3 py-2"
           >
             Hours
           </button>
+
           <button
             type="button"
             onClick={() => setSleepMode("time-range")}
+            className="rounded-md border px-3 py-2"
           >
             From / To
           </button>
@@ -115,63 +129,92 @@ export default function DailyCheckInForm({
                 sleepHours: Number(e.target.value),
               }))
             }
+            className="rounded-md border px-3 py-2"
           />
         ) : (
-          <>
+          <div className="flex gap-2">
             <input
               type="time"
               value={sleepFrom}
               onChange={(e) => setSleepFrom(e.target.value)}
+              className="rounded-md border px-3 py-2"
             />
+
             <input
               type="time"
               value={sleepTo}
               onChange={(e) => setSleepTo(e.target.value)}
+              className="rounded-md border px-3 py-2"
             />
-          </>
+          </div>
         )}
       </div>
 
       <div>
-        <label>Sleep rating</label>
-        {[1, 2, 3, 4, 5].map((n) => (
-          <button
-            key={n}
-            type="button"
-            onClick={() =>
-              setFormData((prev) => ({
-                ...prev,
-                sleepRating: n,
-              }))
-            }
-          >
-            {n}
-          </button>
-        ))}
+        <label className="mb-2 block font-medium">Sleep rating</label>
+
+        <div className="flex gap-2">
+          {[1, 2, 3, 4, 5].map((rating) => (
+            <button
+              key={rating}
+              type="button"
+              onClick={() =>
+                setFormData((prev) => ({
+                  ...prev,
+                  sleepRating: rating,
+                }))
+              }
+              className="rounded-md border px-3 py-2"
+            >
+              {rating}
+            </button>
+          ))}
+        </div>
       </div>
 
       {BOOLEAN_FIELD_GROUPS.map((group) => (
         <div key={group.title}>
-          <h3>{group.title}</h3>
+          <h3 className="mb-2 font-semibold">{group.title}</h3>
 
-          {group.fields.map((field) => (
-            <button
-              key={field.name}
-              type="button"
-              onClick={() => toggleField(field.name)}
-            >
-              {field.emoji} {field.label}:{" "}
-              {formData[field.name] === null
-                ? "Not set"
-                : formData[field.name]
-                  ? "Yes"
-                  : "No"}
-            </button>
-          ))}
+          <div className="flex flex-col gap-2">
+            {group.fields.map((field) => (
+              <button
+                key={field.name}
+                type="button"
+                onClick={() => toggleField(field.name)}
+                className="rounded-md border px-3 py-2 text-left"
+              >
+                {field.emoji} {field.label}:{" "}
+                {formData[field.name] === null
+                  ? "Not set"
+                  : formData[field.name]
+                    ? "Yes"
+                    : "No"}
+              </button>
+            ))}
+          </div>
         </div>
       ))}
 
-      <button type="submit">{mode === "edit" ? "Update" : "Save"}</button>
+      <div className="flex gap-3">
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="rounded-lg bg-primary px-4 py-2 font-semibold text-inverted shadow-sm transition hover:bg-primary-hover disabled:opacity-50"
+        >
+          {isSubmitting ? "Saving..." : mode === "edit" ? "Update" : "Save"}
+        </button>
+
+        {onCancel ? (
+          <button
+            type="button"
+            onClick={onCancel}
+            className="rounded-lg border px-4 py-2 font-semibold"
+          >
+            Cancel
+          </button>
+        ) : null}
+      </div>
     </form>
   );
 }
