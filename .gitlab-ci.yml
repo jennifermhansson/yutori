@@ -3,7 +3,7 @@ stages:
   - build_validation
   - build
   - deploy
-  # - cleanup
+  - cleanup
 
 lint frontend:
   stage: lint
@@ -136,7 +136,7 @@ deploy burnout:
   environment:
     name: $CI_COMMIT_REF_SLUG
     url: https://$CI_PROJECT_NAMESPACE_SLUG-$CI_PROJECT_NAME-$CI_COMMIT_REF_SLUG.doe25.swarm.chas-lab.dev/docs
-    # on_stop: stop_review
+    on_stop: stop_review
   before_script:
     - pip install requests
   script:
@@ -145,17 +145,19 @@ deploy burnout:
     - if: $CI_MERGE_REQUEST_ID
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
     - if: $CI_COMMIT_REF_NAME =~ /\//
-#
-# stop_review:
-#   stage: cleanup
-#   image: python:3.14-alpine
-#   environment:
-#     name: $CI_COMMIT_REF_SLUG
-#     action: stop
-#   before_script:
-#     - pip install requests
-#   script:
-#     - python scripts/delete-stack.py
-#   rules:
-#     - if: $CI_MERGE_REQUEST_ID
-#       when: manual
+
+stop_review:
+  stage: cleanup
+  image: python:3.14-alpine
+  environment:
+    name: $CI_COMMIT_REF_SLUG
+    action: stop
+  before_script:
+    - pip install requests
+  script:
+    - python scripts/delete-stack.py
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
+      when: manual
+    - if: $CI_COMMIT_REF_NAME =~ /\//
+      when: manual
