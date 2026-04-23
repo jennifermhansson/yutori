@@ -1,5 +1,5 @@
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
-import { DailyCheckInWidget } from "../features/daily-check-in/components/DailyCheckInWidget";
+import DailyCheckInWidget from "../features/daily-check-in/components/DailyCheckInWidget";
 import { Navbar } from "../components/Navbar";
 
 export default function Dashboard() {
