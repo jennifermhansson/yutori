@@ -1,6 +1,9 @@
 stages:
   - lint
   - build_validation
+  - build
+  - deploy
+  - cleanup
 
 lint frontend:
   stage: lint
@@ -42,7 +45,17 @@ lint yaml:
   rules:
     - changes:
         - ".gitlab-ci.yml"
-        - "docker-compose.yml"
+        - "docker-compose.*yml"
+
+lint python:
+  stage: lint
+  image: python:3.14-alpine
+  script:
+    - pip install flake8
+    - flake8 scripts/
+  rules:
+    - changes:
+        - "scripts/**/*"
 
 build_validation frontend:
   stage: build_validation
@@ -61,7 +74,84 @@ build_validation backend:
   script:
     - cd backend
     - bun install
-    - bun build --target=bun ./src/index.ts
+    - bun run build
   rules:
     - changes:
         - "backend/**/*"
+
+build frontend:
+  stage: build
+  image: docker:29
+  before_script:
+    - docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+  script:
+    - |
+      if test $CI_COMMIT_REF_NAME = $CI_DEFAULT_BRANCH; then REGISTRY_TAG=latest;
+      else REGISTRY_TAG=$CI_COMMIT_REF_SLUG; fi
+      docker buildx build \
+      --build-arg VITE_AUTH0_DOMAIN=$VITE_AUTH0_DOMAIN \
+      --build-arg VITE_AUTH0_CLIENT_ID=$VITE_AUTH0_CLIENT_ID \
+      --provenance=false \
+      -f frontend/Dockerfile \
+      -t $CI_REGISTRY_IMAGE/frontend:$REGISTRY_TAG \
+      --cache-from=$CI_REGISTRY_IMAGE/frontend:$REGISTRY_TAG \
+      --push frontend/
+      echo "REGISTRY_TAG=$REGISTRY_TAG" >> build.env
+  artifacts:
+    reports:
+      dotenv: build.env
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+
+build backend:
+  stage: build
+  image: docker:29
+  before_script:
+    - docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+  script:
+    - |
+      if test $CI_COMMIT_REF_NAME = $CI_DEFAULT_BRANCH; then REGISTRY_TAG=latest;
+      else REGISTRY_TAG=$CI_COMMIT_REF_SLUG; fi
+      docker buildx build \
+      --provenance=false \
+      -f backend/Dockerfile \
+      -t $CI_REGISTRY_IMAGE/backend:$REGISTRY_TAG \
+      --cache-from=$CI_REGISTRY_IMAGE/backend:$REGISTRY_TAG \
+      --push backend/
+      echo "REGISTRY_TAG=$REGISTRY_TAG" >> build.env
+  artifacts:
+    reports:
+      dotenv: build.env
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+
+deploy burnout:
+  stage: deploy
+  image: python:3.14-alpine
+  environment:
+    name: $CI_COMMIT_REF_SLUG
+    url: https://$CI_PROJECT_NAMESPACE_SLUG-$CI_PROJECT_NAME-$CI_COMMIT_REF_SLUG.doe25.swarm.chas-lab.dev
+    on_stop: stop_review
+  before_script:
+    - pip install requests
+  script:
+    - python scripts/deploy.py
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+
+stop_review:
+  stage: cleanup
+  image: python:3.14-alpine
+  environment:
+    name: $CI_COMMIT_REF_SLUG
+    action: stop
+  before_script:
+    - pip install requests
+  script:
+    - python scripts/delete-stack.py
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
+      when: manual
