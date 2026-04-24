@@ -103,7 +103,6 @@ build frontend:
   rules:
     - if: $CI_MERGE_REQUEST_ID
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-    - if: $CI_COMMIT_REF_NAME =~ /\//
 
 build backend:
   stage: build
@@ -127,8 +126,6 @@ build backend:
   rules:
     - if: $CI_MERGE_REQUEST_ID
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-    - if: $CI_COMMIT_REF_NAME =~ /\//
-
 
 deploy burnout:
   stage: deploy
@@ -144,7 +141,6 @@ deploy burnout:
   rules:
     - if: $CI_MERGE_REQUEST_ID
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-    - if: $CI_COMMIT_REF_NAME =~ /\//
 
 stop_review:
   stage: cleanup
@@ -158,6 +154,4 @@ stop_review:
     - python scripts/delete-stack.py
   rules:
     - if: $CI_MERGE_REQUEST_ID
-      when: manual
-    - if: $CI_COMMIT_REF_NAME =~ /\//
       when: manual
