@@ -1,6 +1,6 @@
-import type { DailyCheckInFormData } from "../types/dailyCheckIn";
+import type { DailyCheckInData } from "../types/dailyCheckIn";
 
-export const initialDailyCheckInFormData: DailyCheckInFormData = {
+export const initialDailyCheckInFormData: DailyCheckInData = {
   sleepHours: 0,
   sleepRating: 0,
   checkInDate: new Date().toISOString().split("T")[0],
