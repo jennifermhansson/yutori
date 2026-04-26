@@ -20,8 +20,6 @@ type Props = {
   onCancel?: () => void;
 };
 
-// Handles form state and submit for create or edit check-in
-
 export default function DailyCheckInForm({
   accessToken,
   initialData,

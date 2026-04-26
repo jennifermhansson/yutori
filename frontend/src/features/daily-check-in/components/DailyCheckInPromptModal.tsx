@@ -7,8 +7,6 @@ type Props = {
   onRegister: () => void;
 };
 
-// Modal prompting user to create todays check-in
-
 export default function DailyCheckInPromptModal({
   isOpen,
   onClose,

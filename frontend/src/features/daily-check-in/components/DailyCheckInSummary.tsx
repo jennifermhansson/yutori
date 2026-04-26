@@ -4,8 +4,6 @@ type Props = {
   checkIn: DailyCheckInData;
 };
 
-// Shows a summary of todays check-in data
-
 function formatBoolean(value: boolean | null) {
   if (value === null) return "Not set";
   return value ? "Yes" : "No";

@@ -8,8 +8,6 @@ type Props = {
   accessToken: string;
 };
 
-// Controls the daily check-in flow and decides which view to render
-
 export default function DailyCheckInWidget({ accessToken }: Props) {
   const {
     todayCheckIn,

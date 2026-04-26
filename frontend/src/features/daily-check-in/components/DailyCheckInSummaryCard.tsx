@@ -6,8 +6,6 @@ type Props = {
   onEdit: () => void;
 };
 
-// Displays saved check-in with summary and edit action
-
 export default function DailyCheckInCard({ checkIn, onEdit }: Props) {
   return (
     <div className="rounded-xl bg-white p-6 shadow-xl shadow-black/20">
