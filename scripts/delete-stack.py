@@ -10,9 +10,7 @@ ci_default_branch = os.environ["CI_DEFAULT_BRANCH"]
 ci_project_name = os.environ["CI_PROJECT_NAME"]
 ci_project_namespace_slug = os.environ["CI_PROJECT_NAMESPACE_SLUG"]
 
-stack_name = (
-        f"{ci_project_namespace_slug}-{ci_project_name}-{ci_commit_ref_slug}"
-        )
+stack_name = f"{ci_project_name}-{ci_commit_ref_slug}"
 if ci_commit_ref_name == ci_default_branch:
     raise RuntimeError("Cannot delete main stack!")
 
