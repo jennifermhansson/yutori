@@ -1,54 +1,19 @@
-import type { FastifyRequest } from "fastify";
+/**
+|--------------------------------------------------
+| 1. Domain: Main business logic model (CheckInDomain)
+| 2. API: Incoming data (CheckInCreateRequest, CheckInUpdateRequest)
+| 3. Internal: Payload with userId (CheckInCreatePayload, CheckInUpdatePayload)
+| 4. Database: Entity (CheckInEntity)
+| 5. API: Public user data (DailyReport)
+|--------------------------------------------------
+*/
 
-// REVIEW[epic=rename]: Could this be renamed to  `DailyCheckInCreateRequest`, to align with `UserCreateRequest`?
-export type CreateDailyCheckInInput = {
-  userId: number;
-  sleepHours: number;
-  sleepRating: number;
-  didWalk?: boolean;
-  didWorkout?: boolean;
-  didReflection?: boolean;
-  didOneImportantTask?: boolean;
-  didOneChore?: boolean;
-  isSick?: boolean;
-  hasHangover?: boolean;
-  hasInsomnia?: boolean;
-  hasFatigue?: boolean;
-  hasHeadache?: boolean;
-  hasMigraine?: boolean;
-  hasBrainfog?: boolean;
-  hasCravings?: boolean;
-  feelsFocused?: boolean;
-  feelsExcited?: boolean;
-  feelsHappy?: boolean;
-  feelsEnergetic?: boolean;
-  feelsInspired?: boolean;
-  feelsCalm?: boolean;
-  feelsConfident?: boolean;
-  feelsDrivenMotivated?: boolean;
-  feelsOptimisticUplifted?: boolean;
-  feelsAnxious?: boolean;
-  feelsStressed?: boolean;
-  feelsUnfocused?: boolean;
-  feelsTired?: boolean;
-  feelsNumb?: boolean;
-  feelsDrained?: boolean;
-  feelsIrritable?: boolean;
-  feelsWithdrawnIsolated?: boolean;
-  feelsSelfCritical?: boolean;
-  feelsGuilty?: boolean;
-  feelsObsessiveThoughts?: boolean;
-  checkInDate?: string;
-};
-
-export type CreateDailyCheckInBody = Omit<CreateDailyCheckInInput, "userId">;
-
-export type UpdateDailyCheckInInput = Omit<
-  CreateDailyCheckInInput,
-  "userId"
->;
-
-export type DailyCheckIn = {
+/**
+|--------------------------------------------------
+| Domain: Main business logic model (camelCase, includes all fields)
+|--------------------------------------------------
+*/
+export type CheckInDomain = {
   id: number;
   userId: number;
   sleepHours: number;
@@ -91,17 +56,68 @@ export type DailyCheckIn = {
   updatedAt: string;
 };
 
-export type DailyReport = Omit<DailyCheckIn, "id" | "userId">;
+/**
+|--------------------------------------------------
+| API: Incoming data from frontend (no userId)
+|--------------------------------------------------
+*/
+export type CheckInCreateRequest = Omit<
+  CheckInDomain,
+  "id" | "userId" | "createdAt" | "updatedAt"
+>;
+export type CheckInUpdateRequest = Partial<CheckInCreateRequest>;
 
-export type CreateDailyCheckInRequest = FastifyRequest<{
-  Body: CreateDailyCheckInBody;
-}>;
+/**
+|--------------------------------------------------
+| Internal: Payload
+|--------------------------------------------------
+*/
 
-export type UpdateDailyCheckInRequest = FastifyRequest<{
-  Body: UpdateDailyCheckInInput;
-}>;
+export type CheckInCreateInput = CheckInCreateRequest & { userId: number };
 
-export type DailyCheckInRow = {
+// export type CheckInPayload = {
+//   userId: number;
+//   sleepHours: number;
+//   sleepRating: number;
+//   didWalk?: boolean;
+//   didWorkout?: boolean;
+//   didReflection?: boolean;
+//   didOneImportantTask?: boolean;
+//   didOneChore?: boolean;
+//   isSick?: boolean;
+//   hasHangover?: boolean;
+//   hasInsomnia?: boolean;
+//   hasFatigue?: boolean;
+//   hasHeadache?: boolean;
+//   hasMigraine?: boolean;
+//   hasBrainfog?: boolean;
+//   hasCravings?: boolean;
+//   feelsFocused?: boolean;
+//   feelsExcited?: boolean;
+//   feelsHappy?: boolean;
+//   feelsEnergetic?: boolean;
+//   feelsInspired?: boolean;
+//   feelsCalm?: boolean;
+//   feelsConfident?: boolean;
+//   feelsDrivenMotivated?: boolean;
+//   feelsOptimisticUplifted?: boolean;
+//   feelsAnxious?: boolean;
+//   feelsStressed?: boolean;
+//   feelsUnfocused?: boolean;
+//   feelsTired?: boolean;
+//   feelsNumb?: boolean;
+//   feelsDrained?: boolean;
+//   feelsIrritable?: boolean;
+//   feelsWithdrawnIsolated?: boolean;
+//   feelsSelfCritical?: boolean;
+//   feelsGuilty?: boolean;
+//   feelsObsessiveThoughts?: boolean;
+//   checkInDate?: string;
+// };
+
+export type DailyReport = Omit<CheckInDomain, "id" | "userId">;
+
+export type CheckInEntity = {
   id: number;
   user_id: number;
   sleep_hours: number;

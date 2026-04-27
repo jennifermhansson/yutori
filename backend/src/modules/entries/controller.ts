@@ -1,13 +1,10 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
 import * as service from "./service";
-import type {
-  CreateDailyCheckInRequest,
-  UpdateDailyCheckInRequest,
-} from "./types";
+import type { CheckInCreateRequest, CheckInUpdateRequest } from "./types";
 import { requireAuthClaims } from "../../auth/attachNormalizedClaims";
 
 export async function createDailyCheckIn(
-  request: CreateDailyCheckInRequest,
+  request: FastifyRequest<{ Body: CheckInCreateRequest }>,
   reply: FastifyReply,
 ) {
   const claims = requireAuthClaims(request);
@@ -49,7 +46,7 @@ export async function getAllReports(
 }
 
 export async function updateTodaysCheckIn(
-  request: UpdateDailyCheckInRequest,
+  request: FastifyRequest<{ Body: CheckInUpdateRequest }>,
   reply: FastifyReply,
 ) {
   const claims = requireAuthClaims(request);

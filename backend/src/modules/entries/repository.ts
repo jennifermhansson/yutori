@@ -1,18 +1,18 @@
 import db from "../../db";
 import { BaseError, DatabaseError } from "../../errors/errors";
 import { mapPostgresError } from "../../errors/helpers";
-import { mapRowToDailyCheckIn, toDailyCheckInDbObject } from "./mapper";
+import { mapRowToDailyCheckIn, toCheckInDbObject } from "./mapper";
 import type {
-  CreateDailyCheckInInput,
-  DailyCheckIn,
-  DailyCheckInRow,
+  CheckInPayload,
+  CheckInDomain,
+  CheckInEntity,
 } from "./types";
 
 export async function insertDailyCheckIn(
-  data: Partial<DailyCheckInRow>,
-): Promise<DailyCheckIn> {
+  data: Partial<CheckInEntity>,
+): Promise<CheckInEntity> {
   try {
-    const [row] = await db<DailyCheckInRow[]>`
+    const [row] = await db<CheckInEntity[]>`
       INSERT INTO daily_check_ins ${db(data)}
       RETURNING *
     `;
@@ -21,13 +21,9 @@ export async function insertDailyCheckIn(
       throw new DatabaseError({ message: "No row returned" });
     }
 
-    // TODO[epic=entries]: Move data transformation to service layer
-    return mapRowToDailyCheckIn(row);
+    return row;
   } catch (error) {
-    if (error instanceof BaseError) {
-      throw error;
-    }
-
+    if (error instanceof BaseError) throw error;
     throw mapPostgresError(error);
   }
 }
@@ -35,9 +31,9 @@ export async function insertDailyCheckIn(
 export async function getDailyCheckInByDate(
   userId: number,
   date: string | null,
-): Promise<DailyCheckInRow | null> {
+): Promise<CheckInEntity | null> {
   try {
-    const rows = await db<DailyCheckInRow[]>`
+    const rows = await db<CheckInEntity[]>`
       SELECT *
       FROM daily_check_ins
       WHERE user_id = ${userId}
@@ -53,9 +49,9 @@ export async function getDailyCheckInByDate(
 
 export async function getAllDailyCheckIns(
   userId: number,
-): Promise<DailyCheckInRow[] | null> {
+): Promise<CheckInEntity[] | null> {
   try {
-    const rows = await db<DailyCheckInRow[]>`
+    const rows = await db<CheckInEntity[]>`
     SELECT * from daily_check_ins
     WHERE user_id = ${userId}
     `;
@@ -69,14 +65,14 @@ export async function getAllDailyCheckIns(
 }
 
 export async function updateDailyCheckInByDate(
-  input: CreateDailyCheckInInput,
+  input: CheckInPayload,
   date: string | null,
-): Promise<DailyCheckIn | null> {
+): Promise<CheckInDomain | null> {
   try {
     // *TODO[epic=entries]: move data transformation to service layer
-    const data = toDailyCheckInDbObject(input);
+    const data = toCheckInDbObject(input);
 
-    const rows = await db<DailyCheckInRow[]>`
+    const rows = await db<CheckInEntity[]>`
       UPDATE daily_check_ins
       SET ${db(data)}
       WHERE user_id = ${input.userId}
