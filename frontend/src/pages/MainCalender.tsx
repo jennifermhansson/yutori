@@ -1,6 +1,7 @@
 import dayjs from "dayjs";
 import { useState } from "react";
 import { Calendar } from "@mantine/dates";
+import { Navbar } from "../components/Navbar";
 
 const MainCalender = () => {
   const [selected, setSelected] = useState<string[]>([]);
@@ -16,12 +17,16 @@ const MainCalender = () => {
   };
 
   return (
-    <Calendar
-      getDayProps={(date) => ({
-        selected: selected.some((s) => dayjs(date).isSame(s, "date")),
-        onClick: () => handleSelect(date),
-      })}
-    />
+    <div>
+      <Calendar
+        getDayProps={(date) => ({
+          selected: selected.some((s) => dayjs(date).isSame(s, "date")),
+          onClick: () => handleSelect(date),
+        })}
+      />
+
+      <Navbar />
+    </div>
   );
 };
 
