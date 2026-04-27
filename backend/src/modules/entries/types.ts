@@ -43,7 +43,7 @@ export type CreateDailyCheckInInput = {
 
 export type CreateDailyCheckInBody = Omit<CreateDailyCheckInInput, "userId">;
 
-export type UpdateTodayDailyCheckInInput = Omit<
+export type UpdateDailyCheckInInput = Omit<
   CreateDailyCheckInInput,
   "userId"
 >;
@@ -97,8 +97,8 @@ export type CreateDailyCheckInRequest = FastifyRequest<{
   Body: CreateDailyCheckInBody;
 }>;
 
-export type UpdateTodayDailyCheckInRequest = FastifyRequest<{
-  Body: UpdateTodayDailyCheckInInput;
+export type UpdateDailyCheckInRequest = FastifyRequest<{
+  Body: UpdateDailyCheckInInput;
 }>;
 
 export type DailyCheckInRow = {

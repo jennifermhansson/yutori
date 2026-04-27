@@ -8,24 +8,14 @@ import type {
   DailyCheckInRow,
 } from "./types";
 
-/**
-|--------------------------------------------------
-| *TODO[epic=entries]: Move data transformation to service layer
-|--------------------------------------------------
-*/
-
 export async function insertDailyCheckIn(
-  input: CreateDailyCheckInInput,
+  data: Partial<DailyCheckInRow>,
 ): Promise<DailyCheckIn> {
   try {
-    // TODO[epic=entries]: Move data transformation to service layer
-    const data = toDailyCheckInDbObject(input);
-    const rows = await db<DailyCheckInRow[]>`
+    const [row] = await db<DailyCheckInRow[]>`
       INSERT INTO daily_check_ins ${db(data)}
       RETURNING *
     `;
-
-    const [row] = rows;
 
     if (!row) {
       throw new DatabaseError({ message: "No row returned" });
@@ -42,7 +32,7 @@ export async function insertDailyCheckIn(
   }
 }
 
-export async function getCheckInByUserIdAndDate(
+export async function getDailyCheckInByDate(
   userId: number,
   date: string | null,
 ): Promise<DailyCheckInRow | null> {
@@ -61,7 +51,7 @@ export async function getCheckInByUserIdAndDate(
   }
 }
 
-export async function getAllCheckInsByUserId(
+export async function getAllDailyCheckIns(
   userId: number,
 ): Promise<DailyCheckInRow[] | null> {
   try {
@@ -78,7 +68,7 @@ export async function getAllCheckInsByUserId(
   }
 }
 
-export async function updateCheckInByUserIdAndDate(
+export async function updateDailyCheckInByDate(
   input: CreateDailyCheckInInput,
   date: string | null,
 ): Promise<DailyCheckIn | null> {
