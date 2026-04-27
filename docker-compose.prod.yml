@@ -26,6 +26,7 @@ services:
     image: ${CI_REGISTRY_IMAGE}/backend:${IMAGE_TAG}
     networks:
       - traefik-public
+      - shared_db
     deploy:
       mode: replicated
       replicas: 1
@@ -47,4 +48,6 @@ services:
 
 networks:
   traefik-public:
+    external: true
+  shared_db:
     external: true
