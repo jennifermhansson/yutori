@@ -20,7 +20,7 @@ function App() {
     <Router>
       <AuthSync />
 
-      <main className="bg-surface grow w-full max-w-400px mx-auto p-4 shadow-md md:my-6 md:rounded-2xl">
+      <main className="bg-surface w-96 mx-auto m-10">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

@@ -17,7 +17,7 @@ const MainCalender = () => {
   };
 
   return (
-    <div>
+    <div className="m-10">
       <Calendar
         getDayProps={(date) => ({
           selected: selected.some((s) => dayjs(date).isSame(s, "date")),
