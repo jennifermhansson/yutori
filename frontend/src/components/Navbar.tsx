@@ -20,6 +20,9 @@ export const Navbar = () => {
           <NavLink to="/maincalender">
             <Icons.Calender className="w-10 h-10 mb-1 text-muted" />
           </NavLink>
+          <NavLink to="/daily-check-in">
+            <Icons.Edit className="w-10 h-10 mb-1 text-muted" />
+          </NavLink>
         </nav>
       )}
     </>
