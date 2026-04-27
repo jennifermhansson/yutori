@@ -11,6 +11,8 @@ export default function Dashboard() {
 
   return (
     <>
+     <h1 className="m-3 p-3">BR-logo</h1>
+      <div className="bg-base w-full h-40 p-10"></div>
       <div className="p-10">
         <h1>My page</h1>
         <h3>Welcome back {user?.name} </h3>

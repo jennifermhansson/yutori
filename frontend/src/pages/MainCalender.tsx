@@ -17,14 +17,17 @@ const MainCalender = () => {
   };
 
   return (
-    <div className="m-10">
-      <Calendar
-        getDayProps={(date) => ({
-          selected: selected.some((s) => dayjs(date).isSame(s, "date")),
-          onClick: () => handleSelect(date),
-        })}
-      />
-
+    <div>
+       <h1 className="m-3 p-3">BR-logo</h1>
+      <div className="bg-base w-full h-40 p-10"></div>
+      <div className="m-10">
+        <Calendar
+          getDayProps={(date) => ({
+            selected: selected.some((s) => dayjs(date).isSame(s, "date")),
+            onClick: () => handleSelect(date),
+          })}
+        />
+      </div>
       <Navbar />
     </div>
   );
