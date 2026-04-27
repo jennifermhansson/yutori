@@ -1,31 +1,15 @@
 import type {
   CheckInCreateRequest,
-  CheckInPayload,
   CheckInDomain,
   DailyReport,
   CheckInUpdateRequest,
+  CheckInCreateInput,
+  CheckInUpdateInput,
 } from "./types";
 import * as repository from "./repository";
-import { BOOLEAN_CHECK_IN_FIELDS } from "../../utils/constants";
 import * as usersService from "../users/service";
-import {
-  EntryMapper,
-  mapRowToDailyCheckIn,
-  toDailyCheckInPayload,
-  toDailyReport,
-} from "./mapper";
+import { CheckInMapper } from "./mapper";
 import { NotFoundError } from "../../errors/errors";
-
-function normalizeBooleanFields(
-  input: CheckInPayload,
-): Partial<CheckInPayload> {
-  return Object.fromEntries(
-    BOOLEAN_CHECK_IN_FIELDS.map((field) => [
-      field.key,
-      input[field.key] ?? null,
-    ]),
-  ) as Partial<CheckInPayload>;
-}
 
 /**
 |--------------------------------------------------
@@ -39,17 +23,16 @@ export async function createDailyCheckIn(
 ): Promise<CheckInDomain> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
-  const input = toDailyCheckInPayload(body, user.id);
-  const normalizedInput: CheckInPayload = {
-    ...input,
-    ...normalizeBooleanFields(input),
+  const input: CheckInCreateInput = {
+    userId: user.id,
+    ...body,
   };
 
-  const result = await repository.insertDailyCheckIn(
-    EntryMapper.toCheckInDbObject(normalizedInput),
+  const result = await repository.insertCheckIn(
+    CheckInMapper.toEntityInput(input),
   );
 
-  return EntryMapper.toDailyCheckIn(result);
+  return CheckInMapper.toDomain(result);
 }
 
 export async function updateTodaysCheckIn(
@@ -58,18 +41,13 @@ export async function updateTodaysCheckIn(
 ): Promise<CheckInDomain> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
-  const input: CheckInPayload = {
+  const input: CheckInUpdateInput = {
     userId: user.id,
     ...body,
   };
 
-  const normalizedInput: CheckInPayload = {
-    ...input,
-    ...normalizeBooleanFields(input),
-  };
-
-  const updated = await repository.updateDailyCheckInByDate(
-    normalizedInput,
+  const updated = await repository.updateCheckInByDate(
+    CheckInMapper.toPartialEntityInput(input),
     null,
   );
 
@@ -79,7 +57,7 @@ export async function updateTodaysCheckIn(
     });
   }
 
-  return updated;
+  return CheckInMapper.toDomain(updated);
 }
 
 /**
@@ -93,18 +71,18 @@ export async function getAllReports(
 ): Promise<DailyReport[] | null> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
-  const dailyCheckInRows = await repository.getAllDailyCheckIns(user.id);
+  const checkInEntities = await repository.getAllCheckIns(user.id);
 
-  if (!dailyCheckInRows) {
+  if (!checkInEntities) {
     throw new NotFoundError({ message: "No check-ins found" });
   }
 
-  const dailyCheckIns = dailyCheckInRows.map(
-    (row): CheckInDomain => mapRowToDailyCheckIn(row),
+  const checkIns = checkInEntities.map(
+    (row): CheckInDomain => CheckInMapper.toDomain(row),
   );
 
-  const dailyReports = dailyCheckIns.map(
-    (dailyCheckIn): DailyReport => toDailyReport(dailyCheckIn),
+  const dailyReports = checkIns.map(
+    (checkIn): DailyReport => CheckInMapper.toDailyReport(checkIn),
   );
 
   return dailyReports;
@@ -115,14 +93,15 @@ export async function getTodaysReport(
 ): Promise<DailyReport | null> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
-  const dailyCheckInRow = await repository.getDailyCheckInByDate(user.id, null);
+  const checkInEntity = await repository.getCheckInByDate(user.id, null);
 
-  if (!dailyCheckInRow) {
+  if (!checkInEntity) {
     return null;
   }
 
-  const dailyCheckIn = mapRowToDailyCheckIn(dailyCheckInRow);
-  const { id: _id, userId: _userId, ...todaysReport } = dailyCheckIn;
+  const checkIn = CheckInMapper.toDomain(checkInEntity);
 
-  return todaysReport;
+  const dailyReport = CheckInMapper.toDailyReport(checkIn);
+
+  return dailyReport;
 }

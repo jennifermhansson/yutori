@@ -1,10 +1,12 @@
 /**
 |--------------------------------------------------
-| 1. Domain: Main business logic model (CheckInDomain)
-| 2. API: Incoming data (CheckInCreateRequest, CheckInUpdateRequest)
-| 3. Internal: Payload with userId (CheckInCreatePayload, CheckInUpdatePayload)
-| 4. Database: Entity (CheckInEntity)
-| 5. API: Public user data (DailyReport)
+| Types Overview
+|--------------------------------------------------
+| 1. CheckInDomain: Canonical business logic model (all fields, camelCase)
+| 2. CheckInCreateRequest, CheckInUpdateRequest: API request types (frontend → backend)
+| 3. CheckInCreateInput, CheckInUpdateInput: Service layer input types (backend internal)
+| 4. CheckInEntity, CheckInEntityInput: Database entity types (snake_case)
+| 5. DailyReport: API response type (backend → frontend)
 |--------------------------------------------------
 */
 
@@ -12,6 +14,8 @@
 |--------------------------------------------------
 | Domain: Main business logic model (camelCase, includes all fields)
 |--------------------------------------------------
+| The canonical business logic representation of a check-in.
+| Used throughout the application for core logic and mapping.
 */
 export type CheckInDomain = {
   id: number;
@@ -58,8 +62,11 @@ export type CheckInDomain = {
 
 /**
 |--------------------------------------------------
-| API: Incoming data from frontend (no userId)
+| API Request Types (Frontend → Backend)
 |--------------------------------------------------
+| Types representing the shape of data expected from the frontend.
+| - Create: All fields required. Excludes: id, userId, and timestamps.
+| - Update: All fields optional. Excludes: id, userId, and timestamps.
 */
 export type CheckInCreateRequest = Omit<
   CheckInDomain,
@@ -69,54 +76,22 @@ export type CheckInUpdateRequest = Partial<CheckInCreateRequest>;
 
 /**
 |--------------------------------------------------
-| Internal: Payload
+| Service Layer Input Types (Backend Internal)
 |--------------------------------------------------
+| Types used internally in the service layer after authentication.
+| - Create: All fields required. Includes userId. Excludes id and timestamps.
+| - Update: All fields optional (expect userId which is required). Includes userId. Excludes id, and timestamps.
 */
-
 export type CheckInCreateInput = CheckInCreateRequest & { userId: number };
+export type CheckInUpdateInput = CheckInUpdateRequest & { userId: number };
 
-// export type CheckInPayload = {
-//   userId: number;
-//   sleepHours: number;
-//   sleepRating: number;
-//   didWalk?: boolean;
-//   didWorkout?: boolean;
-//   didReflection?: boolean;
-//   didOneImportantTask?: boolean;
-//   didOneChore?: boolean;
-//   isSick?: boolean;
-//   hasHangover?: boolean;
-//   hasInsomnia?: boolean;
-//   hasFatigue?: boolean;
-//   hasHeadache?: boolean;
-//   hasMigraine?: boolean;
-//   hasBrainfog?: boolean;
-//   hasCravings?: boolean;
-//   feelsFocused?: boolean;
-//   feelsExcited?: boolean;
-//   feelsHappy?: boolean;
-//   feelsEnergetic?: boolean;
-//   feelsInspired?: boolean;
-//   feelsCalm?: boolean;
-//   feelsConfident?: boolean;
-//   feelsDrivenMotivated?: boolean;
-//   feelsOptimisticUplifted?: boolean;
-//   feelsAnxious?: boolean;
-//   feelsStressed?: boolean;
-//   feelsUnfocused?: boolean;
-//   feelsTired?: boolean;
-//   feelsNumb?: boolean;
-//   feelsDrained?: boolean;
-//   feelsIrritable?: boolean;
-//   feelsWithdrawnIsolated?: boolean;
-//   feelsSelfCritical?: boolean;
-//   feelsGuilty?: boolean;
-//   feelsObsessiveThoughts?: boolean;
-//   checkInDate?: string;
-// };
-
-export type DailyReport = Omit<CheckInDomain, "id" | "userId">;
-
+/**
+|--------------------------------------------------
+| Database Entity Type
+|--------------------------------------------------
+| Representation of a check-in as stored in the database.
+| - All fields, snake_case, matches DB schema.
+*/
 export type CheckInEntity = {
   id: number;
   user_id: number;
@@ -159,3 +134,17 @@ export type CheckInEntity = {
   created_at: string;
   updated_at: string;
 };
+
+export type CheckInEntityInput = Omit<
+  CheckInEntity,
+  "id" | "created_at" | "updated_at"
+>;
+
+/**
+|--------------------------------------------------
+| API Response Type (Backend → Frontend)
+|--------------------------------------------------
+| Type for public API output sent to the frontend.
+| - Excludes id and userId.
+*/
+export type DailyReport = Omit<CheckInDomain, "id" | "userId">;

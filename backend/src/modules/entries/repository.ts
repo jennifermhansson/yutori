@@ -1,14 +1,9 @@
 import db from "../../db";
 import { BaseError, DatabaseError } from "../../errors/errors";
 import { mapPostgresError } from "../../errors/helpers";
-import { mapRowToDailyCheckIn, toCheckInDbObject } from "./mapper";
-import type {
-  CheckInPayload,
-  CheckInDomain,
-  CheckInEntity,
-} from "./types";
+import type { CheckInEntity, CheckInEntityInput } from "./types";
 
-export async function insertDailyCheckIn(
+export async function insertCheckIn(
   data: Partial<CheckInEntity>,
 ): Promise<CheckInEntity> {
   try {
@@ -28,12 +23,12 @@ export async function insertDailyCheckIn(
   }
 }
 
-export async function getDailyCheckInByDate(
+export async function getCheckInByDate(
   userId: number,
   date: string | null,
 ): Promise<CheckInEntity | null> {
   try {
-    const rows = await db<CheckInEntity[]>`
+    const [row] = await db<CheckInEntity[]>`
       SELECT *
       FROM daily_check_ins
       WHERE user_id = ${userId}
@@ -41,13 +36,13 @@ export async function getDailyCheckInByDate(
       LIMIT 1
     `;
 
-    return rows[0] ?? null;
+    return row ?? null;
   } catch (error) {
     throw mapPostgresError(error);
   }
 }
 
-export async function getAllDailyCheckIns(
+export async function getAllCheckIns(
   userId: number,
 ): Promise<CheckInEntity[] | null> {
   try {
@@ -64,35 +59,26 @@ export async function getAllDailyCheckIns(
   }
 }
 
-export async function updateDailyCheckInByDate(
-  input: CheckInPayload,
+export async function updateCheckInByDate(
+  data: Partial<CheckInEntityInput>,
   date: string | null,
-): Promise<CheckInDomain | null> {
+): Promise<CheckInEntity | null> {
   try {
-    // *TODO[epic=entries]: move data transformation to service layer
-    const data = toCheckInDbObject(input);
-
-    const rows = await db<CheckInEntity[]>`
+    const [row] = await db<CheckInEntity[]>`
       UPDATE daily_check_ins
       SET ${db(data)}
-      WHERE user_id = ${input.userId}
+      WHERE user_id = ${data.user_id}
       AND check_in_date = COALESCE(${date}, CURRENT_DATE)
       RETURNING *
     `;
-
-    const [row] = rows;
 
     if (!row) {
       return null;
     }
 
-    // *TODO[epic=entries]: move data transformation to service layer
-    return mapRowToDailyCheckIn(row);
+    return row;
   } catch (error) {
-    if (error instanceof BaseError) {
-      throw error;
-    }
-
+    if (error instanceof BaseError) throw error;
     throw mapPostgresError(error);
   }
 }
