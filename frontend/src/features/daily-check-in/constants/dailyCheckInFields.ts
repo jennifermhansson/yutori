@@ -1,4 +1,4 @@
-import type { DailyCheckInBooleanField } from "../types/dailyCheckin";
+import type { DailyCheckInBooleanField } from "../types/dailyCheckIn";
 
 type BooleanFieldGroup = {
   title: string;
