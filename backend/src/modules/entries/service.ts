@@ -1,30 +1,30 @@
 import type {
-  CreateDailyCheckInBody,
-  CreateDailyCheckInInput,
-  DailyCheckIn,
+  CheckInCreateRequest,
+  CheckInPayload,
+  CheckInDomain,
   DailyReport,
-  UpdateDailyCheckInInput,
+  CheckInUpdateRequest,
 } from "./types";
 import * as repository from "./repository";
 import { BOOLEAN_CHECK_IN_FIELDS } from "../../utils/constants";
 import * as usersService from "../users/service";
 import {
+  EntryMapper,
   mapRowToDailyCheckIn,
-  toCreateDailyCheckInInput,
-  toDailyCheckInDbObject,
+  toDailyCheckInPayload,
   toDailyReport,
 } from "./mapper";
 import { NotFoundError } from "../../errors/errors";
 
 function normalizeBooleanFields(
-  input: CreateDailyCheckInInput,
-): Partial<CreateDailyCheckInInput> {
+  input: CheckInPayload,
+): Partial<CheckInPayload> {
   return Object.fromEntries(
     BOOLEAN_CHECK_IN_FIELDS.map((field) => [
       field.key,
       input[field.key] ?? null,
     ]),
-  ) as Partial<CreateDailyCheckInInput>;
+  ) as Partial<CheckInPayload>;
 }
 
 /**
@@ -32,35 +32,38 @@ function normalizeBooleanFields(
 | DailyCheckIns
 |--------------------------------------------------
 */
+
 export async function createDailyCheckIn(
   auth0Sub: string,
-  body: CreateDailyCheckInBody,
-): Promise<DailyCheckIn> {
+  body: CheckInCreateRequest,
+): Promise<CheckInDomain> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
-  const input = toCreateDailyCheckInInput(body, user.id);
-  const normalizedInput: CreateDailyCheckInInput = {
+  const input = toDailyCheckInPayload(body, user.id);
+  const normalizedInput: CheckInPayload = {
     ...input,
     ...normalizeBooleanFields(input),
   };
 
-  const data = toDailyCheckInDbObject(normalizedInput);
+  const result = await repository.insertDailyCheckIn(
+    EntryMapper.toCheckInDbObject(normalizedInput),
+  );
 
-  return repository.insertDailyCheckIn(data);
+  return EntryMapper.toDailyCheckIn(result);
 }
 
 export async function updateTodaysCheckIn(
   auth0Sub: string,
-  body: UpdateDailyCheckInInput,
-): Promise<DailyCheckIn> {
+  body: CheckInUpdateRequest,
+): Promise<CheckInDomain> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
-  const input: CreateDailyCheckInInput = {
+  const input: CheckInPayload = {
     userId: user.id,
     ...body,
   };
 
-  const normalizedInput: CreateDailyCheckInInput = {
+  const normalizedInput: CheckInPayload = {
     ...input,
     ...normalizeBooleanFields(input),
   };
@@ -97,7 +100,7 @@ export async function getAllReports(
   }
 
   const dailyCheckIns = dailyCheckInRows.map(
-    (row): DailyCheckIn => mapRowToDailyCheckIn(row),
+    (row): CheckInDomain => mapRowToDailyCheckIn(row),
   );
 
   const dailyReports = dailyCheckIns.map(
