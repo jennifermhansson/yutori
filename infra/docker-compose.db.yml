@@ -1,0 +1,2 @@
+# This file will be manually deployed to Portainer, not CI/CD
+# See infra/database.md for instructions
