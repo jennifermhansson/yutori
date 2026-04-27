@@ -8,6 +8,7 @@ import About from "./pages/About";
 import Dashboard from "./pages/Dashboard";
 import AuthSync from "./components/auth/AuthSync";
 import Profile from "./pages/Profile";
+import MainCalender from "./pages/MainCalender";
 
 function App() {
   const { isAuthenticated, isLoading } = useAuth0();
@@ -27,6 +28,7 @@ function App() {
           <Route element={<ProtectedRoute isAuthenticated={isAuthenticated} />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/maincalender" element={<MainCalender />} />
           </Route>
         </Routes>
       </main>
