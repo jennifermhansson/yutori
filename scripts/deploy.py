@@ -14,9 +14,7 @@ ci_registry_image = os.environ["CI_REGISTRY_IMAGE"]
 registry_tag = os.environ["REGISTRY_TAG"]
 image_tag = registry_tag
 
-stack_name = (
-        f"{ci_project_namespace_slug}-{ci_project_name}-{ci_commit_ref_slug}"
-        )
+stack_name = f"{ci_project_name}-{ci_commit_ref_slug}"
 # Portainer variables
 PORTAINER_URL = os.environ["PORTAINER_URL"]
 PORTAINER_USER = os.environ["PORTAINER_USER"]
