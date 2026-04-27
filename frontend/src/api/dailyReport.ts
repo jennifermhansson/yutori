@@ -1,8 +1,8 @@
 import { apiFetch } from "./client";
 import type {
-  DailyCheckInFormData,
+  DailyCheckInData,
   DailyCheckInPayload,
-} from "../types/dailyCheckin";
+} from "../features/daily-check-in/types/dailyCheckIn";
 
 type ApiSuccess<T> = {
   success: boolean;
@@ -10,7 +10,7 @@ type ApiSuccess<T> = {
 };
 
 export async function getTodayDailyReport(token: string) {
-  const response = await apiFetch<ApiSuccess<DailyCheckInFormData | null>>(
+  const response = await apiFetch<ApiSuccess<DailyCheckInData | null>>(
     "/me/daily-report/today",
     {
       method: "GET",
@@ -25,7 +25,7 @@ export async function createDailyReport(
   token: string,
   payload: DailyCheckInPayload,
 ) {
-  const response = await apiFetch<ApiSuccess<DailyCheckInFormData>>(
+  const response = await apiFetch<ApiSuccess<DailyCheckInData>>(
     "/me/daily-report/today",
     {
       method: "POST",
@@ -41,7 +41,7 @@ export async function updateTodayDailyReport(
   token: string,
   payload: DailyCheckInPayload,
 ) {
-  const response = await apiFetch<ApiSuccess<DailyCheckInFormData>>(
+  const response = await apiFetch<ApiSuccess<DailyCheckInData>>(
     "/me/daily-report/today",
     {
       method: "PATCH",
