@@ -17,10 +17,20 @@ const dailyCheckInBodySchema = {
   },
 };
 
+const optionalDateParamSchema = {
+  type: "object",
+  properties: {
+    date: { type: "string", format: "date" },
+  },
+  additionalProperties: false,
+};
+
 export const createDailyCheckInSchema: FastifySchema = {
   body: dailyCheckInBodySchema,
+  params: optionalDateParamSchema,
 };
 
 export const updateTodayCheckInSchema: FastifySchema = {
   body: dailyCheckInBodySchema,
+  params: optionalDateParamSchema,
 };
