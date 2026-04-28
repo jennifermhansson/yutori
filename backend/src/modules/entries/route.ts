@@ -13,7 +13,7 @@ export default async function dailyCheckInRoutes(
     url: "/me/daily-report/today",
     preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
     schema: createDailyCheckInSchema,
-    handler: controller.createDailyCheckIn,
+    handler: controller.createCheckIn,
   });
 
   fastifyServer.route({
