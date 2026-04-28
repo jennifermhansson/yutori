@@ -13,6 +13,11 @@ export default async function dailyCheckInRoutes(
   fastifyServer: FastifyInstance,
   _options: FastifyPluginOptions,
 ) {
+  /**
+  |--------------------------------------------------
+  | Daily Check-Ins
+  |--------------------------------------------------
+  */
   fastifyServer.route({
     method: "POST",
     url: "/me/daily-report/:date",
@@ -25,6 +30,7 @@ export default async function dailyCheckInRoutes(
     method: "GET",
     url: "/me/daily-report/:date",
     preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
+    schema: getReportByDateSchema,
     handler: controller.getReportByDate,
   });
 
@@ -32,6 +38,7 @@ export default async function dailyCheckInRoutes(
     method: "GET",
     url: "/me/daily-report",
     preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
+    schema: getReportByDateSpanSchema,
     handler: controller.getReportsByDateSpan,
   });
 
