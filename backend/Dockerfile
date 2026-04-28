@@ -12,4 +12,4 @@ RUN chmod +x scripts/start.sh
 
 EXPOSE 3000
 
-ENTRYPOINT [ "scripts/start.sh" ]
+ENTRYPOINT [ "./scripts/start.sh" ]
