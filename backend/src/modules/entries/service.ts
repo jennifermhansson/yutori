@@ -19,17 +19,19 @@ import { NotFoundError } from "../../errors/errors";
 
 export async function createCheckIn(
   auth0Sub: string,
-  body: CheckInCreateRequest,
+  data: CheckInCreateRequest,
+  date?: string,
 ): Promise<CheckIn> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
   const input: CheckInCreateInput = {
     userId: user.id,
-    ...body,
+    ...data,
   };
 
   const result = await repository.insertCheckIn(
     EntryMapper.toEntityInput(input),
+    date ?? null,
   );
 
   return EntryMapper.toDomain(result);
@@ -37,14 +39,14 @@ export async function createCheckIn(
 
 export async function updateCheckIn(
   auth0Sub: string,
-  body: CheckInUpdateRequest,
+  data: CheckInUpdateRequest,
   date?: string,
 ): Promise<CheckIn> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
   const input: CheckInUpdateInput = {
     userId: user.id,
-    ...body,
+    ...data,
   };
 
   const updated = await repository.updateCheckInByDate(
