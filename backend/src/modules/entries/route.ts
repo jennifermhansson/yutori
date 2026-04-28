@@ -23,6 +23,20 @@ export default async function dailyCheckInRoutes(
 
   fastifyServer.route({
     method: "GET",
+    url: "/me/daily-report/:date",
+    preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
+    handler: controller.getReportByDate,
+  });
+
+  fastifyServer.route({
+    method: "GET",
+    url: "/me/daily-report",
+    preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
+    handler: controller.getReportsByDateSpan,
+  });
+
+  fastifyServer.route({
+    method: "GET",
     url: "/me/daily-report/all",
     preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
     handler: controller.getAllReports,
