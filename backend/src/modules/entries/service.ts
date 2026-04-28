@@ -8,7 +8,7 @@ import type {
 } from "./types";
 import * as repository from "./repository";
 import * as usersService from "../users/service";
-import { CheckInMapper } from "./mapper";
+import { EntryMapper } from "./mapper";
 import { NotFoundError } from "../../errors/errors";
 
 /**
@@ -29,15 +29,16 @@ export async function createDailyCheckIn(
   };
 
   const result = await repository.insertCheckIn(
-    CheckInMapper.toEntityInput(input),
+    EntryMapper.toEntityInput(input),
   );
 
-  return CheckInMapper.toDomain(result);
+  return EntryMapper.toDomain(result);
 }
 
-export async function updateTodaysCheckIn(
+export async function updateCheckIn(
   auth0Sub: string,
   body: CheckInUpdateRequest,
+  date?: string,
 ): Promise<CheckIn> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
@@ -47,8 +48,8 @@ export async function updateTodaysCheckIn(
   };
 
   const updated = await repository.updateCheckInByDate(
-    CheckInMapper.toPartialEntityInput(input),
-    null,
+    EntryMapper.toPartialEntityInput(input),
+    date ?? null,
   );
 
   if (!updated) {
@@ -57,7 +58,7 @@ export async function updateTodaysCheckIn(
     });
   }
 
-  return CheckInMapper.toDomain(updated);
+  return EntryMapper.toDomain(updated);
 }
 
 /**
@@ -78,30 +79,55 @@ export async function getAllReports(
   }
 
   const checkIns = checkInEntities.map(
-    (row): CheckIn => CheckInMapper.toDomain(row),
+    (row): CheckIn => EntryMapper.toDomain(row),
   );
 
   const dailyReports = checkIns.map(
-    (checkIn): DailyReport => CheckInMapper.toDailyReport(checkIn),
+    (checkIn): DailyReport => EntryMapper.toDailyReport(checkIn),
   );
 
   return dailyReports;
 }
 
-export async function getTodaysReport(
+export async function getReport(
   auth0Sub: string,
+  date?: string,
 ): Promise<DailyReport | null> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
-  const checkInEntity = await repository.getCheckInByDate(user.id, null);
+  const checkInEntity = await repository.getCheckInByDate(
+    user.id,
+    date ?? null,
+  );
 
   if (!checkInEntity) {
     return null;
   }
 
-  const checkIn = CheckInMapper.toDomain(checkInEntity);
+  const checkIn = EntryMapper.toDomain(checkInEntity);
 
-  const dailyReport = CheckInMapper.toDailyReport(checkIn);
+  const dailyReport = EntryMapper.toDailyReport(checkIn);
 
   return dailyReport;
+}
+
+export async function getReportsByDateSpan(
+  auth0Sub: string,
+  from: string,
+  to: string,
+) {
+  const user = await usersService.getUserByAuth0Sub(auth0Sub);
+
+  const checkInEntities = await repository.getCheckInsByDateSpan(
+    user.id,
+    from,
+    to,
+  );
+
+  if (!checkInEntities) {
+    throw new NotFoundError({ message: "No check-ins found in date span" });
+  }
+
+  const checkIns = checkInEntities.map(EntryMapper.toDomain);
+  return checkIns.map(EntryMapper.toDailyReport);
 }
