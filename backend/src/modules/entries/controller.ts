@@ -3,20 +3,39 @@ import * as service from "./service";
 import type { CheckInCreateRequest, CheckInUpdateRequest } from "./types";
 import { requireAuthClaims } from "../../auth/attachNormalizedClaims";
 
+// --- Fastify Request Aliases ---
+type CreateTodayFastifyRequest = FastifyRequest<{
+  Body: CheckInCreateRequest;
+}>;
+
+type UpdateTodayFastifyRequest = FastifyRequest<{
+  Body: CheckInUpdateRequest;
+}>;
+
+type UpdateByDateFastifyRequest = FastifyRequest<{
+  Params: { date: string };
+  Body: CheckInUpdateRequest;
+}>;
+
+type GetReportByDateFastifyRequest = FastifyRequest<{
+  Params: { date: string };
+}>;
+
+type GetReportsByDateSpanFastifyRequest = FastifyRequest<{
+  Querystring: { from: string; to: string };
+}>;
+
 /**
 |--------------------------------------------------
 | Daily Check-Ins
 |--------------------------------------------------
 */
-export async function createDailyCheckIn(
-  request: FastifyRequest<{ Body: CheckInCreateRequest }>,
+export async function createCheckIn(
+  request: CreateTodayFastifyRequest,
   reply: FastifyReply,
 ) {
   const claims = requireAuthClaims(request);
-  const dailyCheckIn = await service.createDailyCheckIn(
-    claims.sub,
-    request.body,
-  );
+  const dailyCheckIn = await service.createCheckIn(claims.sub, request.body);
 
   return reply.status(201).send({
     success: true,
@@ -25,7 +44,7 @@ export async function createDailyCheckIn(
 }
 
 export async function updateTodaysCheckIn(
-  request: FastifyRequest<{ Body: CheckInUpdateRequest }>,
+  request: UpdateTodayFastifyRequest,
   reply: FastifyReply,
 ) {
   const claims = requireAuthClaims(request);
@@ -38,10 +57,7 @@ export async function updateTodaysCheckIn(
 }
 
 export async function updateCheckInByDate(
-  request: FastifyRequest<{
-    Params: { date: string };
-    Body: CheckInUpdateRequest;
-  }>,
+  request: UpdateByDateFastifyRequest,
   reply: FastifyReply,
 ) {
   const claims = requireAuthClaims(request);
@@ -79,7 +95,7 @@ export async function getTodaysReport(
 }
 
 export async function getReportByDate(
-  request: FastifyRequest<{ Params: { date: string } }>,
+  request: GetReportByDateFastifyRequest,
   reply: FastifyReply,
 ) {
   const claims = requireAuthClaims(request);
@@ -92,7 +108,7 @@ export async function getReportByDate(
 }
 
 export async function getReportsByDateSpan(
-  request: FastifyRequest<{ Querystring: { from: string; to: string } }>,
+  request: GetReportsByDateSpanFastifyRequest,
   reply: FastifyReply,
 ) {
   const claims = requireAuthClaims(request);
