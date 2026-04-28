@@ -5,10 +5,13 @@ import type { CheckInEntity, CheckInEntityInput } from "./types";
 
 export async function insertCheckIn(
   data: Partial<CheckInEntity>,
+  date: string | null,
 ): Promise<CheckInEntity> {
   try {
+    const checkInDate = date ?? db`CURRENT_DATE`;
+
     const [row] = await db<CheckInEntity[]>`
-      INSERT INTO daily_check_ins ${db(data)}
+      INSERT INTO daily_check_ins ${db({ ...data, check_in_date: checkInDate })}
       RETURNING *
     `;
 
