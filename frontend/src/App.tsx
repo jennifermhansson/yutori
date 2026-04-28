@@ -8,6 +8,7 @@ import About from "./pages/About";
 import Dashboard from "./pages/Dashboard";
 import AuthSync from "./components/auth/AuthSync";
 import Profile from "./pages/Profile";
+import MainCalender from "./pages/MainCalendar";
 
 function App() {
   const { isAuthenticated, isLoading } = useAuth0();
@@ -19,7 +20,7 @@ function App() {
     <Router>
       <AuthSync />
 
-      <main className="bg-surface grow w-full max-w-400px mx-auto p-4 shadow-md md:my-6 md:rounded-2xl">
+      <main className="bg-surface w-96 mx-auto m-10">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -27,6 +28,7 @@ function App() {
           <Route element={<ProtectedRoute isAuthenticated={isAuthenticated} />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/maincalender" element={<MainCalender />} />
           </Route>
         </Routes>
       </main>

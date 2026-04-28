@@ -5,7 +5,7 @@ const LogoutButton = () => {
   return (
     <button
       onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}
-      className="bg-red-500"
+      className="bg-red-500 m-5 p-5 rounded-2xl text-inverted"
     >
       Logga ut
     </button>

@@ -1,20 +1,27 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import './index.css';
-import App from './App.tsx';
-import { Auth0Provider } from '@auth0/auth0-react';
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+
+import "@mantine/core/styles.css";
+
+import { MantineProvider } from "@mantine/core";
+
+import "./index.css";
+
+import App from "./App.tsx";
+import { Auth0Provider } from "@auth0/auth0-react";
 
 const domain = import.meta.env.VITE_AUTH0_DOMAIN;
 const clientId = import.meta.env.VITE_AUTH0_CLIENT_ID;
 const audience = 'https://burnoutradar.com/api';
 
+
 if (!domain || !clientId) {
   throw new Error(
-    'Missing Auth0 env vars: set VITE_AUTH0_DOMAIN and VITE_AUTH0_CLIENT_ID.',
+    "Missing Auth0 env vars: set VITE_AUTH0_DOMAIN and VITE_AUTH0_CLIENT_ID.",
   );
 }
 
-createRoot(document.getElementById('root')!).render(
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <Auth0Provider
       domain={domain}
@@ -26,7 +33,9 @@ createRoot(document.getElementById('root')!).render(
         audience,
       }}
     >
-      <App />
+      <MantineProvider>
+        <App />
+      </MantineProvider>
     </Auth0Provider>
   </StrictMode>,
 );

@@ -5,7 +5,7 @@ const LoginButton = () => {
   return (
     <button
       onClick={() => loginWithRedirect()}
-      className="bg-primary text-inverted"
+      className="bg-primary m-5 p-5 rounded-2xl text-inverted"
     >
       Logga in
     </button>

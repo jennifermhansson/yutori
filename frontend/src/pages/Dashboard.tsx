@@ -10,13 +10,16 @@ export default function Dashboard() {
   if (!isAuthenticated || !accessToken) return <p>You have to login</p>;
 
   return (
-    <div>
-      <h1>My page</h1>
-      <h3>Welcome back {user?.name} </h3>
+    <>
+     <h1 className="m-3 p-3">BR-logo</h1>
+      <div className="bg-base w-full h-40 p-10"></div>
+      <div className="p-10">
+        <h1>My page</h1>
+        <h3>Welcome back {user?.name} </h3>
 
-      <DailyCheckInWidget accessToken={accessToken} />
-
+        <DailyCheckInWidget accessToken={accessToken} />
+      </div>
       <Navbar />
-    </div>
+    </>
   );
 }
