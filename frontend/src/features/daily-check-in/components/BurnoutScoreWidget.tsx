@@ -53,17 +53,15 @@ export function BurnoutScoreWidget({ accessToken }: Props) {
           ]}
         />
 
-        <div style={{ width: "100%", height: "350px", position: "relative" }}>
-          <AreaChart
-            w="100%"
-            h="100%"
-            data={data}
-            dataKey="date"
-            series={[
-              { name: "burnoutScore", label: "Burnout Score", color: "blue" },
-            ]}
-          />
-        </div>
+        <AreaChart
+          w="100%"
+          h="350px"
+          data={data}
+          dataKey="date"
+          series={[
+            { name: "burnoutScore", label: "Burnout Score", color: "blue" },
+          ]}
+        />
       </Stack>
     </Card>
   );
