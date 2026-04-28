@@ -7,7 +7,7 @@ import type {
   DailyReport,
 } from "./types";
 
-export const CheckInMapper = {
+export const EntryMapper = {
   toDomain(row: CheckInEntity): CheckIn {
     return {
       id: row.id,

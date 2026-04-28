@@ -1,5 +1,5 @@
 import db from "../../db";
-import { BaseError, DatabaseError } from "../../errors/errors";
+import { DatabaseError } from "../../errors/errors";
 import { mapPostgresError } from "../../errors/helpers";
 import type { CheckInEntity, CheckInEntityInput } from "./types";
 
@@ -18,7 +18,6 @@ export async function insertCheckIn(
 
     return row;
   } catch (error) {
-    if (error instanceof BaseError) throw error;
     throw mapPostgresError(error);
   }
 }
@@ -42,6 +41,26 @@ export async function getCheckInByDate(
   }
 }
 
+export async function getCheckInsByDateSpan(
+  userId: number,
+  from: string,
+  to: string,
+): Promise<CheckInEntity[] | null> {
+  try {
+    const rows = await db<CheckInEntity[]>`
+    SELECT *
+    FROM daily_check_ins
+    WHERE user_id = ${userId}
+    AND check_in_date BETWEEN ${from} AND ${to}
+    ORDER BY check_in_date
+    `;
+
+    return rows.length ? rows : null;
+  } catch (error) {
+    throw mapPostgresError(error);
+  }
+}
+
 export async function getAllCheckIns(
   userId: number,
 ): Promise<CheckInEntity[] | null> {
@@ -53,8 +72,6 @@ export async function getAllCheckIns(
 
     return rows.length ? rows : null;
   } catch (error) {
-    if (error instanceof BaseError) throw error;
-
     throw mapPostgresError(error);
   }
 }
@@ -78,7 +95,6 @@ export async function updateCheckInByDate(
 
     return row;
   } catch (error) {
-    if (error instanceof BaseError) throw error;
     throw mapPostgresError(error);
   }
 }
