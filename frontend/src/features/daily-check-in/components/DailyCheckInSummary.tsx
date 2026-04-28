@@ -1,3 +1,4 @@
+import { PieChart } from '@mantine/charts';
 import type { DailyCheckInData } from "../types/dailyCheckIn";
 
 type Props = {
@@ -11,13 +12,23 @@ function formatBoolean(value: boolean | null) {
 
 export default function DailyCheckInSummary({ checkIn }: Props) {
   return (
-    <ul className="space-y-1">
-      <li>Sleep: {checkIn.sleepHours}h</li>
-      <li>Rating: {checkIn.sleepRating}</li>
-      <li>Walked: {formatBoolean(checkIn.didWalk)}</li>
-      <li>Workout: {formatBoolean(checkIn.didWorkout)}</li>
-      <li>Reflection: {formatBoolean(checkIn.didReflection)}</li>
-      <li>Sick: {formatBoolean(checkIn.isSick)}</li>
-    </ul>
+    <div>
+      <PieChart
+      data={[
+        { name: 'Sleept', value: checkIn.sleepHours ||0 , color: 'lime' },
+        { name: 'Awake', value: 100, color: 'gray.6' },
+      ]}
+    />
+     
+      <ul className="space-y-1">
+        <li>Sleep: {checkIn.sleepHours}h</li>
+        <li>Rating: {checkIn.sleepRating}</li>
+        <li>Walked: {formatBoolean(checkIn.didWalk)}</li>
+        <li>Workout: {formatBoolean(checkIn.didWorkout)}</li>
+        <li>Reflection: {formatBoolean(checkIn.didReflection)}</li>
+        <li>Sick: {formatBoolean(checkIn.isSick)}</li>
+      </ul>
+
+    </div>
   );
 }

@@ -8,8 +8,9 @@ type Props = {
 
 export default function DailyCheckInCard({ checkIn, onEdit }: Props) {
   return (
-    <div className="rounded-xl bg-white p-6 shadow-xl shadow-black/20">
-      <h2 className="mb-4 text-lg font-semibold text-main">Today's check-in</h2>
+    <div>
+      <h2 className="mb-4 text-lg font-semibold text-main ">Today's check-in</h2>
+
 
       <DailyCheckInSummary checkIn={checkIn} />
 

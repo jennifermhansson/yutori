@@ -8,13 +8,17 @@ export const Navbar = () => {
   return (
     <>
       {isAuthenticated && (
-        <nav className="w-full h-20 mx-auto gap-10 flex p-2.5 pt-5 border border-gray-50 bg-base">
+        <nav className="w-full h-20 mx-auto gap-15 flex p-5 border border-gray-50 bg-base">
           <NavLink to="/dashboard">
             <Icons.Start className="w-10 h-10 text-muted" />
           </NavLink>
 
           <NavLink to="/profile">
             <Icons.Profile className="w-10 h-10 mb-1 text-muted" />
+          </NavLink>
+
+          <NavLink to="/maincalender">
+            <Icons.Calender className="w-10 h-10 mb-1 text-muted" />
           </NavLink>
         </nav>
       )}
