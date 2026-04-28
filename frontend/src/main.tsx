@@ -10,9 +10,10 @@ import "./index.css";
 import App from "./App.tsx";
 import { Auth0Provider } from "@auth0/auth0-react";
 
-const domain = "dev-cm28dlds0zm3ogi1.eu.auth0.com";
-const clientId = "mXcz9w7D8ibQn9NnuXLA0xdlJqTQjnlx";
-const audience = "https://burnoutradar.com/api";
+const domain = import.meta.env.VITE_AUTH0_DOMAIN;
+const clientId = import.meta.env.VITE_AUTH0_CLIENT_ID;
+const audience = 'https://burnoutradar.com/api';
+
 
 if (!domain || !clientId) {
   throw new Error(

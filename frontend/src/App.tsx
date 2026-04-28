@@ -8,7 +8,7 @@ import About from "./pages/About";
 import Dashboard from "./pages/Dashboard";
 import AuthSync from "./components/auth/AuthSync";
 import Profile from "./pages/Profile";
-import MainCalender from "./pages/MainCalender";
+import MainCalender from "./pages/MainCalendar";
 
 function App() {
   const { isAuthenticated, isLoading } = useAuth0();
