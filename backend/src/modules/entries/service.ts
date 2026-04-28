@@ -17,7 +17,7 @@ import { NotFoundError } from "../../errors/errors";
 |--------------------------------------------------
 */
 
-export async function createDailyCheckIn(
+export async function createCheckIn(
   auth0Sub: string,
   body: CheckInCreateRequest,
 ): Promise<CheckIn> {
