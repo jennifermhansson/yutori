@@ -1,6 +1,6 @@
 import type {
   CheckInCreateInput,
-  CheckInDomain,
+  CheckIn,
   CheckInEntity,
   CheckInEntityInput,
   CheckInUpdateInput,
@@ -8,7 +8,7 @@ import type {
 } from "./types";
 
 export const CheckInMapper = {
-  toDomain(row: CheckInEntity): CheckInDomain {
+  toDomain(row: CheckInEntity): CheckIn {
     return {
       id: row.id,
       userId: row.user_id,
@@ -165,7 +165,7 @@ export const CheckInMapper = {
     return result;
   },
 
-  toDailyReport(checkIn: CheckInDomain): DailyReport {
+  toDailyReport(checkIn: CheckIn): DailyReport {
     const { id: _id, userId: _userId, ...dailyReport } = checkIn;
     return dailyReport;
   },

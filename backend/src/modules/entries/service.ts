@@ -1,6 +1,6 @@
 import type {
   CheckInCreateRequest,
-  CheckInDomain,
+  CheckIn,
   DailyReport,
   CheckInUpdateRequest,
   CheckInCreateInput,
@@ -20,7 +20,7 @@ import { NotFoundError } from "../../errors/errors";
 export async function createDailyCheckIn(
   auth0Sub: string,
   body: CheckInCreateRequest,
-): Promise<CheckInDomain> {
+): Promise<CheckIn> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
   const input: CheckInCreateInput = {
@@ -38,7 +38,7 @@ export async function createDailyCheckIn(
 export async function updateTodaysCheckIn(
   auth0Sub: string,
   body: CheckInUpdateRequest,
-): Promise<CheckInDomain> {
+): Promise<CheckIn> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
   const input: CheckInUpdateInput = {
@@ -78,7 +78,7 @@ export async function getAllReports(
   }
 
   const checkIns = checkInEntities.map(
-    (row): CheckInDomain => CheckInMapper.toDomain(row),
+    (row): CheckIn => CheckInMapper.toDomain(row),
   );
 
   const dailyReports = checkIns.map(
