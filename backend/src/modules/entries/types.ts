@@ -2,7 +2,7 @@
 |--------------------------------------------------
 | Types Overview
 |--------------------------------------------------
-| 1. CheckInDomain: Canonical business logic model (all fields, camelCase)
+| 1. CheckIn: Canonical business logic model (all fields, camelCase)
 | 2. CheckInCreateRequest, CheckInUpdateRequest: API request types (frontend → backend)
 | 3. CheckInCreateInput, CheckInUpdateInput: Service layer input types (backend internal)
 | 4. CheckInEntity, CheckInEntityInput: Database entity types (snake_case)
@@ -17,7 +17,7 @@
 | The canonical business logic representation of a check-in.
 | Used throughout the application for core logic and mapping.
 */
-export type CheckInDomain = {
+export type CheckIn = {
   id: number;
   userId: number;
   sleepHours: number;
@@ -69,7 +69,7 @@ export type CheckInDomain = {
 | - Update: All fields optional. Excludes: id, userId, and timestamps.
 */
 export type CheckInCreateRequest = Omit<
-  CheckInDomain,
+  CheckIn,
   "id" | "userId" | "createdAt" | "updatedAt"
 >;
 export type CheckInUpdateRequest = Partial<CheckInCreateRequest>;
@@ -147,4 +147,4 @@ export type CheckInEntityInput = Omit<
 | Type for public API output sent to the frontend.
 | - Excludes id and userId.
 */
-export type DailyReport = Omit<CheckInDomain, "id" | "userId">;
+export type DailyReport = Omit<CheckIn, "id" | "userId">;
