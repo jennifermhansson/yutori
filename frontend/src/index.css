@@ -27,16 +27,16 @@
   body {
     background-color: var(--color-base);
     color: var(--color-text-main);
-    width: 100vh;
-    height: 100vw;
+    width: 100%;
+    min-height: 100vh;
   }
-/*   h1 {
+  /*   h1 {
     font-size: 26px;
     font-weight: bold;
     display: block;
     margin: 5px 0;
   } */
-/*   button {
+  /*   button {
     display: block;
     background-color: var(--color-secondary);
     margin: 5px 5px;
