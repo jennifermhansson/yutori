@@ -24,9 +24,13 @@ services:
 
   backend:
     image: ${CI_REGISTRY_IMAGE}/backend:${IMAGE_TAG}
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL}
+      CLIENT_ORIGIN: "https://${STACK_NAME}.doe25.swarm.chas-lab.dev"
     networks:
       - traefik-public
-      - shared_db
+      - shared-db
     deploy:
       mode: replicated
       replicas: 1
@@ -49,5 +53,5 @@ services:
 networks:
   traefik-public:
     external: true
-  shared_db:
+  shared-db:
     external: true
