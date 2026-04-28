@@ -33,7 +33,9 @@ export function useTodayDailyCheckIn({
       }
     }
 
-    void loadTodayCheckIn();
+    if (accessToken) {
+      void loadTodayCheckIn();
+    }
   }, [accessToken]);
 
   function handleCreateSuccess(savedCheckIn: DailyCheckInData) {

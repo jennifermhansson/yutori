@@ -4,24 +4,26 @@ import { useTodayDailyCheckIn } from "../features/daily-check-in/hooks/useTodayD
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 
 export default function DailyCheckIn() {
-const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  const { accessToken } =
-    useAuthenticatedUser();
+  const { accessToken } = useAuthenticatedUser();
+  const { todayCheckIn } = useTodayDailyCheckIn({ accessToken: accessToken! });
 
-  const { todayCheckIn } = useTodayDailyCheckIn({accessToken: accessToken!})  
+  if (!accessToken) {
+    return <div>Loading...</div>;
+  }
 
   return (
     <DailyCheckInForm
-      accessToken={accessToken!}  
+      accessToken={accessToken!}
       initialData={todayCheckIn || undefined}
-      mode={todayCheckIn ? 'edit' : 'create'}
+      mode={todayCheckIn ? "edit" : "create"}
       onSuccess={goToDashboard}
       onCancel={goToDashboard}
     />
   );
 
-  function goToDashboard () {
-    navigate("/dashboard")
+  function goToDashboard() {
+    navigate("/dashboard");
   }
 }
