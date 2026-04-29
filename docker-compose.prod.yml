@@ -28,6 +28,8 @@ services:
       NODE_ENV: production
       DATABASE_URL: ${DATABASE_URL}
       CLIENT_ORIGIN: "https://${STACK_NAME}.doe25.swarm.chas-lab.dev"
+      AUTH0_DOMAIN: ${AUTH0_DOMAIN}
+      AUTH0_AUDIENCE: ${AUTH0_AUDIENCE}
     networks:
       - traefik-public
       - shared-db
