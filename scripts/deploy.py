@@ -65,6 +65,7 @@ with open("docker-compose.prod.yml") as compose_file:
             CI_REGISTRY_IMAGE=ci_registry_image,
             IMAGE_TAG=image_tag,
             STACK_NAME=stack_name,
+            DATABASE_URL=os.environ["DATABASE_URL"],
             )
 
 # Check if stack exists
