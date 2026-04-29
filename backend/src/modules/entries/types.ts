@@ -136,6 +136,12 @@ export type CheckInEntity = {
   updated_at: string;
 };
 
+
+/**
+|--------------------------------------------------
+| Database Input Types
+|--------------------------------------------------
+*/
 export type CheckInEntityCreateInput = Omit<
   CheckInEntity,
   "id" | "created_at" | "updated_at"
