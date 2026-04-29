@@ -1,13 +1,5 @@
 import { apiFetch } from "./client";
-
-type SyncUserResponse = {
-  success: boolean;
-  data: {
-    id: string;
-    email: string;
-    username: string;
-  };
-};
+import type { SyncUserResponse } from "./types";
 
 export function syncAuthenticatedUser(token: string) {
   return apiFetch<SyncUserResponse>("/users", {
