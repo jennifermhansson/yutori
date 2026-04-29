@@ -66,6 +66,8 @@ with open("docker-compose.prod.yml") as compose_file:
             IMAGE_TAG=image_tag,
             STACK_NAME=stack_name,
             DATABASE_URL=os.environ["DATABASE_URL"],
+            AUTH0_DOMAIN=os.environ["AUTH0_DOMAIN"],
+            AUTH0_AUDIENCE=os.environ["AUTH0_AUDIENCE"],
             )
 
 # Check if stack exists
