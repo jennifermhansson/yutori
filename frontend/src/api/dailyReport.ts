@@ -24,6 +24,33 @@ export async function getTodayDailyReport(
   return response.data;
 }
 
+export async function getDailyReportByDate(token: string, date: string) {
+  const response = await apiFetch<ApiSuccess<DailyCheckInData | null>>(
+    `/me/daily-report/${encodeURIComponent(date)}`,
+    {
+      method: "GET",
+      token,
+    },
+  );
+  return response.data;
+}
+
+export async function getDailyReportsByDateSpan(
+  token: string,
+  from: string,
+  to: string,
+) {
+  const response = await apiFetch<ApiSuccess<DailyCheckInData[]>>(
+    `/me/daily-report?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
+    {
+      method: "GET",
+      token,
+    },
+  );
+
+  return response.data;
+}
+
 export async function getAllDailyReports(token: string) {
   const response = await apiFetch<ApiSuccess<DailyCheckInData[]>>(
     "/me/daily-report/all",
@@ -36,7 +63,7 @@ export async function getAllDailyReports(token: string) {
   return response.data;
 }
 
-export async function createDailyReport(
+export async function createTodaysCheckIn(
   token: string,
   payload: DailyCheckInPayload,
 ): Promise<DailyCheckInData> {
@@ -52,7 +79,7 @@ export async function createDailyReport(
   return response.data;
 }
 
-export async function updateTodayDailyReport(
+export async function updateTodaysCheckIn(
   token: string,
   payload: DailyCheckInPayload,
 ): Promise<DailyCheckInData> {
@@ -65,6 +92,38 @@ export async function updateTodayDailyReport(
     },
   );
 
+  return response.data;
+}
+
+export async function createDailyCheckInByDate(
+  token: string,
+  date: string,
+  payload: DailyCheckInPayload,
+): Promise<DailyCheckInData> {
+  const response = await apiFetch<ApiSuccess<DailyCheckInData>>(
+    `/me/daily-report/${encodeURIComponent(date)}`,
+    {
+      method: "POST",
+      token,
+      body: payload,
+    },
+  );
+  return response.data;
+}
+
+export async function updateDailyCheckInByDate(
+  token: string,
+  date: string,
+  payload: DailyCheckInPayload,
+): Promise<DailyCheckInData> {
+  const response = await apiFetch<ApiSuccess<DailyCheckInData>>(
+    `/me/daily-report/${encodeURIComponent(date)}`,
+    {
+      method: "PATCH",
+      token,
+      body: payload,
+    },
+  );
   return response.data;
 }
 
