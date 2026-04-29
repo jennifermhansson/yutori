@@ -25,7 +25,7 @@ export async function getTodayDailyReport(
 }
 
 export async function getAllDailyReports(token: string) {
-  const response = await apiFetch<ApiSuccess<DailyCheckInFormData[]>>(
+  const response = await apiFetch<ApiSuccess<DailyCheckInData[]>>(
     "/me/daily-report/all",
     {
       method: "GET",
