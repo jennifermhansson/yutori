@@ -29,7 +29,7 @@ export async function createCheckIn(
     ...data,
   };
 
-  const result = await repository.insertCheckIn(
+  const result = await repository.insertCheckInByDate(
     EntryMapper.toEntityInput(input),
     date ?? null,
   );
@@ -43,7 +43,6 @@ export async function updateCheckIn(
   date?: string,
 ): Promise<CheckIn> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
-
   const input: CheckInUpdateInput = {
     userId: user.id,
     ...data,

@@ -1,10 +1,10 @@
 import db from "../../db";
 import { DatabaseError } from "../../errors/errors";
 import { mapPostgresError } from "../../errors/helpers";
-import type { CheckInEntity, CheckInEntityInput } from "./types";
+import type { CheckInEntity, CheckInEntityCreateInput } from "./types";
 
-export async function insertCheckIn(
-  data: Partial<CheckInEntity>,
+export async function insertCheckInByDate(
+  data: CheckInEntityCreateInput,
   date: string | null,
 ): Promise<CheckInEntity> {
   try {
@@ -80,7 +80,7 @@ export async function getAllCheckIns(
 }
 
 export async function updateCheckInByDate(
-  data: Partial<CheckInEntityInput>,
+  data: Partial<CheckInEntityCreateInput>,
   date: string | null,
 ): Promise<CheckInEntity | null> {
   try {

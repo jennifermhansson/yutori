@@ -5,8 +5,9 @@
 | 1. CheckIn: Canonical business logic model (all fields, camelCase)
 | 2. CheckInCreateRequest, CheckInUpdateRequest: API request types (frontend → backend)
 | 3. CheckInCreateInput, CheckInUpdateInput: Service layer input types (backend internal)
-| 4. CheckInEntity, CheckInEntityInput: Database entity types (snake_case)
-| 5. DailyReport: API response type (backend → frontend)
+| 4. CheckInEntity: Database entity type (snake_case)
+| 5. CheckInEntityCreateInput, CheckInEntityUpdateInput: Repository layer input types (for DB inserts/updates)
+| 6. DailyReport: API response type (backend → frontend)
 |--------------------------------------------------
 */
 
@@ -135,10 +136,14 @@ export type CheckInEntity = {
   updated_at: string;
 };
 
-export type CheckInEntityInput = Omit<
+export type CheckInEntityCreateInput = Omit<
   CheckInEntity,
   "id" | "created_at" | "updated_at"
 >;
+
+export type CheckInEntityUpdateInput = Partial<CheckInEntityCreateInput> & {
+  user_id: number;
+};
 
 /**
 |--------------------------------------------------

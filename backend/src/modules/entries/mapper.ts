@@ -2,9 +2,10 @@ import type {
   CheckInCreateInput,
   CheckIn,
   CheckInEntity,
-  CheckInEntityInput,
+  CheckInEntityCreateInput,
   CheckInUpdateInput,
   DailyReport,
+  CheckInEntityUpdateInput,
 } from "./types";
 
 export const EntryMapper = {
@@ -53,7 +54,7 @@ export const EntryMapper = {
     };
   },
 
-  toEntityInput(input: CheckInCreateInput): CheckInEntityInput {
+  toEntityInput(input: CheckInCreateInput): CheckInEntityCreateInput {
     return {
       user_id: input.userId,
       sleep_hours: input.sleepHours,
@@ -95,8 +96,10 @@ export const EntryMapper = {
     };
   },
 
-  toPartialEntityInput(input: CheckInUpdateInput): Partial<CheckInEntityInput> {
-    const result: Partial<CheckInEntityInput> = {};
+  toPartialEntityInput(input: CheckInUpdateInput): CheckInEntityUpdateInput {
+    const result: CheckInEntityUpdateInput = {
+      user_id: input.userId,
+    };
 
     if (input.sleepHours !== undefined) result.sleep_hours = input.sleepHours;
     if (input.sleepRating !== undefined)
