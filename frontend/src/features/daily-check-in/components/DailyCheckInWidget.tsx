@@ -78,7 +78,6 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
   return (
     <DailyCheckInCard
       checkIn={todayCheckIn}
-      onEdit={() => setViewMode("edit")}
     />
   );
 }
