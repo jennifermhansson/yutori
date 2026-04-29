@@ -10,7 +10,7 @@ type ApiSuccess<T> = {
   data: T;
 };
 
-export async function getTodayDailyReport(
+export async function getTodaysDailyReport(
   token: string,
 ): Promise<DailyCheckInData | null> {
   const response = await apiFetch<ApiSuccess<DailyCheckInData | null>>(
@@ -95,7 +95,7 @@ export async function updateTodaysCheckIn(
   return response.data;
 }
 
-export async function createDailyCheckInByDate(
+export async function createCheckInByDate(
   token: string,
   date: string,
   payload: DailyCheckInPayload,
@@ -111,7 +111,7 @@ export async function createDailyCheckInByDate(
   return response.data;
 }
 
-export async function updateDailyCheckInByDate(
+export async function updateCheckInByDate(
   token: string,
   date: string,
   payload: DailyCheckInPayload,
@@ -129,7 +129,7 @@ export async function updateDailyCheckInByDate(
 
 export const useTodayDailyReport = (token: string) => {
   return useQuery({
-    queryKey: ["getTodayDailyReport"],
-    queryFn: () => getTodayDailyReport(token),
+    queryKey: ["getTodaysDailyReport"],
+    queryFn: () => getTodaysDailyReport(token),
   });
 };
