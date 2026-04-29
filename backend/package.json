@@ -13,11 +13,12 @@
     "docker-logs": "docker compose --project-directory .. logs -f backend",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "migrate": "node-pg-migrate -j ts",
-    "migrate:create": "node-pg-migrate -j ts create",
-    "migrate:up": "node-pg-migrate up -j ts",
-    "migrate:down": "node-pg-migrate down -j ts",
-    "build": "tsc --noEmit && bun build ./src/index.ts --target=bun --outdir=./dist"
+    "migrate": "node-pg-migrate -j ts -m db/migrations",
+    "migrate:create": "node-pg-migrate -j ts -m db/migrations create",
+    "migrate:up": "node-pg-migrate up -j ts -m db/migrations",
+    "migrate:down": "node-pg-migrate down -j ts -m db/migrations",
+    "build": "tsc --noEmit && bun build ./src/index.ts --target=bun --outdir=./dist",
+    "seed": "bun run db/seed/seed.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
