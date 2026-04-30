@@ -1,6 +1,14 @@
 import { useState } from "react";
-import { Card, Stack, Title, SegmentedControl } from "@mantine/core";
+import {
+  Card,
+  Stack,
+  Title,
+  SegmentedControl,
+  Loader,
+  Text,
+} from "@mantine/core";
 import { AreaChart } from "@mantine/charts";
+import { useBurnoutScoreData } from "../hooks/useBurnoutScoreData";
 
 type Props = {
   accessToken: string;
@@ -8,32 +16,46 @@ type Props = {
 
 export function BurnoutScoreWidget({ accessToken }: Props) {
   const [range, setRange] = useState("7d");
-
-  const mockData = {
-    "7d": [
-      { date: "2026-04-20", burnoutScore: 80 },
-      { date: "2026-04-21", burnoutScore: 72 },
-      { date: "2026-04-22", burnoutScore: 90 },
-      { date: "2026-04-23", burnoutScore: 65 },
-      { date: "2026-04-24", burnoutScore: 78 },
-      { date: "2026-04-25", burnoutScore: 20 },
-      { date: "2026-04-26", burnoutScore: 58 },
-    ],
-    "30d": [
-      { date: "2026-04-01", burnoutScore: 75 },
-      { date: "2026-04-10", burnoutScore: 82 },
-      { date: "2026-04-20", burnoutScore: 68 },
-      { date: "2026-04-11", burnoutScore: 72 },
-      { date: "2026-04-12", burnoutScore: 82 },
-      { date: "2026-04-24", burnoutScore: 18 },
-    ],
-  };
-
-  const data = mockData[range as keyof typeof mockData];
+  const { chartData, isLoading, error } = useBurnoutScoreData(
+    range,
+    accessToken,
+  );
 
   // Chart requires accessToken to render - don't show without auth
   if (!accessToken) {
     return null;
+  }
+
+  if (isLoading) {
+    return (
+      <Card
+        withBorder
+        w="100%"
+      >
+        <Stack
+          w="100%"
+          align="center"
+          justify="center"
+          h="350px"
+        >
+          <Loader />
+        </Stack>
+      </Card>
+    );
+  }
+
+  if (error) {
+    return (
+      <Card
+        withBorder
+        w="100%"
+      >
+        <Stack w="100%">
+          <Title order={4}>Burnout score</Title>
+          <Text c="red">Failed to load burnout score</Text>
+        </Stack>
+      </Card>
+    );
   }
 
   return (
@@ -56,7 +78,7 @@ export function BurnoutScoreWidget({ accessToken }: Props) {
         <AreaChart
           w="100%"
           h="350px"
-          data={data}
+          data={chartData}
           dataKey="date"
           series={[
             { name: "burnoutScore", label: "Burnout Score", color: "blue" },

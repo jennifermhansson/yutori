@@ -2,9 +2,9 @@ import type { BurnoutScorePoint } from "../features/daily-check-in/types/burnout
 import { apiFetch } from "./client";
 import type { ApiSuccess } from "./types";
 
-export async function getBurnoutScore(range: string, token: string) {
+export async function getBurnoutScore(from: string, to: string, token: string) {
   const response = await apiFetch<ApiSuccess<BurnoutScorePoint[] | null>>(
-    `/me/daily-report/:date=?range=${range}`,
+    `/me/daily-report?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
     {
       method: "GET",
       token,
