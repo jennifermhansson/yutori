@@ -84,12 +84,10 @@ export async function updateCheckInByDate(
   request: UpdateByDateFastifyRequest,
   reply: FastifyReply,
 ) {
-  const { date } = request.params;
-
   const dailyReport = await service.updateCheckIn(
     request.authClaims.sub,
     request.body,
-    date,
+    request.params.date,
   );
 
   return reply.status(200).send({
@@ -119,9 +117,10 @@ export async function getReportByDate(
   request: GetReportByDateFastifyRequest,
   reply: FastifyReply,
 ): Promise<void> {
-  const { date } = request.params;
-
-  const report = await service.getReport(request.authClaims.sub, date);
+  const report = await service.getReport(
+    request.authClaims.sub,
+    request.params.date,
+  );
 
   return reply.status(200).send({ success: true, data: report });
 }
