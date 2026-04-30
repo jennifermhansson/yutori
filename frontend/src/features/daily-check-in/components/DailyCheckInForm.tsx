@@ -3,8 +3,8 @@ import { initialDailyCheckInFormData } from "../constants/initialFormData";
 import { BOOLEAN_FIELD_GROUPS } from "../constants/dailyCheckInFields";
 import { resolveSleepHours, type SleepInputMode } from "../utils/sleepHours";
 import {
-  createDailyReport,
-  updateTodayDailyReport,
+  createTodaysCheckIn,
+  updateTodaysCheckIn,
 } from "../../../api/dailyReport";
 import type {
   DailyCheckInBooleanField,
@@ -76,8 +76,8 @@ export default function DailyCheckInForm({
 
       const savedCheckIn =
         mode === "edit"
-          ? await updateTodayDailyReport(accessToken, payload)
-          : await createDailyReport(accessToken, payload);
+          ? await updateTodaysCheckIn(accessToken, payload)
+          : await createTodaysCheckIn(accessToken, payload);
 
       onSuccess?.(savedCheckIn);
     } catch (error) {

@@ -1,53 +1,24 @@
-import type { FastifyRequest } from "fastify";
+/**
+|--------------------------------------------------
+| Types Overview
+|--------------------------------------------------
+| 1. CheckIn: Canonical business logic model (all fields, camelCase)
+| 2. CheckInCreateRequest, CheckInUpdateRequest: API request types (frontend → backend)
+| 3. CheckInCreateInput, CheckInUpdateInput: Service layer input types (backend internal)
+| 4. CheckInEntity: Database entity type (all fields, snake_case)
+| 5. CheckInEntityCreateInput, CheckInEntityUpdateInput: Repository layer input types (for DB inserts/updates)
+| 6. DailyReport: API response type (backend → frontend)
+|--------------------------------------------------
+*/
 
-export type CreateDailyCheckInInput = {
-  userId: number;
-  sleepHours: number;
-  sleepRating: number;
-  didWalk?: boolean;
-  didWorkout?: boolean;
-  didReflection?: boolean;
-  didOneImportantTask?: boolean;
-  didOneChore?: boolean;
-  isSick?: boolean;
-  hasHangover?: boolean;
-  hasInsomnia?: boolean;
-  hasFatigue?: boolean;
-  hasHeadache?: boolean;
-  hasMigraine?: boolean;
-  hasBrainfog?: boolean;
-  hasCravings?: boolean;
-  feelsFocused?: boolean;
-  feelsExcited?: boolean;
-  feelsHappy?: boolean;
-  feelsEnergetic?: boolean;
-  feelsInspired?: boolean;
-  feelsCalm?: boolean;
-  feelsConfident?: boolean;
-  feelsDrivenMotivated?: boolean;
-  feelsOptimisticUplifted?: boolean;
-  feelsAnxious?: boolean;
-  feelsStressed?: boolean;
-  feelsUnfocused?: boolean;
-  feelsTired?: boolean;
-  feelsNumb?: boolean;
-  feelsDrained?: boolean;
-  feelsIrritable?: boolean;
-  feelsWithdrawnIsolated?: boolean;
-  feelsSelfCritical?: boolean;
-  feelsGuilty?: boolean;
-  feelsObsessiveThoughts?: boolean;
-  checkInDate?: string;
-};
-
-export type CreateDailyCheckInBody = Omit<CreateDailyCheckInInput, "userId">;
-
-export type UpdateTodayDailyCheckInInput = Omit<
-  CreateDailyCheckInInput,
-  "userId"
->;
-
-export type DailyCheckIn = {
+/**
+|--------------------------------------------------
+| Domain: Main business logic model (camelCase, includes all fields)
+|--------------------------------------------------
+| The canonical business logic representation of a check-in.
+| Used throughout the application for core logic and mapping.
+*/
+export type CheckIn = {
   id: number;
   userId: number;
   sleepHours: number;
@@ -90,17 +61,39 @@ export type DailyCheckIn = {
   updatedAt: string;
 };
 
-export type TodaysDailyReport = Omit<DailyCheckIn, "id" | "userId">;
+/**
+|--------------------------------------------------
+| API Request Types (Frontend → Backend)
+|--------------------------------------------------
+| Types representing the shape of data expected from the frontend.
+| - Create: All fields required. Excludes: id, userId, and timestamps.
+| - Update: All fields optional. Excludes: id, userId, and timestamps.
+*/
+export type CheckInCreateRequest = Omit<
+  CheckIn,
+  "id" | "userId" | "createdAt" | "updatedAt"
+>;
+export type CheckInUpdateRequest = Partial<CheckInCreateRequest>;
 
-export type CreateDailyCheckInRequest = FastifyRequest<{
-  Body: CreateDailyCheckInBody;
-}>;
+/**
+|--------------------------------------------------
+| Service Layer Input Types (Backend Internal)
+|--------------------------------------------------
+| Types used internally in the service layer after authentication.
+| - Create: All fields required. Includes userId. Excludes id and timestamps.
+| - Update: All fields optional (expect userId which is required). Includes userId. Excludes id, and timestamps.
+*/
+export type CheckInCreateInput = CheckInCreateRequest & { userId: number };
+export type CheckInUpdateInput = CheckInUpdateRequest & { userId: number };
 
-export type UpdateTodayDailyCheckInRequest = FastifyRequest<{
-  Body: UpdateTodayDailyCheckInInput;
-}>;
-
-export type DailyCheckInRow = {
+/**
+|--------------------------------------------------
+| Database Entity Type
+|--------------------------------------------------
+| Representation of a check-in as stored in the database.
+| - All fields, snake_case, matches DB schema.
+*/
+export type CheckInEntity = {
   id: number;
   user_id: number;
   sleep_hours: number;
@@ -142,3 +135,27 @@ export type DailyCheckInRow = {
   created_at: string;
   updated_at: string;
 };
+
+
+/**
+|--------------------------------------------------
+| Database Input Types
+|--------------------------------------------------
+*/
+export type CheckInEntityCreateInput = Omit<
+  CheckInEntity,
+  "id" | "created_at" | "updated_at"
+>;
+
+export type CheckInEntityUpdateInput = Partial<CheckInEntityCreateInput> & {
+  user_id: number;
+};
+
+/**
+|--------------------------------------------------
+| API Response Type (Backend → Frontend)
+|--------------------------------------------------
+| Type for public API output sent to the frontend.
+| - Excludes id and userId.
+*/
+export type DailyReport = Omit<CheckIn, "id" | "userId">;

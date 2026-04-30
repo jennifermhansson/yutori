@@ -1,75 +1,57 @@
 import type {
-  CreateDailyCheckInBody,
-  CreateDailyCheckInInput,
-  DailyCheckIn,
-  TodaysDailyReport,
-  UpdateTodayDailyCheckInInput,
+  CheckInCreateRequest,
+  CheckIn,
+  DailyReport,
+  CheckInUpdateRequest,
+  CheckInCreateInput,
+  CheckInUpdateInput,
 } from "./types";
 import * as repository from "./repository";
-import { BOOLEAN_CHECK_IN_FIELDS } from "../../utils/constants";
 import * as usersService from "../users/service";
-import { mapRowToDailyCheckIn, toCreateDailyCheckInInput } from "./mapper";
+import { EntryMapper } from "./mapper";
 import { NotFoundError } from "../../errors/errors";
 
-function normalizeBooleanFields(
-  input: CreateDailyCheckInInput,
-): Partial<CreateDailyCheckInInput> {
-  return Object.fromEntries(
-    BOOLEAN_CHECK_IN_FIELDS.map((field) => [
-      field.key,
-      input[field.key] ?? null,
-    ]),
-  ) as Partial<CreateDailyCheckInInput>;
-}
+/**
+|--------------------------------------------------
+| DailyCheckIns
+|--------------------------------------------------
+*/
 
-export async function createDailyReport(
+export async function createCheckIn(
   auth0Sub: string,
-  body: CreateDailyCheckInBody,
-): Promise<DailyCheckIn> {
-  const user = await usersService.getUserByAuth0Sub(auth0Sub);
-  const input = toCreateDailyCheckInInput(body, user.id);
-  const normalizedInput: CreateDailyCheckInInput = {
-    ...input,
-    ...normalizeBooleanFields(input),
-  };
-
-  return repository.create(normalizedInput);
-}
-
-export async function getTodaysReport(
-  auth0Sub: string,
-): Promise<TodaysDailyReport | null> {
+  data: CheckInCreateRequest,
+  date?: string,
+): Promise<CheckIn> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
-  const dailyCheckInRow = await repository.getTodayByUserId(user.id);
-
-  if (!dailyCheckInRow) {
-    return null;
-  }
-
-  const dailyCheckIn = mapRowToDailyCheckIn(dailyCheckInRow);
-  const { id: _id, userId: _userId, ...todaysReport } = dailyCheckIn;
-
-  return todaysReport;
-}
-
-export async function updateTodaysReport(
-  auth0Sub: string,
-  body: UpdateTodayDailyCheckInInput,
-): Promise<DailyCheckIn> {
-  const user = await usersService.getUserByAuth0Sub(auth0Sub);
-
-  const input: CreateDailyCheckInInput = {
+  const input: CheckInCreateInput = {
     userId: user.id,
-    ...body,
+    ...data,
   };
 
-  const normalizedInput: CreateDailyCheckInInput = {
-    ...input,
-    ...normalizeBooleanFields(input),
+  const result = await repository.insertCheckInByDate(
+    EntryMapper.toEntityInput(input),
+    date ?? null,
+  );
+
+  return EntryMapper.toDomain(result);
+}
+
+export async function updateCheckIn(
+  auth0Sub: string,
+  data: CheckInUpdateRequest,
+  date?: string,
+): Promise<CheckIn> {
+  const user = await usersService.getUserByAuth0Sub(auth0Sub);
+  const input: CheckInUpdateInput = {
+    userId: user.id,
+    ...data,
   };
 
-  const updated = await repository.updateTodayByUserId(normalizedInput);
+  const updated = await repository.updateCheckInByDate(
+    EntryMapper.toPartialEntityInput(input),
+    date ?? null,
+  );
 
   if (!updated) {
     throw new NotFoundError({
@@ -77,5 +59,76 @@ export async function updateTodaysReport(
     });
   }
 
-  return updated;
+  return EntryMapper.toDomain(updated);
+}
+
+/**
+|--------------------------------------------------
+| Daily Reports
+|--------------------------------------------------
+*/
+
+export async function getAllReports(
+  auth0Sub: string,
+): Promise<DailyReport[] | null> {
+  const user = await usersService.getUserByAuth0Sub(auth0Sub);
+
+  const checkInEntities = await repository.getAllCheckIns(user.id);
+
+  if (!checkInEntities) {
+    throw new NotFoundError({ message: "No check-ins found" });
+  }
+
+  const checkIns = checkInEntities.map(
+    (row): CheckIn => EntryMapper.toDomain(row),
+  );
+
+  const dailyReports = checkIns.map(
+    (checkIn): DailyReport => EntryMapper.toDailyReport(checkIn),
+  );
+
+  return dailyReports;
+}
+
+export async function getReport(
+  auth0Sub: string,
+  date?: string,
+): Promise<DailyReport | null> {
+  const user = await usersService.getUserByAuth0Sub(auth0Sub);
+
+  const checkInEntity = await repository.getCheckInByDate(
+    user.id,
+    date ?? null,
+  );
+
+  if (!checkInEntity) {
+    return null;
+  }
+
+  const checkIn = EntryMapper.toDomain(checkInEntity);
+
+  const dailyReport = EntryMapper.toDailyReport(checkIn);
+
+  return dailyReport;
+}
+
+export async function getReportsByDateSpan(
+  auth0Sub: string,
+  from: string,
+  to: string,
+) {
+  const user = await usersService.getUserByAuth0Sub(auth0Sub);
+
+  const checkInEntities = await repository.getCheckInsByDateSpan(
+    user.id,
+    from,
+    to,
+  );
+
+  if (!checkInEntities) {
+    throw new NotFoundError({ message: "No check-ins found in date span" });
+  }
+
+  const checkIns = checkInEntities.map(EntryMapper.toDomain);
+  return checkIns.map(EntryMapper.toDailyReport);
 }

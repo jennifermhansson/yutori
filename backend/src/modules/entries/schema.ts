@@ -17,10 +17,57 @@ const dailyCheckInBodySchema = {
   },
 };
 
-export const createDailyCheckInSchema: FastifySchema = {
+const dateParamSchema = {
+  type: "object",
+  properties: {
+    date: { type: "string", format: "date" },
+  },
+  required: ["date"],
+  additionalProperties: false,
+};
+
+const dateSpanQuerySchema = {
+  type: "object",
+  properties: {
+    from: { type: "string", format: "date" },
+    to: { type: "string", format: "date" },
+  },
+  required: ["from", "to"],
+  additionalProperties: false,
+};
+
+/**
+|--------------------------------------------------
+| Daily Check-Ins
+|--------------------------------------------------
+*/
+export const createTodaysCheckInSchema: FastifySchema = {
   body: dailyCheckInBodySchema,
 };
 
-export const updateTodayCheckInSchema: FastifySchema = {
+export const updateTodaysCheckInSchema: FastifySchema = {
   body: dailyCheckInBodySchema,
+};
+
+export const createCheckInByDateSchema: FastifySchema = {
+  body: dailyCheckInBodySchema,
+  params: dateParamSchema,
+};
+
+export const updateCheckInByDateSchema: FastifySchema = {
+  body: dailyCheckInBodySchema,
+  params: dateParamSchema,
+};
+
+/**
+|--------------------------------------------------
+| Daily Reports
+|--------------------------------------------------
+*/
+export const getReportByDateSchema: FastifySchema = {
+  params: dateParamSchema,
+};
+
+export const getReportByDateSpanSchema: FastifySchema = {
+  querystring: dateSpanQuerySchema,
 };
