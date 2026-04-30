@@ -20,7 +20,7 @@ export type UserCreateRequest = {
 
 /**
 |--------------------------------------------------
-| Internal: Payload with id and auth0Sub (for domain logic, before DB mapping)
+| Internal: Payload with auth0Sub (for domain logic, before DB mapping)
 |--------------------------------------------------
 */
 export type UserPayload = UserCreateRequest & {

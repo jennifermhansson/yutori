@@ -76,12 +76,10 @@ export async function updateUser(
   return UserMapper.toPublic(result);
 }
 
-export async function deleteUser(id: number): Promise<boolean> {
+export async function deleteUser(id: number): Promise<void> {
   const deleted = await repository.deleteUser(id);
 
   if (!deleted) {
     throw new NotFoundError({ message: "User not found" });
   }
-
-  return deleted;
 }

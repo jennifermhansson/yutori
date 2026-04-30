@@ -1,80 +1,103 @@
 import db from "../../db";
-import { BaseError, DatabaseError } from "../../errors/errors";
+import { DatabaseError } from "../../errors/errors";
 import { mapPostgresError } from "../../errors/helpers";
-import { mapRowToDailyCheckIn, toDailyCheckInDbObject } from "./mapper";
-import type {
-  CreateDailyCheckInInput,
-  DailyCheckIn,
-  DailyCheckInRow,
-} from "./types";
+import type { CheckInEntity, CheckInEntityCreateInput } from "./types";
 
-export async function create(
-  input: CreateDailyCheckInInput,
-): Promise<DailyCheckIn> {
+export async function insertCheckInByDate(
+  data: CheckInEntityCreateInput,
+  date: string | null,
+): Promise<CheckInEntity> {
   try {
-    const data = toDailyCheckInDbObject(input);
+    const checkInDate = date ?? db`CURRENT_DATE`;
 
-    const rows = await db<DailyCheckInRow[]>`
-      INSERT INTO daily_check_ins ${db(data)}
+    const [row] = await db<CheckInEntity[]>`
+      INSERT INTO daily_check_ins ${db({ ...data, check_in_date: checkInDate })}
       RETURNING *
     `;
-
-    const [row] = rows;
 
     if (!row) {
       throw new DatabaseError({ message: "No row returned" });
     }
 
-    return mapRowToDailyCheckIn(row);
+    return row;
   } catch (error) {
-    if (error instanceof BaseError) {
-      throw error;
-    }
-
     throw mapPostgresError(error);
   }
 }
 
-export async function getTodayByUserId(
+export async function getCheckInByDate(
   userId: number,
-): Promise<DailyCheckInRow | null> {
-  const rows = await db<DailyCheckInRow[]>`
+  date: string | null,
+): Promise<CheckInEntity | null> {
+  try {
+    const [row] = await db<CheckInEntity[]>`
+      SELECT *
+      FROM daily_check_ins
+      WHERE user_id = ${userId}
+      AND check_in_date = COALESCE(${date}, CURRENT_DATE)
+      LIMIT 1
+    `;
+
+    return row ?? null;
+  } catch (error) {
+    throw mapPostgresError(error);
+  }
+}
+
+export async function getCheckInsByDateSpan(
+  userId: number,
+  from: string,
+  to: string,
+): Promise<CheckInEntity[] | null> {
+  try {
+    const rows = await db<CheckInEntity[]>`
     SELECT *
     FROM daily_check_ins
     WHERE user_id = ${userId}
-      AND check_in_date = CURRENT_DATE
-    LIMIT 1
-  `;
-
-  return rows[0] ?? null;
-}
-
-export async function updateTodayByUserId(
-  input: CreateDailyCheckInInput,
-): Promise<DailyCheckIn | null> {
-  try {
-    const data = toDailyCheckInDbObject(input);
-
-    const rows = await db<DailyCheckInRow[]>`
-      UPDATE daily_check_ins
-      SET ${db(data)}
-      WHERE user_id = ${input.userId}
-        AND check_in_date = CURRENT_DATE
-      RETURNING *
+    AND check_in_date BETWEEN ${from} AND ${to}
+    ORDER BY check_in_date
     `;
 
-    const [row] = rows;
+    return rows.length ? rows : null;
+  } catch (error) {
+    throw mapPostgresError(error);
+  }
+}
+
+export async function getAllCheckIns(
+  userId: number,
+): Promise<CheckInEntity[] | null> {
+  try {
+    const rows = await db<CheckInEntity[]>`
+    SELECT * from daily_check_ins
+    WHERE user_id = ${userId}
+    `;
+
+    return rows.length ? rows : null;
+  } catch (error) {
+    throw mapPostgresError(error);
+  }
+}
+
+export async function updateCheckInByDate(
+  data: Partial<CheckInEntityCreateInput>,
+  date: string | null,
+): Promise<CheckInEntity | null> {
+  try {
+    const [row] = await db<CheckInEntity[]>`
+      UPDATE daily_check_ins
+      SET ${db(data)}
+      WHERE user_id = ${data.user_id}
+      AND check_in_date = COALESCE(${date}, CURRENT_DATE)
+      RETURNING *
+    `;
 
     if (!row) {
       return null;
     }
 
-    return mapRowToDailyCheckIn(row);
+    return row;
   } catch (error) {
-    if (error instanceof BaseError) {
-      throw error;
-    }
-
     throw mapPostgresError(error);
   }
 }

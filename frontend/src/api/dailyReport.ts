@@ -10,7 +10,7 @@ type ApiSuccess<T> = {
   data: T;
 };
 
-export async function getTodayDailyReport(
+export async function getTodaysDailyReport(
   token: string,
 ): Promise<DailyCheckInData | null> {
   const response = await apiFetch<ApiSuccess<DailyCheckInData | null>>(
@@ -24,7 +24,46 @@ export async function getTodayDailyReport(
   return response.data;
 }
 
-export async function createDailyReport(
+export async function getDailyReportByDate(token: string, date: string) {
+  const response = await apiFetch<ApiSuccess<DailyCheckInData | null>>(
+    `/me/daily-report/${encodeURIComponent(date)}`,
+    {
+      method: "GET",
+      token,
+    },
+  );
+  return response.data;
+}
+
+export async function getDailyReportsByDateSpan(
+  token: string,
+  from: string,
+  to: string,
+) {
+  const response = await apiFetch<ApiSuccess<DailyCheckInData[]>>(
+    `/me/daily-report?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
+    {
+      method: "GET",
+      token,
+    },
+  );
+
+  return response.data;
+}
+
+export async function getAllDailyReports(token: string) {
+  const response = await apiFetch<ApiSuccess<DailyCheckInData[]>>(
+    "/me/daily-report/all",
+    {
+      method: "GET",
+      token,
+    },
+  );
+
+  return response.data;
+}
+
+export async function createTodaysCheckIn(
   token: string,
   payload: DailyCheckInPayload,
 ): Promise<DailyCheckInData> {
@@ -40,7 +79,7 @@ export async function createDailyReport(
   return response.data;
 }
 
-export async function updateTodayDailyReport(
+export async function updateTodaysCheckIn(
   token: string,
   payload: DailyCheckInPayload,
 ): Promise<DailyCheckInData> {
@@ -56,9 +95,41 @@ export async function updateTodayDailyReport(
   return response.data;
 }
 
+export async function createCheckInByDate(
+  token: string,
+  date: string,
+  payload: DailyCheckInPayload,
+): Promise<DailyCheckInData> {
+  const response = await apiFetch<ApiSuccess<DailyCheckInData>>(
+    `/me/daily-report/${encodeURIComponent(date)}`,
+    {
+      method: "POST",
+      token,
+      body: payload,
+    },
+  );
+  return response.data;
+}
+
+export async function updateCheckInByDate(
+  token: string,
+  date: string,
+  payload: DailyCheckInPayload,
+): Promise<DailyCheckInData> {
+  const response = await apiFetch<ApiSuccess<DailyCheckInData>>(
+    `/me/daily-report/${encodeURIComponent(date)}`,
+    {
+      method: "PATCH",
+      token,
+      body: payload,
+    },
+  );
+  return response.data;
+}
+
 export const useTodayDailyReport = (token: string) => {
   return useQuery({
-    queryKey: ["getTodayDailyReport"],
-    queryFn: () => getTodayDailyReport(token),
+    queryKey: ["getTodaysDailyReport"],
+    queryFn: () => getTodaysDailyReport(token),
   });
 };

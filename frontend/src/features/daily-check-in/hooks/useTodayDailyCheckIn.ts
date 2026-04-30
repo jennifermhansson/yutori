@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getTodayDailyReport } from "../../../api/dailyReport";
+import { getTodaysDailyReport } from "../../../api/dailyReport";
 import type {
   DailyCheckInData,
   DailyCheckInViewMode,
@@ -23,7 +23,7 @@ export function useTodayDailyCheckIn({
   useEffect(() => {
     async function loadTodayCheckIn() {
       try {
-        const data = await getTodayDailyReport(accessToken);
+        const data = await getTodaysDailyReport(accessToken);
         setTodayCheckIn(data);
       } catch (error) {
         console.error(error);
