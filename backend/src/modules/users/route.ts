@@ -3,7 +3,7 @@ import * as controller from "./controller";
 import * as schemas from "./schemas";
 import { sanitizeUserRequest } from "./sanitizers";
 import { requireOwnAccountOrAdmin, requireRole } from "../../auth/accessGuards";
-import { attachNormalizedClaims } from "../../auth/attachNormalizedClaims";
+import { requireAuth } from "../../auth/requireAuthWithClaims";
 
 export default async function userRoutes(
   fastifyServer: FastifyInstance,
@@ -12,7 +12,7 @@ export default async function userRoutes(
   fastifyServer.route({
     method: "POST",
     url: "/users",
-    preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
+    preHandler: [requireAuth(fastifyServer)],
     handler: controller.createOrLoginUser,
   });
 
@@ -20,22 +20,14 @@ export default async function userRoutes(
     method: "GET",
     url: "/users/:id",
     schema: schemas.getUserByIdSchema,
-    preHandler: [
-      fastifyServer.requireAuth(),
-      attachNormalizedClaims,
-      requireRole("admin"),
-    ],
+    preHandler: [requireAuth(fastifyServer), requireRole("admin")],
     handler: controller.getUserById,
   });
 
   fastifyServer.route({
     method: "GET",
     url: "/users/",
-    preHandler: [
-      fastifyServer.requireAuth(),
-      attachNormalizedClaims,
-      requireRole("admin"),
-    ],
+    preHandler: [requireAuth(fastifyServer), requireRole("admin")],
     handler: controller.getAllUsers,
   });
 
@@ -44,11 +36,7 @@ export default async function userRoutes(
     url: "/users/:id",
     schema: schemas.updateUserSchema,
     preValidation: sanitizeUserRequest,
-    preHandler: [
-      fastifyServer.requireAuth(),
-      attachNormalizedClaims,
-      requireOwnAccountOrAdmin,
-    ],
+    preHandler: [requireAuth(fastifyServer), requireOwnAccountOrAdmin],
     handler: controller.updateUser,
   });
 
@@ -56,11 +44,7 @@ export default async function userRoutes(
     method: "DELETE",
     url: "/users/:id",
     schema: schemas.deleteUserSchema,
-    preHandler: [
-      fastifyServer.requireAuth(),
-      attachNormalizedClaims,
-      requireOwnAccountOrAdmin,
-    ],
+    preHandler: [requireAuth(fastifyServer), requireOwnAccountOrAdmin],
     handler: controller.deleteUser,
   });
 }

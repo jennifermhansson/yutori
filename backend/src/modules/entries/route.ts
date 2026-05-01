@@ -1,5 +1,4 @@
 import type { FastifyInstance, FastifyPluginOptions } from "fastify";
-import { attachNormalizedClaims } from "../../auth/attachNormalizedClaims";
 import {
   createCheckInByDateSchema,
   createTodaysCheckInSchema,
@@ -9,6 +8,7 @@ import {
   updateTodaysCheckInSchema,
 } from "./schema";
 import * as controller from "./controller";
+import { requireAuth } from "../../auth/requireAuthWithClaims";
 
 // TODO[epic=auth]: add preHandler `requireOwnAccount`
 export default async function dailyCheckInRoutes(
@@ -23,7 +23,7 @@ export default async function dailyCheckInRoutes(
   fastifyServer.route({
     method: "POST",
     url: "/me/daily-report/today",
-    preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
+    preHandler: [requireAuth(fastifyServer)],
     schema: createTodaysCheckInSchema,
     handler: controller.createTodaysCheckIn,
   });
@@ -31,7 +31,7 @@ export default async function dailyCheckInRoutes(
   fastifyServer.route({
     method: "PATCH",
     url: "/me/daily-report/today",
-    preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
+    preHandler: [requireAuth(fastifyServer)],
     schema: updateTodaysCheckInSchema,
     handler: controller.updateTodaysCheckIn,
   });
@@ -39,7 +39,7 @@ export default async function dailyCheckInRoutes(
   fastifyServer.route({
     method: "POST",
     url: "/me/daily-report/:date",
-    preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
+    preHandler: [requireAuth(fastifyServer)],
     schema: createCheckInByDateSchema,
     handler: controller.createCheckInByDate,
   });
@@ -47,7 +47,7 @@ export default async function dailyCheckInRoutes(
   fastifyServer.route({
     method: "PATCH",
     url: "/me/daily-report/:date",
-    preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
+    preHandler: [requireAuth(fastifyServer)],
     schema: updateCheckInByDateSchema,
     handler: controller.updateCheckInByDate,
   });
@@ -60,14 +60,14 @@ export default async function dailyCheckInRoutes(
   fastifyServer.route({
     method: "GET",
     url: "/me/daily-report/today",
-    preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
+    preHandler: [requireAuth(fastifyServer)],
     handler: controller.getTodaysReport,
   });
 
   fastifyServer.route({
     method: "GET",
     url: "/me/daily-report/:date",
-    preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
+    preHandler: [requireAuth(fastifyServer)],
     schema: getReportByDateSchema,
     handler: controller.getReportByDate,
   });
@@ -75,7 +75,7 @@ export default async function dailyCheckInRoutes(
   fastifyServer.route({
     method: "GET",
     url: "/me/daily-report",
-    preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
+    preHandler: [requireAuth(fastifyServer)],
     schema: getReportByDateSpanSchema,
     handler: controller.getReportsByDateSpan,
   });
@@ -83,7 +83,7 @@ export default async function dailyCheckInRoutes(
   fastifyServer.route({
     method: "GET",
     url: "/me/daily-report/all",
-    preHandler: [fastifyServer.requireAuth(), attachNormalizedClaims],
+    preHandler: [requireAuth(fastifyServer)],
     handler: controller.getAllReports,
   });
 }
