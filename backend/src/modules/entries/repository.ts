@@ -5,18 +5,15 @@ import type { CheckInEntity, CheckInEntityCreateInput } from "./types";
 
 export async function insertCheckInByDate(
   data: CheckInEntityCreateInput,
-  date: string | null,
 ): Promise<CheckInEntity> {
   try {
-    const checkInDate = date ?? db`CURRENT_DATE`;
-
     const [row] = await db<CheckInEntity[]>`
-      INSERT INTO daily_check_ins ${db({ ...data, check_in_date: checkInDate })}
+      INSERT INTO daily_check_ins ${db(data)}
       RETURNING *
     `;
 
     if (!row) {
-      throw new DatabaseError({ message: "No row returned" });
+      throw new DatabaseError({ message: "No check-in was created" });
     }
 
     return row;

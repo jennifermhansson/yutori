@@ -71,7 +71,7 @@ export type CheckIn = {
 */
 export type CheckInCreateRequest = Omit<
   CheckIn,
-  "id" | "userId" | "createdAt" | "updatedAt"
+  "id" | "userId" | "createdAt" | "updatedAt" | "checkInDate"
 >;
 export type CheckInUpdateRequest = Partial<CheckInCreateRequest>;
 
@@ -83,7 +83,10 @@ export type CheckInUpdateRequest = Partial<CheckInCreateRequest>;
 | - Create: All fields required. Includes userId. Excludes id and timestamps.
 | - Update: All fields optional (expect userId which is required). Includes userId. Excludes id, and timestamps.
 */
-export type CheckInCreateInput = CheckInCreateRequest & { userId: number };
+export type CheckInCreateInput = CheckInCreateRequest & {
+  userId: number;
+  checkInDate: string;
+};
 export type CheckInUpdateInput = CheckInUpdateRequest & { userId: number };
 
 /**
@@ -135,7 +138,6 @@ export type CheckInEntity = {
   created_at: string;
   updated_at: string;
 };
-
 
 /**
 |--------------------------------------------------

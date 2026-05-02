@@ -20,18 +20,18 @@ import { NotFoundError } from "../../errors/errors";
 export async function createCheckIn(
   auth0Sub: string,
   data: CheckInCreateRequest,
-  date?: string,
+  date: string,
 ): Promise<CheckIn> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
   const input: CheckInCreateInput = {
     userId: user.id,
+    checkInDate: date,
     ...data,
   };
 
   const result = await repository.insertCheckInByDate(
     EntryMapper.toEntityInput(input),
-    date ?? null,
   );
 
   return EntryMapper.toDomain(result);

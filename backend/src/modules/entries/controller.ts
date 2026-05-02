@@ -3,17 +3,9 @@ import * as service from "./service";
 import type { CheckInCreateRequest, CheckInUpdateRequest } from "./types";
 
 // --- Fastify Request Aliases ---
-type CreateTodayFastifyRequest = FastifyRequest<{
-  Body: CheckInCreateRequest;
-}>;
-
 type CreateByDateFastifyRequest = FastifyRequest<{
   Params: { date: string };
   Body: CheckInCreateRequest;
-}>;
-
-type UpdateTodayFastifyRequest = FastifyRequest<{
-  Body: CheckInUpdateRequest;
 }>;
 
 type UpdateByDateFastifyRequest = FastifyRequest<{
@@ -34,20 +26,6 @@ type GetReportsByDateSpanFastifyRequest = FastifyRequest<{
 | Daily Check-Ins
 |--------------------------------------------------
 */
-export async function createTodaysCheckIn(
-  request: CreateTodayFastifyRequest,
-  reply: FastifyReply,
-) {
-  const checkIn = await service.createCheckIn(
-    request.authClaims.sub,
-    request.body,
-  );
-
-  return reply.status(201).send({
-    success: true,
-    data: checkIn,
-  });
-}
 
 export async function createCheckInByDate(
   request: CreateByDateFastifyRequest,
@@ -62,21 +40,6 @@ export async function createCheckInByDate(
   return reply.status(201).send({
     success: true,
     data: checkIn,
-  });
-}
-
-export async function updateTodaysCheckIn(
-  request: UpdateTodayFastifyRequest,
-  reply: FastifyReply,
-) {
-  const dailyReport = await service.updateCheckIn(
-    request.authClaims.sub,
-    request.body,
-  );
-
-  return reply.status(200).send({
-    success: true,
-    data: dailyReport,
   });
 }
 
