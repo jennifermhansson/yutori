@@ -8,18 +8,19 @@ type UseDailyCheckInProps = {
   date: string;
 };
 
-// Manages fetching data and handle state for todays check-in
+// Manages fetching and caching data and handle state for todays check-in
 
 export function useDailyCheckIn({ accessToken, date }: UseDailyCheckInProps) {
   const [viewMode, setViewMode] = useState<DailyCheckInViewMode>("view");
   const queryClient = useQueryClient();
+  const queryKey = ["dailyCheckIn", date];
 
   const {
     data: dailyCheckIn = null,
     isLoading,
     isFetching,
   } = useQuery({
-    queryKey: ["dailyCheckIn", date],
+    queryKey: queryKey,
     queryFn: () => getDailyReportByDate(accessToken, date),
     enabled: Boolean(accessToken) && Boolean(date),
     staleTime: 1000 * 60 * 5,
@@ -27,14 +28,7 @@ export function useDailyCheckIn({ accessToken, date }: UseDailyCheckInProps) {
     refetchOnWindowFocus: false,
   });
 
-  function handleCreateSuccess() {
-    void queryClient.invalidateQueries({
-      queryKey: ["dailyCheckIn", date],
-    });
-    setViewMode("view");
-  }
-
-  function handleEditSuccess() {
+  function handleSuccess() {
     void queryClient.invalidateQueries({
       queryKey: ["dailyCheckIn", date],
     });
@@ -46,7 +40,6 @@ export function useDailyCheckIn({ accessToken, date }: UseDailyCheckInProps) {
     isLoading: isLoading || isFetching,
     viewMode,
     setViewMode,
-    handleCreateSuccess,
-    handleEditSuccess,
+    handleSuccess,
   };
 }

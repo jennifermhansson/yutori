@@ -5,6 +5,7 @@ import DailyCheckInPromptModal from "./DailyCheckInPromptModal";
 import { useDailyCheckInPrompt } from "../hooks/useDailyCheckInPrompt";
 import { useDailyCheckIn } from "../hooks/useDailyCheckIn";
 import DailyCheckInCard from "./DailyCheckInSummaryCard";
+import { Loader } from "@mantine/core";
 
 type Props = {
   accessToken: string;
@@ -15,19 +16,13 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
     dayjs().format("YYYY-MM-DD"),
   );
 
-  const {
-    dailyCheckIn,
-    isLoading,
-    viewMode,
-    setViewMode,
-    handleCreateSuccess,
-    handleEditSuccess,
-  } = useDailyCheckIn({ accessToken, date: selectedDate });
+  const { dailyCheckIn, isLoading, viewMode, setViewMode, handleSuccess } =
+    useDailyCheckIn({ accessToken, date: selectedDate });
 
   const { isPromptDismissed, dismissPrompt } = useDailyCheckInPrompt();
 
   if (isLoading) {
-    return <p>Loading...</p>;
+    return <Loader size={30} />;
   }
 
   if (viewMode === "create") {
@@ -37,7 +32,7 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
         mode="create"
         date={selectedDate}
         onDateChange={setSelectedDate}
-        onSuccess={handleCreateSuccess}
+        onSuccess={handleSuccess}
         onCancel={() => setViewMode("view")}
       />
     );
@@ -51,7 +46,7 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
         mode="edit"
         date={selectedDate}
         onDateChange={setSelectedDate}
-        onSuccess={handleEditSuccess}
+        onSuccess={handleSuccess}
         onCancel={() => setViewMode("view")}
       />
     );

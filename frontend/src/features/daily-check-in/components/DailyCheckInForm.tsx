@@ -1,7 +1,4 @@
 import { useEffect, useState, type FormEvent } from "react";
-import dayjs from "dayjs";
-import { MiniCalendar } from "@mantine/dates";
-import { Icons } from "../../../components/ui/iconsLibrary";
 import { initialDailyCheckInFormData } from "../constants/initialFormData";
 import { BOOLEAN_FIELD_GROUPS } from "../constants/dailyCheckInFields";
 import { resolveSleepHours, type SleepInputMode } from "../utils/sleepHours";
@@ -14,6 +11,8 @@ import type {
   DailyCheckInData,
   DailyCheckInPayload,
 } from "../types/dailyCheckIn";
+import { DateNavigator } from "./DateNavigator";
+import { getTodayDateKey } from "../utils/getTodaysDate";
 
 type Props = {
   accessToken: string;
@@ -111,45 +110,17 @@ export default function DailyCheckInForm({
       </h2>
 
       <div>
-        <label className="mb-2 block font-medium">Check-in date</label>
-
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() =>
-              onDateChange(dayjs(date).subtract(1, "day").format("YYYY-MM-DD"))
-            }
-            className="rounded-md border p-2"
-            aria-label="Previous day"
-          >
-            <Icons.ArrowLeft className="h-4 w-4" />
-          </button>
-
-          <MiniCalendar
+          <DateNavigator
             date={date}
             onDateChange={onDateChange}
-            value={date}
-            nextControlProps={{ "aria-label": "Next range" }}
-            previousControlProps={{ "aria-label": "Previous range" }}
-            numberOfDays={1}
+            disableNext={date === getTodayDateKey()}
           />
-
-          <button
-            type="button"
-            onClick={() =>
-              onDateChange(dayjs(date).add(1, "day").format("YYYY-MM-DD"))
-            }
-            className="rounded-md border p-2"
-            aria-label="Next day"
-          >
-            <Icons.ArrowRight className="h-4 w-4" />
-          </button>
         </div>
       </div>
 
       <div>
         <label className="mb-2 block font-medium">Sleep Hours</label>
-
         <div className="mb-3 flex gap-2">
           <button
             type="button"
