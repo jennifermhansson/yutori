@@ -1,10 +1,13 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import dayjs from "dayjs";
+import { MiniCalendar } from "@mantine/dates";
+import { Icons } from "../../../components/ui/iconsLibrary";
 import { initialDailyCheckInFormData } from "../constants/initialFormData";
 import { BOOLEAN_FIELD_GROUPS } from "../constants/dailyCheckInFields";
 import { resolveSleepHours, type SleepInputMode } from "../utils/sleepHours";
 import {
-  createTodaysCheckIn,
-  updateTodaysCheckIn,
+  createCheckInByDate,
+  updateCheckInByDate,
 } from "../../../api/dailyReport";
 import type {
   DailyCheckInBooleanField,
@@ -16,6 +19,8 @@ type Props = {
   accessToken: string;
   initialData?: DailyCheckInData;
   mode?: "create" | "edit";
+  date: string;
+  onDateChange: (date: string) => void;
   onSuccess?: (data: DailyCheckInData) => void;
   onCancel?: () => void;
 };
@@ -24,6 +29,8 @@ export default function DailyCheckInForm({
   accessToken,
   initialData,
   mode = "create",
+  date,
+  onDateChange,
   onSuccess,
   onCancel,
 }: Props) {
@@ -34,6 +41,13 @@ export default function DailyCheckInForm({
   const [sleepFrom, setSleepFrom] = useState("");
   const [sleepTo, setSleepTo] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    setFormData(initialData ?? initialDailyCheckInFormData);
+    setSleepMode("hours");
+    setSleepFrom("");
+    setSleepTo("");
+  }, [date, initialData]);
 
   function toggleField(field: DailyCheckInBooleanField) {
     setFormData((prev) => ({
@@ -76,8 +90,8 @@ export default function DailyCheckInForm({
 
       const savedCheckIn =
         mode === "edit"
-          ? await updateTodaysCheckIn(accessToken, payload)
-          : await createTodaysCheckIn(accessToken, payload);
+          ? await updateCheckInByDate(accessToken, date, payload)
+          : await createCheckInByDate(accessToken, date, payload);
 
       onSuccess?.(savedCheckIn);
     } catch (error) {
@@ -95,6 +109,43 @@ export default function DailyCheckInForm({
       <h2 className="text-lg font-semibold text-main">
         {mode === "edit" ? "Edit daily check-in" : "Daily check-in"}
       </h2>
+
+      <div>
+        <label className="mb-2 block font-medium">Check-in date</label>
+
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() =>
+              onDateChange(dayjs(date).subtract(1, "day").format("YYYY-MM-DD"))
+            }
+            className="rounded-md border p-2"
+            aria-label="Previous day"
+          >
+            <Icons.ArrowLeft className="h-4 w-4" />
+          </button>
+
+          <MiniCalendar
+            date={date}
+            onDateChange={onDateChange}
+            value={date}
+            nextControlProps={{ "aria-label": "Next range" }}
+            previousControlProps={{ "aria-label": "Previous range" }}
+            numberOfDays={1}
+          />
+
+          <button
+            type="button"
+            onClick={() =>
+              onDateChange(dayjs(date).add(1, "day").format("YYYY-MM-DD"))
+            }
+            className="rounded-md border p-2"
+            aria-label="Next day"
+          >
+            <Icons.ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
 
       <div>
         <label className="mb-2 block font-medium">Sleep Hours</label>

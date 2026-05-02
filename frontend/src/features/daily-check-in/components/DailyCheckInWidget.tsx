@@ -1,7 +1,9 @@
+import dayjs from "dayjs";
+import { useState } from "react";
 import DailyCheckInForm from "./DailyCheckInForm";
 import DailyCheckInPromptModal from "./DailyCheckInPromptModal";
 import { useDailyCheckInPrompt } from "../hooks/useDailyCheckInPrompt";
-import { useTodayDailyCheckIn } from "../hooks/useTodayDailyCheckIn";
+import { useDailyCheckIn } from "../hooks/useDailyCheckIn";
 import DailyCheckInCard from "./DailyCheckInSummaryCard";
 
 type Props = {
@@ -9,14 +11,18 @@ type Props = {
 };
 
 export default function DailyCheckInWidget({ accessToken }: Props) {
+  const [selectedDate, setSelectedDate] = useState(
+    dayjs().format("YYYY-MM-DD"),
+  );
+
   const {
-    todayCheckIn,
+    dailyCheckIn,
     isLoading,
     viewMode,
     setViewMode,
     handleCreateSuccess,
     handleEditSuccess,
-  } = useTodayDailyCheckIn({ accessToken });
+  } = useDailyCheckIn({ accessToken, date: selectedDate });
 
   const { isPromptDismissed, dismissPrompt } = useDailyCheckInPrompt();
 
@@ -29,6 +35,8 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
       <DailyCheckInForm
         accessToken={accessToken}
         mode="create"
+        date={selectedDate}
+        onDateChange={setSelectedDate}
         onSuccess={handleCreateSuccess}
         onCancel={() => setViewMode("view")}
       />
@@ -39,15 +47,17 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
     return (
       <DailyCheckInForm
         accessToken={accessToken}
-        initialData={todayCheckIn ?? undefined}
+        initialData={dailyCheckIn ?? undefined}
         mode="edit"
+        date={selectedDate}
+        onDateChange={setSelectedDate}
         onSuccess={handleEditSuccess}
         onCancel={() => setViewMode("view")}
       />
     );
   }
 
-  if (!todayCheckIn && !isPromptDismissed) {
+  if (!dailyCheckIn && !isPromptDismissed) {
     return (
       <DailyCheckInPromptModal
         isOpen={true}
@@ -57,7 +67,7 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
     );
   }
 
-  if (!todayCheckIn) {
+  if (!dailyCheckIn) {
     return (
       <div className="w-52 max-w-sm rounded-xl bg-white p-7 text-center shadow-xl shadow-black/30">
         <p className="mb-4 text-s text-main">
@@ -75,9 +85,5 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
     );
   }
 
-  return (
-    <DailyCheckInCard
-      checkIn={todayCheckIn}
-    />
-  );
+  return <DailyCheckInCard checkIn={dailyCheckIn} />;
 }
