@@ -87,7 +87,10 @@ export type CheckInCreateInput = CheckInCreateRequest & {
   userId: number;
   checkInDate: string;
 };
-export type CheckInUpdateInput = CheckInUpdateRequest & { userId: number };
+export type CheckInUpdateInput = CheckInUpdateRequest & {
+  userId: number;
+  checkInDate?: string;
+};
 
 /**
 |--------------------------------------------------
