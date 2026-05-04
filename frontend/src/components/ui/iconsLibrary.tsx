@@ -1,4 +1,12 @@
-import { Home, Pen, User, X, Calendar } from "lucide-react";
+import {
+  Home,
+  Pen,
+  User,
+  X,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
 export const Icons = {
   Profile: User,
@@ -6,4 +14,6 @@ export const Icons = {
   Edit: Pen,
   Close: X,
   Calender: Calendar,
+  ArrowLeft: ChevronLeft,
+  ArrowRight: ChevronRight,
 } as const;

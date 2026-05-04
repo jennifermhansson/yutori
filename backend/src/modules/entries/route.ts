@@ -1,11 +1,9 @@
 import type { FastifyInstance, FastifyPluginOptions } from "fastify";
 import {
   createCheckInByDateSchema,
-  createTodaysCheckInSchema,
   getReportByDateSchema,
   getReportByDateSpanSchema,
   updateCheckInByDateSchema,
-  updateTodaysCheckInSchema,
 } from "./schema";
 import * as controller from "./controller";
 import { requireAuth } from "../../auth/requireAuthWithClaims";
@@ -15,27 +13,6 @@ export default async function dailyCheckInRoutes(
   fastifyServer: FastifyInstance,
   _options: FastifyPluginOptions,
 ) {
-  /**
-  |--------------------------------------------------
-  | Daily Check-Ins
-  |--------------------------------------------------
-  */
-  fastifyServer.route({
-    method: "POST",
-    url: "/me/daily-report/today",
-    preHandler: [requireAuth(fastifyServer)],
-    schema: createTodaysCheckInSchema,
-    handler: controller.createTodaysCheckIn,
-  });
-
-  fastifyServer.route({
-    method: "PATCH",
-    url: "/me/daily-report/today",
-    preHandler: [requireAuth(fastifyServer)],
-    schema: updateTodaysCheckInSchema,
-    handler: controller.updateTodaysCheckIn,
-  });
-
   fastifyServer.route({
     method: "POST",
     url: "/me/daily-report/:date",

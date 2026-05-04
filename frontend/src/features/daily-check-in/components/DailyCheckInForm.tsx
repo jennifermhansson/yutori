@@ -1,21 +1,25 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { initialDailyCheckInFormData } from "../constants/initialFormData";
 import { BOOLEAN_FIELD_GROUPS } from "../constants/dailyCheckInFields";
 import { resolveSleepHours, type SleepInputMode } from "../utils/sleepHours";
 import {
-  createTodaysCheckIn,
-  updateTodaysCheckIn,
+  createCheckInByDate,
+  updateCheckInByDate,
 } from "../../../api/dailyReport";
 import type {
   DailyCheckInBooleanField,
   DailyCheckInData,
   DailyCheckInPayload,
 } from "../types/dailyCheckIn";
+import { DateNavigator } from "./DateNavigator";
+import { getTodayDateKey } from "../utils/getTodaysDate";
 
 type Props = {
   accessToken: string;
   initialData?: DailyCheckInData;
   mode?: "create" | "edit";
+  date: string;
+  onDateChange: (date: string) => void;
   onSuccess?: (data: DailyCheckInData) => void;
   onCancel?: () => void;
 };
@@ -24,6 +28,8 @@ export default function DailyCheckInForm({
   accessToken,
   initialData,
   mode = "create",
+  date,
+  onDateChange,
   onSuccess,
   onCancel,
 }: Props) {
@@ -34,6 +40,13 @@ export default function DailyCheckInForm({
   const [sleepFrom, setSleepFrom] = useState("");
   const [sleepTo, setSleepTo] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    setFormData(initialData ?? initialDailyCheckInFormData);
+    setSleepMode("hours");
+    setSleepFrom("");
+    setSleepTo("");
+  }, [date, initialData]);
 
   function toggleField(field: DailyCheckInBooleanField) {
     setFormData((prev) => ({
@@ -76,8 +89,8 @@ export default function DailyCheckInForm({
 
       const savedCheckIn =
         mode === "edit"
-          ? await updateTodaysCheckIn(accessToken, payload)
-          : await createTodaysCheckIn(accessToken, payload);
+          ? await updateCheckInByDate(accessToken, date, payload)
+          : await createCheckInByDate(accessToken, date, payload);
 
       onSuccess?.(savedCheckIn);
     } catch (error) {
@@ -97,8 +110,17 @@ export default function DailyCheckInForm({
       </h2>
 
       <div>
-        <label className="mb-2 block font-medium">Sleep Hours</label>
+        <div className="flex items-center gap-3">
+          <DateNavigator
+            date={date}
+            onDateChange={onDateChange}
+            disableNext={date === getTodayDateKey()}
+          />
+        </div>
+      </div>
 
+      <div>
+        <label className="mb-2 block font-medium">Sleep Hours</label>
         <div className="mb-3 flex gap-2">
           <button
             type="button"

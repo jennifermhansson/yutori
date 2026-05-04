@@ -3,26 +3,11 @@ import type {
   DailyCheckInData,
   DailyCheckInPayload,
 } from "../features/daily-check-in/types/dailyCheckIn";
-import { useQuery } from "@tanstack/react-query";
 
 type ApiSuccess<T> = {
   success: boolean;
   data: T;
 };
-
-export async function getTodaysDailyReport(
-  token: string,
-): Promise<DailyCheckInData | null> {
-  const response = await apiFetch<ApiSuccess<DailyCheckInData | null>>(
-    "/me/daily-report/today",
-    {
-      method: "GET",
-      token,
-    },
-  );
-
-  return response.data;
-}
 
 export async function getDailyReportByDate(token: string, date: string) {
   const response = await apiFetch<ApiSuccess<DailyCheckInData | null>>(
@@ -63,38 +48,6 @@ export async function getAllDailyReports(token: string) {
   return response.data;
 }
 
-export async function createTodaysCheckIn(
-  token: string,
-  payload: DailyCheckInPayload,
-): Promise<DailyCheckInData> {
-  const response = await apiFetch<ApiSuccess<DailyCheckInData>>(
-    "/me/daily-report/today",
-    {
-      method: "POST",
-      token,
-      body: payload,
-    },
-  );
-
-  return response.data;
-}
-
-export async function updateTodaysCheckIn(
-  token: string,
-  payload: DailyCheckInPayload,
-): Promise<DailyCheckInData> {
-  const response = await apiFetch<ApiSuccess<DailyCheckInData>>(
-    "/me/daily-report/today",
-    {
-      method: "PATCH",
-      token,
-      body: payload,
-    },
-  );
-
-  return response.data;
-}
-
 export async function createCheckInByDate(
   token: string,
   date: string,
@@ -126,10 +79,3 @@ export async function updateCheckInByDate(
   );
   return response.data;
 }
-
-export const useTodayDailyReport = (token: string) => {
-  return useQuery({
-    queryKey: ["getTodaysDailyReport"],
-    queryFn: () => getTodaysDailyReport(token),
-  });
-};
