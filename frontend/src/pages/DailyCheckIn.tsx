@@ -1,12 +1,15 @@
 import dayjs from "dayjs";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
+import type { DailyCheckInData } from "../features/daily-check-in/types/dailyCheckIn";
 import DailyCheckInForm from "../features/daily-check-in/components/DailyCheckInForm";
 import { useDailyCheckIn } from "../features/daily-check-in/hooks/useDailyCheckIn";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 
 export default function DailyCheckIn() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [selectedDate, setSelectedDate] = useState(
     dayjs().format("YYYY-MM-DD"),
   );
@@ -24,14 +27,21 @@ export default function DailyCheckIn() {
   return (
     <DailyCheckInForm
       accessToken={accessToken!}
-    initialData={dailyCheckIn || undefined}
-    mode={dailyCheckIn ? "edit" : "create"}
+      initialData={dailyCheckIn || undefined}
+      mode={dailyCheckIn ? "edit" : "create"}
       date={selectedDate}
       onDateChange={setSelectedDate}
-      onSuccess={goToDashboard}
+      onSuccess={handleSuccess}
       onCancel={goToDashboard}
     />
   );
+
+  function handleSuccess(savedCheckIn: DailyCheckInData) {
+    const queryKey = ["dailyCheckIn", selectedDate];
+    queryClient.setQueryData(queryKey, savedCheckIn);
+    void queryClient.invalidateQueries({ queryKey });
+    goToDashboard();
+  }
 
   function goToDashboard() {
     navigate("/dashboard");
