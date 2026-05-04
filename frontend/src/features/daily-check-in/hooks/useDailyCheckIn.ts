@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getDailyReportByDate } from "../../../api/dailyReport";
-import type { DailyCheckInViewMode } from "../types/dailyCheckIn";
+import type {
+  DailyCheckInData,
+  DailyCheckInViewMode,
+} from "../types/dailyCheckIn";
 
 type UseDailyCheckInProps = {
   accessToken: string;
@@ -28,10 +31,9 @@ export function useDailyCheckIn({ accessToken, date }: UseDailyCheckInProps) {
     refetchOnWindowFocus: false,
   });
 
-  function handleSuccess() {
-    void queryClient.invalidateQueries({
-      queryKey: ["dailyCheckIn", date],
-    });
+  function handleSuccess(savedCheckIn: DailyCheckInData) {
+    queryClient.setQueryData(queryKey, savedCheckIn);
+    void queryClient.invalidateQueries({ queryKey });
     setViewMode("view");
   }
 
