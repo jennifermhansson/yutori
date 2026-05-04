@@ -1,27 +1,28 @@
+import dayjs from "dayjs";
+import { useState } from "react";
 import DailyCheckInForm from "./DailyCheckInForm";
 import DailyCheckInPromptModal from "./DailyCheckInPromptModal";
 import { useDailyCheckInPrompt } from "../hooks/useDailyCheckInPrompt";
-import { useTodayDailyCheckIn } from "../hooks/useTodayDailyCheckIn";
+import { useDailyCheckIn } from "../hooks/useDailyCheckIn";
 import DailyCheckInCard from "./DailyCheckInSummaryCard";
+import { Loader } from "@mantine/core";
 
 type Props = {
   accessToken: string;
 };
 
 export default function DailyCheckInWidget({ accessToken }: Props) {
-  const {
-    todayCheckIn,
-    isLoading,
-    viewMode,
-    setViewMode,
-    handleCreateSuccess,
-    handleEditSuccess,
-  } = useTodayDailyCheckIn({ accessToken });
+  const [selectedDate, setSelectedDate] = useState(
+    dayjs().format("YYYY-MM-DD"),
+  );
+
+  const { dailyCheckIn, isLoading, viewMode, setViewMode, handleSuccess } =
+    useDailyCheckIn({ accessToken, date: selectedDate });
 
   const { isPromptDismissed, dismissPrompt } = useDailyCheckInPrompt();
 
   if (isLoading) {
-    return <p>Loading...</p>;
+    return <Loader size={30} />;
   }
 
   if (viewMode === "create") {
@@ -29,7 +30,9 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
       <DailyCheckInForm
         accessToken={accessToken}
         mode="create"
-        onSuccess={handleCreateSuccess}
+        date={selectedDate}
+        onDateChange={setSelectedDate}
+        onSuccess={handleSuccess}
         onCancel={() => setViewMode("view")}
       />
     );
@@ -39,15 +42,17 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
     return (
       <DailyCheckInForm
         accessToken={accessToken}
-        initialData={todayCheckIn ?? undefined}
+        initialData={dailyCheckIn ?? undefined}
         mode="edit"
-        onSuccess={handleEditSuccess}
+        date={selectedDate}
+        onDateChange={setSelectedDate}
+        onSuccess={handleSuccess}
         onCancel={() => setViewMode("view")}
       />
     );
   }
 
-  if (!todayCheckIn && !isPromptDismissed) {
+  if (!dailyCheckIn && !isPromptDismissed) {
     return (
       <DailyCheckInPromptModal
         isOpen={true}
@@ -57,7 +62,7 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
     );
   }
 
-  if (!todayCheckIn) {
+  if (!dailyCheckIn) {
     return (
       <div className="w-52 max-w-sm rounded-xl bg-white p-7 text-center shadow-xl shadow-black/30">
         <p className="mb-4 text-s text-main">
@@ -75,9 +80,5 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
     );
   }
 
-  return (
-    <DailyCheckInCard
-      checkIn={todayCheckIn}
-    />
-  );
+  return <DailyCheckInCard checkIn={dailyCheckIn} />;
 }

@@ -1,13 +1,21 @@
+import dayjs from "dayjs";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import DailyCheckInForm from "../features/daily-check-in/components/DailyCheckInForm";
-import { useTodayDailyCheckIn } from "../features/daily-check-in/hooks/useTodayDailyCheckIn";
+import { useDailyCheckIn } from "../features/daily-check-in/hooks/useDailyCheckIn";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 
 export default function DailyCheckIn() {
   const navigate = useNavigate();
+  const [selectedDate, setSelectedDate] = useState(
+    dayjs().format("YYYY-MM-DD"),
+  );
 
   const { accessToken } = useAuthenticatedUser();
-  const { todayCheckIn } = useTodayDailyCheckIn({ accessToken: accessToken! });
+  const { dailyCheckIn } = useDailyCheckIn({
+    accessToken: accessToken!,
+    date: selectedDate,
+  });
 
   if (!accessToken) {
     return <div>Loading...</div>;
@@ -16,8 +24,10 @@ export default function DailyCheckIn() {
   return (
     <DailyCheckInForm
       accessToken={accessToken!}
-      initialData={todayCheckIn || undefined}
-      mode={todayCheckIn ? "edit" : "create"}
+    initialData={dailyCheckIn || undefined}
+    mode={dailyCheckIn ? "edit" : "create"}
+      date={selectedDate}
+      onDateChange={setSelectedDate}
       onSuccess={goToDashboard}
       onCancel={goToDashboard}
     />

@@ -27,7 +27,8 @@ services:
       timeout: 5s
       retries: 5
   frontend:
-    build: frontend
+    build:
+      context: frontend
     ports:
       - 5173:5173
     env_file:
