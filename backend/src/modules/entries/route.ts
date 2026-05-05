@@ -27,29 +27,6 @@ export default async function dailyCheckInRoutes(
   });
 
   fastifyServer.route({
-    method: "GET",
-    url: "/me/daily-report/:date",
-    preHandler: [requireAuth(fastifyServer)],
-    schema: getReportByDateSchema,
-    handler: controller.getReportByDate,
-  });
-
-  fastifyServer.route({
-    method: "GET",
-    url: "/me/daily-report",
-    preHandler: [requireAuth(fastifyServer)],
-    schema: getReportByDateSpanSchema,
-    handler: controller.getReportsByDateSpan,
-  });
-
-  fastifyServer.route({
-    method: "GET",
-    url: "/me/daily-report/all",
-    preHandler: [requireAuth(fastifyServer)],
-    handler: controller.getAllReports,
-  });
-
-  fastifyServer.route({
     method: "PATCH",
     url: "/me/daily-report/:date",
     preHandler: [requireAuth(fastifyServer)],

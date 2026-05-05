@@ -1,18 +1,15 @@
+import dayjs from "dayjs";
 import type { DailyCheckInData } from "../types/dailyCheckIn";
 
 export function getDateRange(range: string): { from: string; to: string } {
-  const today = new Date(2026, 3, 30); // April 30, 2026
-  const to = today.toISOString().split("T")[0]; // YYYY-MM-DD
+  const today = dayjs();
+  const to = today.format("YYYY-MM-DD");
 
   let from: string;
   if (range === "7d") {
-    const fromDate = new Date(today);
-    fromDate.setDate(fromDate.getDate() - 7);
-    from = fromDate.toISOString().split("T")[0];
+    from = today.subtract(7, "day").format("YYYY-MM-DD");
   } else {
-    const fromDate = new Date(today);
-    fromDate.setDate(fromDate.getDate() - 30);
-    from = fromDate.toISOString().split("T")[0];
+    from = today.subtract(30, "day").format("YYYY-MM-DD");
   }
 
   return { from, to };

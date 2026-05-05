@@ -36,33 +36,6 @@ export async function getDailyReportsByDateSpan(
   return response.data;
 }
 
-export async function getDailyReportByDate(token: string, date: string) {
-  const response = await apiFetch<ApiSuccess<DailyCheckInData | null>>(
-    `/me/daily-report/${encodeURIComponent(date)}`,
-    {
-      method: "GET",
-      token,
-    },
-  );
-  return response.data;
-}
-
-export async function getDailyReportsByDateSpan(
-  token: string,
-  from: string,
-  to: string,
-) {
-  const response = await apiFetch<ApiSuccess<DailyCheckInData[]>>(
-    `/me/daily-report?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
-    {
-      method: "GET",
-      token,
-    },
-  );
-
-  return response.data;
-}
-
 export async function getAllDailyReports(token: string) {
   const response = await apiFetch<ApiSuccess<DailyCheckInData[]>>(
     "/me/daily-report/all",
