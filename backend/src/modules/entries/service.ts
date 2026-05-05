@@ -32,7 +32,6 @@ export async function createCheckIn(
 
   const result = await repository.insertCheckInByDate(
     EntryMapper.toEntityInput(input),
-    date ?? null,
   );
 
   return EntryMapper.toDomain(result);
