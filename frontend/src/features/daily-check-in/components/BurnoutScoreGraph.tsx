@@ -29,12 +29,22 @@ function ChartTooltip({ label, payload }: ChartTooltipProps) {
   if (!payload?.length || !label) return null;
 
   return (
-    <Paper withBorder shadow="md" radius="md" p="md" bg="white">
+    <Paper
+      withBorder
+      shadow="md"
+      radius="md"
+      p="md"
+      bg="white"
+    >
       <Stack gap="xs">
         <Text fw={700}>{toDisplayDate(label as string)}</Text>
 
         {payload.slice(0, 1).map((item) => (
-          <Group key={item.dataKey ?? item.name} justify="space-between" gap="xl">
+          <Group
+            key={item.dataKey ?? item.name}
+            justify="space-between"
+            gap="xl"
+          >
             <Group gap="sm">
               <Box
                 w={10}
@@ -45,10 +55,13 @@ function ChartTooltip({ label, payload }: ChartTooltipProps) {
                     item.color ?? "var(--mantine-color-indigo-6)",
                 }}
               />
-              <Text size="sm">Burnout Score</Text>
+              <Text size="sm">Score</Text>
             </Group>
 
-            <Text size="sm" fw={600}>
+            <Text
+              size="sm"
+              fw={600}
+            >
               {item.value}
             </Text>
           </Group>
@@ -58,9 +71,7 @@ function ChartTooltip({ label, payload }: ChartTooltipProps) {
   );
 }
 
-export function BurnoutRadarGraph({ data, range }: Props) {
-  const isShortRange = range === "7d";
-
+export function BurnoutRadarGraph({ data }: Props) {
   return (
     <AreaChart
       w="100%"
@@ -74,8 +85,7 @@ export function BurnoutRadarGraph({ data, range }: Props) {
       yAxisLabel="Burnout Score"
       yAxisProps={{ domain: [0, 120] }}
       withGradient
-      withTooltip={!isShortRange}
-      withPointLabels={isShortRange}
+      withTooltip
       tooltipProps={{
         content: ({ label, payload }) => (
           <ChartTooltip
@@ -87,11 +97,11 @@ export function BurnoutRadarGraph({ data, range }: Props) {
       series={[
         {
           name: "burnoutScore",
-          label: "Burnout Score",
+          label: "Score",
           color: "indigo.6",
         },
       ]}
-      curveType="natural"
+      curveType="monotone"
       fillOpacity={0.7}
     />
   );
