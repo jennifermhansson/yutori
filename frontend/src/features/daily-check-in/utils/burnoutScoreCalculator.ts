@@ -1,38 +1,56 @@
-import dayjs from "dayjs";
 import type { DailyCheckInData } from "../types/dailyCheckIn";
+import { BOOLEAN_FIELD_GROUPS } from "../constants/dailyCheckInFields";
+import { getDateRange as getDateRangeFromFormatter } from "./dateFormatter";
 
-export function getDateRange(range: string): { from: string; to: string } {
-  const today = dayjs();
-  const to = today.format("YYYY-MM-DD");
+export function getDateRange(range: "7d" | "30d"): {
+  from: string;
+  to: string;
+} {
+  return getDateRangeFromFormatter(range);
+}
 
-  let from: string;
-  if (range === "7d") {
-    from = today.subtract(7, "day").format("YYYY-MM-DD");
-  } else {
-    from = today.subtract(30, "day").format("YYYY-MM-DD");
+const BASE_SCORE = 100;
+
+function scoreSum(score: number): number {
+  return Math.min(100, Math.max(0, score));
+}
+
+function calculateSleepScoreImpact(entry: DailyCheckInData): number {
+  let scoreImpact = 0;
+
+  if (entry.sleepHours < 6) {
+    scoreImpact += 15;
+  } else if (entry.sleepHours < 7) {
+    scoreImpact += 8;
+  } else if (entry.sleepHours <= 9) {
+    scoreImpact -= 8;
+  } else if (entry.sleepHours > 10) {
+    scoreImpact += 5;
   }
 
-  return { from, to };
+  if (entry.sleepRating <= 2) {
+    scoreImpact += 15;
+  } else if (entry.sleepRating <= 4) {
+    scoreImpact += 5;
+  } else if (entry.sleepRating >= 5) {
+    scoreImpact -= 8;
+  }
+
+  return scoreImpact;
 }
 
 export function calculateScoreFromEntry(entry: DailyCheckInData): number {
-  // Burnout score calculation logic
-  // Higher score = more burned out (0-100)
-  let score = 50; // baseline
+  const booleanScoreImpact = BOOLEAN_FIELD_GROUPS.flatMap(
+    (group) => group.fields,
+  ).reduce((total, field) => {
+    if (!field.scoreImpact) return total;
 
-  // Subtract points for positive indicators
-  if (entry.didWalk) score -= 5;
-  if (entry.didWorkout) score -= 10;
-  if (entry.feelsFocused) score -= 5;
-  if (entry.feelsCalm) score -= 5;
+    return entry[field.name] ? total + field.scoreImpact : total;
+  }, 0);
 
-  // Add points for negative indicators
-  if (entry.hasInsomnia) score += 10;
-  if (entry.feelsStressed) score += 15;
-  if (entry.feelsAnxious) score += 10;
-  if (entry.feelsDrained) score += 10;
+  const sleepScoreImpact = calculateSleepScoreImpact(entry);
 
-  return Math.min(100, Math.max(0, score)); // Clamp 0-100
+  return scoreSum(BASE_SCORE + booleanScoreImpact + sleepScoreImpact);
 }
 
 export function calculateBurnoutScore(

@@ -8,7 +8,7 @@ import type {
 
 type UseDailyCheckInProps = {
   accessToken: string;
-  date: string;
+  date: string
 };
 
 // Manages fetching and caching data and handle state for todays check-in

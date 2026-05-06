@@ -1,7 +1,12 @@
-import dayjs from "dayjs";
-import { ActionIcon, Group, Stack, Text } from "@mantine/core";
+import { ActionIcon, Group, Popover, Stack, Text } from "@mantine/core";
 import { MiniCalendar } from "@mantine/dates";
 import { Icons } from "../../../components/ui/iconsLibrary";
+import {
+  addDays,
+  subtractDays,
+  toApiDate,
+  toDisplayDate,
+} from "../utils/dateFormatter";
 
 type DateNavigatorProps = {
   date: string;
@@ -15,11 +20,11 @@ export function DateNavigator({
   disableNext = false,
 }: DateNavigatorProps) {
   function goToPreviousDay() {
-    onDateChange(dayjs(date).subtract(1, "day").format("YYYY-MM-DD"));
+    onDateChange(subtractDays(date, 1));
   }
 
   function goToNextDay() {
-    onDateChange(dayjs(date).add(1, "day").format("YYYY-MM-DD"));
+    onDateChange(addDays(date, 1));
   }
 
   return (
@@ -40,14 +45,33 @@ export function DateNavigator({
           <Icons.ArrowLeft className="h-4 w-4" />
         </ActionIcon>
 
-        <MiniCalendar
-          date={date}
-          value={date}
-          onDateChange={onDateChange}
-          numberOfDays={1}
-          nextControlProps={{ "aria-label": "Next range" }}
-          previousControlProps={{ "aria-label": "Previous range" }}
-        />
+        <Popover
+          position="bottom"
+          withArrow
+          shadow="md"
+        >
+          <Popover.Target>
+            <Text
+              fw={500}
+              miw={130}
+              ta="center"
+              style={{ cursor: "pointer" }}
+            >
+              {toDisplayDate(date)}
+            </Text>
+          </Popover.Target>
+
+          <Popover.Dropdown>
+            <MiniCalendar
+              date={date}
+              value={date}
+              onDateChange={(newDate) => {
+                onDateChange(toApiDate(newDate));
+              }}
+              numberOfDays={1}
+            />
+          </Popover.Dropdown>
+        </Popover>
 
         <ActionIcon
           type="button"
