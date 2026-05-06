@@ -4,87 +4,23 @@ import {
   Loader,
   Title,
   SegmentedControl,
-  Paper,
-  Group,
   Text,
   Stack,
-  Box,
 } from "@mantine/core";
-import { AreaChart } from "@mantine/charts";
-import { useBurnoutScoreData, type range } from "../hooks/useBurnoutScoreData";
-import { toChartDate, toDisplayDate } from "../utils/dateFormatter";
+import { useBurnoutScoreData, type Range } from "../hooks/useBurnoutScoreData";
+import { BurnoutRadarGraph } from "./BurnoutScoreGraph";
 
 type Props = {
   accessToken: string;
 };
 
-type ChartTooltipPayloadItem = {
-  name?: string;
-  dataKey?: string;
-  value?: number | string;
-  color?: string;
-};
-
-type ChartTooltipProps = {
-  label?: string | number;
-  payload?: readonly ChartTooltipPayloadItem[];
-};
-
-function ChartTooltip({ label, payload }: ChartTooltipProps) {
-  if (!payload?.length) return null;
-
-  return (
-    <Paper
-      withBorder
-      shadow="md"
-      radius="md"
-      p="md"
-      bg="white"
-    >
-      <Stack gap="xs">
-        <Text fw={700}>{toDisplayDate(label as string)}</Text>
-
-        {payload.slice(0, 1).map((item) => (
-          <Group
-            key={item.dataKey ?? item.name}
-            justify="space-between"
-            gap="xl"
-          >
-            <Group gap="sm">
-              <Box
-                w={10}
-                h={10}
-                style={{
-                  borderRadius: "50%",
-                  backgroundColor:
-                    item.color ?? "var(--mantine-color-indigo-6)",
-                }}
-              />
-              <Text size="sm">Burnout Score</Text>
-            </Group>
-
-            <Text
-              size="sm"
-              fw={600}
-            >
-              {item.value}
-            </Text>
-          </Group>
-        ))}
-      </Stack>
-    </Paper>
-  );
-}
-
 export function BurnoutScoreWidget({ accessToken }: Props) {
-  const [range, setRange] = useState<range>("7d");
+  const [range, setRange] = useState<Range>("7d");
 
   const { chartData, isLoading, error } = useBurnoutScoreData(
     range,
     accessToken,
   );
-
-  const isShortRange = range === "7d";
 
   if (!accessToken) return null;
 
@@ -130,46 +66,16 @@ export function BurnoutScoreWidget({ accessToken }: Props) {
 
         <SegmentedControl
           value={range}
-          onChange={setRange}
+          onChange={(value) => setRange(value as Range)}
           data={[
             { label: "7d", value: "7d" },
             { label: "30d", value: "30d" },
           ]}
         />
 
-        <AreaChart
-          w="100%"
-          h="350px"
+        <BurnoutRadarGraph
           data={chartData}
-          dataKey="date"
-          xAxisProps={{
-            tickFormatter: (value) => toChartDate(value),
-          }}
-          xAxisLabel="Date"
-          yAxisLabel="Burnout Score"
-          yAxisProps={{ domain: [0, 120] }}
-          withGradient
-          withTooltip={!isShortRange}
-          withPointLabels={isShortRange}
-          tooltipProps={{
-            content: ({ label, payload }) => (
-              <ChartTooltip
-                label={label as string | number | undefined}
-                payload={
-                  payload as readonly ChartTooltipPayloadItem[] | undefined
-                }
-              />
-            ),
-          }}
-          series={[
-            {
-              name: "burnoutScore",
-              label: "Burnout Score",
-              color: "indigo.6",
-            },
-          ]}
-          curveType="natural"
-          fillOpacity={0.7}
+          range={range}
         />
       </Stack>
     </Card>
