@@ -13,11 +13,6 @@ export default async function dailyCheckInRoutes(
   fastifyServer: FastifyInstance,
   _options: FastifyPluginOptions,
 ) {
-  /**
-  |--------------------------------------------------
-  | Daily Check-Ins
-  |--------------------------------------------------
-  */
   fastifyServer.route({
     method: "POST",
     url: "/me/daily-report/:date",
