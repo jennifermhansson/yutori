@@ -1,4 +1,3 @@
-import dayjs from "dayjs";
 import { useState } from "react";
 import DailyCheckInForm from "./DailyCheckInForm";
 import DailyCheckInPromptModal from "./DailyCheckInPromptModal";
@@ -6,15 +5,14 @@ import { useDailyCheckInPrompt } from "../hooks/useDailyCheckInPrompt";
 import { useDailyCheckIn } from "../hooks/useDailyCheckIn";
 import DailyCheckInCard from "./DailyCheckInSummaryCard";
 import { Loader } from "@mantine/core";
+import { toApiDate } from "../utils/dateFormatter";
 
 type Props = {
   accessToken: string;
 };
 
 export default function DailyCheckInWidget({ accessToken }: Props) {
-  const [selectedDate, setSelectedDate] = useState(
-    dayjs().format("YYYY-MM-DD"),
-  );
+  const [selectedDate, setSelectedDate] = useState(() => toApiDate(new Date()));
 
   const { dailyCheckIn, isLoading, viewMode, setViewMode, handleSuccess } =
     useDailyCheckIn({ accessToken, date: selectedDate });
