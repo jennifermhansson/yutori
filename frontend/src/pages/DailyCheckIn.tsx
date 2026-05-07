@@ -1,4 +1,3 @@
-import dayjs from "dayjs";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
@@ -6,13 +5,12 @@ import type { DailyCheckInData } from "../features/daily-check-in/types/dailyChe
 import DailyCheckInForm from "../features/daily-check-in/components/DailyCheckInForm";
 import { useDailyCheckIn } from "../features/daily-check-in/hooks/useDailyCheckIn";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
+import { getTodayDateKey } from "../features/daily-check-in/utils/dateFormatter";
 
 export default function DailyCheckIn() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [selectedDate, setSelectedDate] = useState(
-    dayjs().format("YYYY-MM-DD"),
-  );
+  const [selectedDate, setSelectedDate] = useState(() => getTodayDateKey());
 
   const { accessToken } = useAuthenticatedUser();
   const { dailyCheckIn } = useDailyCheckIn({
