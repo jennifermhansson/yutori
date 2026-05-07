@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getTodayDateKey } from "../utils/getTodaysDate";
+import { getTodayDateKey } from "../utils/dateFormatter";
 
 const DAILY_CHECK_IN_PROMPT_DISMISSED_KEY = "daily-check-in-prompt-dismissed";
 

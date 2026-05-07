@@ -12,7 +12,7 @@ import type {
   DailyCheckInPayload,
 } from "../types/dailyCheckIn";
 import { DateNavigator } from "./DateNavigator";
-import { getTodayDateKey } from "../utils/getTodaysDate";
+import { getTodayDateKey } from "../utils/dateFormatter";
 
 type Props = {
   accessToken: string;
