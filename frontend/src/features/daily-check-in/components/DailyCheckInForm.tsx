@@ -13,6 +13,9 @@ import type {
 } from "../types/dailyCheckIn";
 import { DateNavigator } from "./DateNavigator";
 import { getTodayDateKey } from "../utils/dateFormatter";
+import SleepHourSlider from "../../../components/ui/SleepHourSlider";
+import SleepRating from "../../../components/ui/SleepRating";
+import { MoodSwitchGroup } from "../../../components/ui/MoodSwitchGroup";
 
 type Props = {
   accessToken: string;
@@ -48,10 +51,10 @@ export default function DailyCheckInForm({
     setSleepTo("");
   }, [date, initialData]);
 
-  function toggleField(field: DailyCheckInBooleanField) {
+  function updateBooleanField(field: DailyCheckInBooleanField, value: boolean) {
     setFormData((prev) => ({
       ...prev,
-      [field]: !prev[field],
+      [field]: value,
     }));
   }
 
@@ -103,14 +106,14 @@ export default function DailyCheckInForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-6"
+      className="mx-auto flex w-full max-w-3xl flex-col items-stretch space-y-6"
     >
-      <h2 className="text-lg font-semibold text-main">
+      <h2 className="text-center text-lg font-semibold text-main">
         {mode === "edit" ? "Edit daily check-in" : "Daily check-in"}
       </h2>
 
-      <div>
-        <div className="flex items-center gap-3">
+      <div className="w-full">
+        <div className="flex items-center justify-center gap-3">
           <DateNavigator
             date={date}
             onDateChange={onDateChange}
@@ -119,104 +122,41 @@ export default function DailyCheckInForm({
         </div>
       </div>
 
-      <div>
-        <label className="mb-2 block font-medium">Sleep Hours</label>
-        <div className="mb-3 flex gap-2">
-          <button
-            type="button"
-            onClick={() => setSleepMode("hours")}
-            className="rounded-md border px-3 py-2"
-          >
-            Hours
-          </button>
+      <div className="w-full rounded-2xl border border-line bg-white p-6 shadow-sm shadow-black/5">
+        <SleepHourSlider
+          value={formData.sleepHours}
+          onChange={(value) => {
+            setSleepMode("hours");
+            setFormData((prev) => ({
+              ...prev,
+              sleepHours: value,
+            }));
+          }}
+        />
 
-          <button
-            type="button"
-            onClick={() => setSleepMode("time-range")}
-            className="rounded-md border px-3 py-2"
-          >
-            From / To
-          </button>
-        </div>
-
-        {sleepMode === "hours" ? (
-          <input
-            type="number"
-            value={formData.sleepHours}
-            onChange={(e) =>
+        <div className="mt-6 flex flex-col items-center">
+          <SleepRating
+            value={formData.sleepRating}
+            onChange={(value) => {
               setFormData((prev) => ({
                 ...prev,
-                sleepHours: Number(e.target.value),
-              }))
-            }
-            className="rounded-md border px-3 py-2"
+                sleepRating: value,
+              }));
+            }}
           />
-        ) : (
-          <div className="flex gap-2">
-            <input
-              type="time"
-              value={sleepFrom}
-              onChange={(e) => setSleepFrom(e.target.value)}
-              className="rounded-md border px-3 py-2"
-            />
-
-            <input
-              type="time"
-              value={sleepTo}
-              onChange={(e) => setSleepTo(e.target.value)}
-              className="rounded-md border px-3 py-2"
-            />
-          </div>
-        )}
-      </div>
-
-      <div>
-        <label className="mb-2 block font-medium">Sleep rating</label>
-
-        <div className="flex gap-2">
-          {[1, 2, 3, 4, 5].map((rating) => (
-            <button
-              key={rating}
-              type="button"
-              onClick={() =>
-                setFormData((prev) => ({
-                  ...prev,
-                  sleepRating: rating,
-                }))
-              }
-              className="rounded-md border px-3 py-2"
-            >
-              {rating}
-            </button>
-          ))}
         </div>
       </div>
 
       {BOOLEAN_FIELD_GROUPS.map((group) => (
-        <div key={group.title}>
-          <h3 className="mb-2 font-semibold">{group.title}</h3>
-
-          <div className="flex flex-col gap-2">
-            {group.fields.map((field) => (
-              <button
-                key={field.name}
-                type="button"
-                onClick={() => toggleField(field.name)}
-                className="rounded-md border px-3 py-2 text-left"
-              >
-                {field.emoji} {field.label}:{" "}
-                {formData[field.name] === null
-                  ? "Not set"
-                  : formData[field.name]
-                    ? "Yes"
-                    : "No"}
-              </button>
-            ))}
-          </div>
-        </div>
+        <MoodSwitchGroup
+          key={group.title}
+          title={group.title}
+          fields={group.fields}
+          formData={formData}
+          onChange={updateBooleanField}
+        />
       ))}
-
-      <div className="flex gap-3">
+      <div className="flex justify-center gap-3">
         <button
           type="submit"
           disabled={isSubmitting}
