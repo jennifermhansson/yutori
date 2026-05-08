@@ -6,6 +6,8 @@ import {
   Calendar,
   ChevronLeft,
   ChevronRight,
+  Heart,
+  BedDouble,
 } from "lucide-react";
 
 export const Icons = {
@@ -16,4 +18,6 @@ export const Icons = {
   Calender: Calendar,
   ArrowLeft: ChevronLeft,
   ArrowRight: ChevronRight,
+  Heart: Heart,
+  Sleep: BedDouble,
 } as const;

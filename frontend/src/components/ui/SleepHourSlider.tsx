@@ -1,0 +1,47 @@
+import { Box, Slider, Text } from "@mantine/core";
+import { Icons } from "./iconsLibrary";
+
+type Props = {
+  value: number;
+  onChange: (value: number) => void;
+};
+
+export default function SleepHourSlider({ value, onChange }: Props) {
+  return (
+    <Box
+      w="100%"
+      mt="md"
+      pb="xl"
+      className="mx-auto max-w-2xl"
+    >
+      <Text
+        size="md"
+        fw={500}
+        mb="md"
+        className="text-center"
+      >
+        How long was your sleep? <br />
+      </Text>
+
+      <Slider
+        thumbChildren={<Icons.Sleep size={16} />}
+        min={1}
+        max={12}
+        step={1}
+        value={value}
+        onChange={onChange}
+        color="blue"
+        size="md"
+        thumbSize={26}
+        styles={{ thumb: { borderWidth: 2, padding: 3 } }}
+        marks={[
+          { value: 2, label: "2h" },
+          { value: 4, label: "4h" },
+          { value: 6, label: "6h" },
+          { value: 8, label: "8h" },
+          { value: 10, label: "10" },
+        ]}
+      />
+    </Box>
+  );
+}
