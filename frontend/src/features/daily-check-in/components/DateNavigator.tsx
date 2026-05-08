@@ -29,8 +29,6 @@ export function DateNavigator({
 
   return (
     <Stack gap="xs">
-      <Text fw={500}>Check-in date</Text>
-
       <Group
         gap="sm"
         align="center"
