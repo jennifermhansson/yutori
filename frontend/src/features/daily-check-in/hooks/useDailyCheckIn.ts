@@ -34,6 +34,7 @@ export function useDailyCheckIn({ accessToken, date }: UseDailyCheckInProps) {
   function handleSuccess(savedCheckIn: DailyCheckInData) {
     queryClient.setQueryData(queryKey, savedCheckIn);
     void queryClient.invalidateQueries({ queryKey });
+    void queryClient.invalidateQueries({ queryKey: ["burnoutScore"] });
     setViewMode("view");
   }
 

@@ -38,6 +38,7 @@ export default function DailyCheckIn() {
     const queryKey = ["dailyCheckIn", selectedDate];
     queryClient.setQueryData(queryKey, savedCheckIn);
     void queryClient.invalidateQueries({ queryKey });
+    void queryClient.invalidateQueries({ queryKey: ["burnoutScore"] });
     goToDashboard();
   }
 
