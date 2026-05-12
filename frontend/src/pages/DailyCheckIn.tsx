@@ -6,6 +6,7 @@ import DailyCheckInForm from "../features/daily-check-in/components/DailyCheckIn
 import { useDailyCheckIn } from "../features/daily-check-in/hooks/useDailyCheckIn";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 import { getTodayDateKey } from "../features/daily-check-in/utils/dateFormatter";
+import { SuccessMessage } from "../components/ui/NotificationSystem";
 
 export default function DailyCheckIn() {
   const navigate = useNavigate();
@@ -39,6 +40,7 @@ export default function DailyCheckIn() {
     queryClient.setQueryData(queryKey, savedCheckIn);
     void queryClient.invalidateQueries({ queryKey });
     void queryClient.invalidateQueries({ queryKey: ["burnoutScore"] });
+    SuccessMessage();
     goToDashboard();
   }
 
