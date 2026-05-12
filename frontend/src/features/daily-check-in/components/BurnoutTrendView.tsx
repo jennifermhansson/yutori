@@ -1,10 +1,11 @@
 import { Loader, Stack, Text } from "@mantine/core";
-import { useBurnoutScoreData, type Range } from "../hooks/useBurnoutScoreData";
+import { useBurnoutScoreData } from "../hooks/useBurnoutScoreData";
 import { BurnoutRadarGraph } from "./BurnoutScoreGraph";
+import type { DateRange } from "../types/burnoutScore";
 
 type Props = {
   accessToken: string;
-  range: Extract<Range, "7d" | "30d">;
+  range: Extract<DateRange, "7d" | "30d">;
 };
 
 export function BurnoutTrendView({ accessToken, range }: Props) {

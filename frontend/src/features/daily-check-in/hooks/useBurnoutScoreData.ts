@@ -5,15 +5,14 @@ import {
   calculateBurnoutScore,
   getDateRange,
 } from "../utils/burnoutScoreCalculator";
-
-export type Range = "1d" | "7d" | "30d";
+import type { DateRange } from "../types/burnoutScore";
 
 export type BurnoutScorePoint = {
   date: string;
   burnoutScore: number;
 };
 
-export function useBurnoutScoreData(range: Range, accessToken: string) {
+export function useBurnoutScoreData(range: DateRange, accessToken: string) {
   const dateRange = useMemo(() => getDateRange(range), [range]);
 
   const { data, isLoading, error } = useQuery({
