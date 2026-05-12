@@ -2,8 +2,7 @@ import { useState } from "react";
 import { Card, SegmentedControl, Stack, Title } from "@mantine/core";
 import { TodaySummary } from "./TodaySummary";
 import { BurnoutTrendView } from "./BurnoutTrendView";
-
-type Range = "1d" | "7d" | "30d";
+import type { Range } from "../hooks/useBurnoutScoreData";
 
 type Props = {
   accessToken: string;
