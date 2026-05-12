@@ -1,7 +1,5 @@
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
-import DailyCheckInWidget from "../features/daily-check-in/components/DailyCheckInWidget";
-import { BurnoutScoreWidget } from "../features/daily-check-in/components/BurnoutScoreWidget";
-import { Loader } from "@mantine/core";
+import { HealthOverviewContainer } from "../features/daily-check-in/components/HealthOverviewContainer";
 import QuoteContainer from "../features/daily-check-in/components/QuoteContainer";
 
 export default function Dashboard() {
@@ -18,9 +16,7 @@ export default function Dashboard() {
       <div className="p-10">
         <h1>My page</h1>
         <h3>Welcome back {user?.name} </h3>
-
-        <DailyCheckInWidget accessToken={accessToken} />
-        <BurnoutScoreWidget accessToken={accessToken} />
+        <HealthOverviewContainer accessToken={accessToken} />
         <QuoteContainer />
       </div>
     </>
