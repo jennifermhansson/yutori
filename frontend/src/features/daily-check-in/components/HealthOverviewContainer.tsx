@@ -31,10 +31,7 @@ export function HealthOverviewContainer({ accessToken }: Props) {
         {range === "1d" ? (
           <TodaySummary accessToken={accessToken} />
         ) : (
-          <BurnoutTrendView
-            accessToken={accessToken}
-            range={range}
-          />
+          <BurnoutTrendView accessToken={accessToken} range={range} />
         )}
       </Stack>
     </Card>
