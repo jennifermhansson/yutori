@@ -36,7 +36,11 @@ export async function getDailyReportsByDateSpan(
   return response.data;
 }
 
-export async function getAllDailyReports(token: string) {
+
+
+export async function getAllDailyReports(
+  token: string,
+): Promise<DailyCheckInData[]> {
   const response = await apiFetch<ApiSuccess<DailyCheckInData[]>>(
     "/me/daily-report/all",
     {
