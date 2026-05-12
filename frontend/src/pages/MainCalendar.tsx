@@ -1,7 +1,6 @@
 import dayjs from "dayjs";
 import { useState } from "react";
 import { Calendar } from "@mantine/dates";
-import { Navbar } from "../components/Navbar";
 
 const MainCalender = () => {
   const [selected, setSelected] = useState<string[]>([]);
@@ -18,7 +17,6 @@ const MainCalender = () => {
 
   return (
     <div>
-       <h1 className="m-3 p-3">BR-logo</h1>
       <div className="bg-base w-full h-40 p-10"></div>
       <div className="m-10">
         <Calendar
@@ -28,7 +26,6 @@ const MainCalender = () => {
           })}
         />
       </div>
-      <Navbar />
     </div>
   );
 };
