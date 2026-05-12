@@ -2,12 +2,14 @@ import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 import DailyCheckInWidget from "../features/daily-check-in/components/DailyCheckInWidget";
 import { Navbar } from "../components/Navbar";
 import { BurnoutScoreWidget } from "../features/daily-check-in/components/BurnoutScoreWidget";
+import { Loader } from "@mantine/core";
 
 export default function Dashboard() {
   const { accessToken, isAuthenticated, isLoading, user } =
     useAuthenticatedUser();
 
-  if (isLoading) return <p>Loading...</p>;
+  if (isLoading) return <Loader color="var(--color-primary)" />;
+
   if (!isAuthenticated || !accessToken) return <p>You have to login</p>;
 
   return (

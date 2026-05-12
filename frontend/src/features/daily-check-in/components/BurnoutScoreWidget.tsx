@@ -36,7 +36,7 @@ export function BurnoutScoreWidget({ accessToken }: Props) {
           justify="center"
           h="350px"
         >
-          <Loader />
+          <Loader color="var(--color-primary)" />
         </Stack>
       </Card>
     );
