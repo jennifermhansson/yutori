@@ -1,16 +1,10 @@
 import { Paper, Group, Text, Stack, Box } from "@mantine/core";
 import { AreaChart } from "@mantine/charts";
-import type { Range } from "../hooks/useBurnoutScoreData";
+import type { BurnoutScorePoint } from "../hooks/useBurnoutScoreData";
 import { toChartDate, toDisplayDate } from "../utils/dateFormatter";
-
-type BurnoutScorePoint = {
-  date: string;
-  burnoutScore: number;
-};
 
 type Props = {
   data: BurnoutScorePoint[];
-  range: Range;
 };
 
 type ChartTooltipPayloadItem = {
