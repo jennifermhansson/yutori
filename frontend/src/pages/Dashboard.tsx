@@ -8,7 +8,7 @@ export default function Dashboard() {
   const { accessToken, isAuthenticated, isLoading, user } =
     useAuthenticatedUser();
 
-  if (isLoading) return <Loader color="var(--color-primary)" />;
+  if (isLoading) return <Loader color="var(--color-focus)" />;
 
   if (!isAuthenticated || !accessToken) return <p>You have to login</p>;
 

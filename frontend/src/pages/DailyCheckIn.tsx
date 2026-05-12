@@ -22,7 +22,7 @@ export default function DailyCheckIn() {
   if (!accessToken) {
     return (
       <div className="min-h-screen w-full flex items-center justify-center">
-        <Loader color="var(--color-primary)" />
+        <Loader color="var(--color-focus)" />
       </div>
     );
   }
