@@ -34,3 +34,16 @@ export function getDateRange(range: "7d" | "30d") {
     to: getTodayDateKey(),
   };
 }
+
+export function getMonthDateRange(date: string | Date) {
+  const month = dayjs(date);
+
+  return {
+    from: month.startOf("month").format(API_DATE_FORMAT),
+    to: month.endOf("month").format(API_DATE_FORMAT),
+  };
+}
+
+export function addMonths(date: string | Date, months: number) {
+  return dayjs(date).add(months, "month").format(API_DATE_FORMAT);
+}

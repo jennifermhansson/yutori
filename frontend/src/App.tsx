@@ -39,22 +39,11 @@ function App() {
           />
 
           <Route element={<ProtectedRoute isAuthenticated={isAuthenticated} />}>
-            <Route
-              path="/dashboard"
-              element={<Dashboard />}
-            />
-            <Route
-              path="/profile"
-              element={<Profile />}
-            />
-            <Route
-              path="/maincalender"
-              element={<MainCalender />}
-            />
-            <Route
-              path="/daily-check-in"
-              element={<DailyCheckIn />}
-            />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/maincalender" element={<MainCalender />} />
+            <Route path="/daily-check-in" element={<DailyCheckIn />} />
+            <Route path="/daily-check-in/:date" element={<DailyCheckIn />} />
           </Route>
         </Routes>
       </main>

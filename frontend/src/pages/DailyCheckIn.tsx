@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import type { DailyCheckInData } from "../features/daily-check-in/types/dailyCheckIn";
 import DailyCheckInForm from "../features/daily-check-in/components/DailyCheckInForm";
@@ -11,14 +11,27 @@ import { Loader } from "@mantine/core";
 
 export default function DailyCheckIn() {
   const navigate = useNavigate();
+  const { date: routeDate } = useParams();
   const queryClient = useQueryClient();
-  const [selectedDate, setSelectedDate] = useState(() => getTodayDateKey());
+  const [selectedDate, setSelectedDate] = useState(
+    () => normalizeDate(routeDate) ?? getTodayDateKey(),
+  );
 
   const { accessToken } = useAuthenticatedUser();
   const { dailyCheckIn } = useDailyCheckIn({
     accessToken: accessToken!,
     date: selectedDate,
   });
+
+  useEffect(() => {
+    if (!routeDate) {
+      setSelectedDate(getTodayDateKey());
+      return;
+    }
+
+    const normalized = normalizeDate(routeDate) ?? getTodayDateKey();
+    setSelectedDate(normalized);
+  }, [routeDate]);
 
   if (!accessToken) {
     return (
@@ -34,11 +47,16 @@ export default function DailyCheckIn() {
       initialData={dailyCheckIn || undefined}
       mode={dailyCheckIn ? "edit" : "create"}
       date={selectedDate}
-      onDateChange={setSelectedDate}
+      onDateChange={handleDateChange}
       onSuccess={handleSuccess}
       onCancel={goToDashboard}
     />
   );
+
+  function handleDateChange(date: string) {
+    setSelectedDate(date);
+    navigate(`/daily-check-in/${date}`);
+  }
 
   function handleSuccess(savedCheckIn: DailyCheckInData) {
     const queryKey = ["dailyCheckIn", selectedDate];
@@ -52,4 +70,10 @@ export default function DailyCheckIn() {
   function goToDashboard() {
     navigate("/dashboard");
   }
+}
+
+function normalizeDate(value?: string) {
+  if (!value) return null;
+  const parsed = dayjs(value, API_DATE_FORMAT, true);
+  return parsed.isValid() ? parsed.format(API_DATE_FORMAT) : null;
 }
