@@ -1,34 +1,35 @@
-import dayjs from "dayjs";
 import { useState } from "react";
-import { Calendar } from "@mantine/dates";
-import { Navbar } from "../components/Navbar";
+import Calender from "../features/daily-check-in/components/Calender";
+import { getTodayDateKey } from "../features/daily-check-in/utils/dateFormatter";
+import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
+import { useDailyCheckInDates } from "../features/daily-check-in/hooks/useDailyCheckInDates";
+import { useNavigate } from "react-router-dom";
 
 const MainCalender = () => {
-  const [selected, setSelected] = useState<string[]>([]);
-  const handleSelect = (date: string) => {
-    const isSelected = selected.some((s) => dayjs(date).isSame(s, "date"));
-    if (isSelected) {
-      setSelected((current) =>
-        current.filter((d) => !dayjs(d).isSame(date, "date")),
-      );
-    } else if (selected.length < 3) {
-      setSelected((current) => [...current, date]);
-    }
-  };
+  const [selectedDate, setSelectedDate] = useState(getTodayDateKey());
+  const { accessToken } = useAuthenticatedUser();
 
+  const navigate = useNavigate();
+
+  const { checkInDates } = useDailyCheckInDates({
+    accessToken: accessToken ?? "",
+  });
+
+  if (!accessToken) {
+    return <div>Loading...</div>;
+  }
+
+  function handleDateChange(date: string) {
+    setSelectedDate(date);
+    navigate(`/daily-check-in/${date}`);
+  }
   return (
     <div>
-       <h1 className="m-3 p-3">BR-logo</h1>
-      <div className="bg-base w-full h-40 p-10"></div>
-      <div className="m-10">
-        <Calendar
-          getDayProps={(date) => ({
-            selected: selected.some((s) => dayjs(date).isSame(s, "date")),
-            onClick: () => handleSelect(date),
-          })}
-        />
-      </div>
-      <Navbar />
+      <Calender
+        value={selectedDate}
+        onChange={handleDateChange}
+        checkInDates={checkInDates}
+      />
     </div>
   );
 };
