@@ -1,11 +1,12 @@
 import { useState } from "react";
-import Calender from "../features/daily-check-in/components/Calender";
 import { getTodayDateKey } from "../features/daily-check-in/utils/dateFormatter";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 import { useDailyCheckInDates } from "../features/daily-check-in/hooks/useDailyCheckInDates";
 import { useNavigate } from "react-router-dom";
+import { Loader } from "@mantine/core";
+import MonthlyCalendar from "../features/daily-check-in/components/MonthlyCalendar";
 
-const MainCalender = () => {
+const CalendarPage = () => {
   const [selectedDate, setSelectedDate] = useState(getTodayDateKey());
   const { accessToken } = useAuthenticatedUser();
 
@@ -16,7 +17,7 @@ const MainCalender = () => {
   });
 
   if (!accessToken) {
-    return <div>Loading...</div>;
+    return <Loader color="var(--color-primary)" />;
   }
 
   function handleDateChange(date: string) {
@@ -25,7 +26,7 @@ const MainCalender = () => {
   }
   return (
     <div>
-      <Calender
+      <MonthlyCalendar
         value={selectedDate}
         onChange={handleDateChange}
         checkInDates={checkInDates}
@@ -34,4 +35,4 @@ const MainCalender = () => {
   );
 };
 
-export default MainCalender;
+export default CalendarPage;
