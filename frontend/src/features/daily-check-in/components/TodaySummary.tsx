@@ -1,14 +1,9 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button, Group, Loader, Stack, Text, Title } from "@mantine/core";
-import { useQuery } from "@tanstack/react-query";
-import { getDailyReportByDate } from "../../../api/dailyReport";
+import { toDisplayDate, getTodayDateKey } from "../utils/dateFormatter";
 import { calculateScoreFromEntry } from "../utils/burnoutScoreCalculator";
-import {
-  getTodayDateKey,
-  toDisplayDate,
-} from "../utils/dateFormatter";
-import type { DailyCheckInData } from "../types/dailyCheckIn";
+import { useDailyCheckIn } from "../hooks/useDailyCheckIn";
 import { TodaySummaryRadarChart } from "./TodaySummaryRadarChart";
 
 type Props = {
@@ -18,18 +13,9 @@ type Props = {
 export function TodaySummary({ accessToken }: Props) {
   const navigate = useNavigate();
   const todayDateKey = getTodayDateKey();
-
-  const {
-    data: todayCheckIn,
-    isLoading,
-    error,
-  } = useQuery<DailyCheckInData | null>({
-    queryKey: ["todayCheckIn", todayDateKey],
-    queryFn: () => getDailyReportByDate(accessToken, todayDateKey),
-    enabled: Boolean(accessToken),
-    staleTime: 1000 * 60 * 5,
-    gcTime: 1000 * 60 * 30,
-    refetchOnWindowFocus: false,
+  const { dailyCheckIn: todayCheckIn, isLoading } = useDailyCheckIn({
+    accessToken,
+    date: todayDateKey,
   });
 
   const todayScore = useMemo(
@@ -45,15 +31,11 @@ export function TodaySummary({ accessToken }: Props) {
     );
   }
 
-  if (error) {
-    return <Text c="red">Failed to load today&apos;s summary</Text>;
-  }
-
   if (!todayCheckIn) {
     return (
       <Stack gap="sm">
         <Text c="dimmed">No health overview data available for today.</Text>
-        <Button onClick={() => navigate("/daily-check-in")}>Create Today&apos;s Entry</Button>
+        <Button onClick={() => navigate("/daily-check-in")}>Create Today's Entry</Button>
       </Stack>
     );
   }
