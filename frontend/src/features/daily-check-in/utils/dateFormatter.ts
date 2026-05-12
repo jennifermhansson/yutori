@@ -26,8 +26,8 @@ export function subtractDays(date: string | Date, days: number) {
   return dayjs(date).subtract(days, "day").format(API_DATE_FORMAT);
 }
 
-export function getDateRange(range: "7d" | "30d") {
-  const days = range === "7d" ? 7 : 30;
+export function getDateRange(range: "1d" | "7d" | "30d") {
+  const days = range === "1d" ? 1 : range === "7d" ? 7 : 30;
 
   return {
     from: subtractDays(new Date(), days),
