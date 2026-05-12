@@ -10,7 +10,6 @@ import AuthSync from "./components/auth/AuthSync";
 import Profile from "./pages/Profile";
 import MainCalender from "./pages/MainCalendar";
 import DailyCheckIn from "./pages/DailyCheckIn";
-import { Navbar } from "./components/Navbar";
 
 function App() {
   const { isAuthenticated, isLoading } = useAuth0();
@@ -24,36 +23,19 @@ function App() {
 
       <main className="bg-surface w-96 mx-auto m-10">
         <Routes>
-          <Route
-            path="/"
-            element={<Home />}
-          />
-          <Route
-            path="/about"
-            element={<About />}
-          />
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          
 
           <Route element={<ProtectedRoute isAuthenticated={isAuthenticated} />}>
-            <Route
-              path="/dashboard"
-              element={<Dashboard />}
-            />
-            <Route
-              path="/profile"
-              element={<Profile />}
-            />
-            <Route
-              path="/maincalender"
-              element={<MainCalender />}
-            />
-            <Route
-              path="/daily-check-in"
-              element={<DailyCheckIn />}
-            />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/maincalender" element={<MainCalender />} />
+            <Route path="/daily-check-in" element={<DailyCheckIn />} />
           </Route>
         </Routes>
       </main>
-      <Navbar />
+
       <Footer />
     </Router>
   );
