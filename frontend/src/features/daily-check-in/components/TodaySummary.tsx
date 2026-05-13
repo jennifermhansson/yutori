@@ -1,10 +1,11 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import { Button, Group, Loader, Stack, Text, Title } from "@mantine/core";
-import { toDisplayDate, getTodayDateKey } from "../utils/dateFormatter";
+import { Button, Loader, Stack, Text } from "@mantine/core";
 import { calculateScoreFromEntry } from "../utils/burnoutScoreCalculator";
 import { useDailyCheckIn } from "../hooks/useDailyCheckIn";
+import { BurnoutScoreSummary } from "./BurnoutScoreSummary";
 import { TodaySummaryRadarChart } from "./TodaySummaryRadarChart";
+import { getTodayDateKey } from "../utils/dateFormatter";
 
 type Props = {
   accessToken: string;
@@ -42,22 +43,14 @@ export function TodaySummary({ accessToken }: Props) {
 
   return (
     <Stack gap="md">
-      <Stack gap={0}>
-        <Title order={4}>Today</Title>
-
-        <Group align="baseline" gap="xs">
-          <Text size="3rem" fw={700} lh={1}>
-            {todayScore}
-          </Text>
-          <Text c="dimmed" fw={500}>
-            / 100
-          </Text>
-        </Group>
-
-        <Text c="dimmed" size="sm">
-          Summary for {toDisplayDate(todayCheckIn.checkInDate)}.
-        </Text>
-      </Stack>
+      <BurnoutScoreSummary
+        data={[
+          {
+            date: todayCheckIn.checkInDate,
+            burnoutScore: todayScore ?? 0,
+          },
+        ]}
+      />
       <TodaySummaryRadarChart checkIn={todayCheckIn} />
     </Stack>
   );
