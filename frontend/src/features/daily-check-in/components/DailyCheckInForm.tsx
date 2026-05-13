@@ -16,6 +16,10 @@ import { getTodayDateKey } from "../utils/dateFormatter";
 import SleepHourSlider from "../../../components/ui/SleepHourSlider";
 import SleepRating from "../../../components/ui/SleepRating";
 import { MoodSwitchGroup } from "../../../components/ui/MoodSwitchGroup";
+import {
+  ErrorMessage,
+  InvalidSleep,
+} from "../../../components/ui/NotificationSystem";
 
 type Props = {
   accessToken: string;
@@ -69,7 +73,7 @@ export default function DailyCheckInForm({
     );
 
     if (sleepHours === null) {
-      alert("Invalid sleep input");
+      InvalidSleep();
       return;
     }
 
@@ -98,6 +102,7 @@ export default function DailyCheckInForm({
       onSuccess?.(savedCheckIn);
     } catch (error) {
       console.error(error);
+      ErrorMessage();
     } finally {
       setIsSubmitting(false);
     }
