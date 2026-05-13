@@ -12,7 +12,7 @@ export function BurnoutScoreSummary({ data }: Props) {
   return (
     <Card withBorder>
       <Stack gap="xs">
-        <Title size={"0.8rem"}>Burnout score</Title>
+        <Title size={"0.8rem"}>Burnout Score</Title>
 
         {latestScore ? (
           <>
@@ -23,11 +23,10 @@ export function BurnoutScoreSummary({ data }: Props) {
               <Text c="dimmed" fw={500}>
                 / 100
               </Text>
+              <Text c="dimmed" size="sm">
+                {toDisplayDate(latestScore.date)}
+              </Text>
             </Group>
-
-            <Text c="dimmed" size="sm">
-              Summary for {toDisplayDate(latestScore.date)}.
-            </Text>
           </>
         ) : (
           <Text c="dimmed">No burnout score data available for today.</Text>

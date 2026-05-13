@@ -17,15 +17,14 @@ export function TodaySummaryRadarChart({ checkIn }: Props) {
       series={[{ name: "score", color: "indigo.6", opacity: 0.35 }]}
       withDots
       gridColor="var(--mantine-color-gray-3)"
-      // withTooltip
-      // withPolarAngleAxis={false}
-      // withLegend
-
+      radarChartProps={{
+        margin: { right: 16, left: 16 },
+      }}
       polarAngleAxisProps={{
         tickSize: 1,
         tick: {
-          fontSize: "0.4rem",
-          fill: "var(--mantine-color-gray-10)",
+          fontSize: "0.45rem",
+          fill: "var(--mantine-color-gray-9)",
         },
       }}
     />
