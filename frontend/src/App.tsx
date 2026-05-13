@@ -11,6 +11,7 @@ import Profile from "./pages/Profile";
 import MainCalender from "./pages/MainCalendar";
 import DailyCheckIn from "./pages/DailyCheckIn";
 import { Loader } from "@mantine/core";
+import { Navbar } from "./components/Navbar";
 
 function App() {
   const { isAuthenticated, isLoading } = useAuth0();
@@ -57,7 +58,7 @@ function App() {
           </Route>
         </Routes>
       </main>
-
+      <Navbar />
       <Footer />
     </Router>
   );

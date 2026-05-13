@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 
 const Footer = () => {
   return (
-    <footer className="mx-auto w-96 min-w-sm">
+    <footer className="mx-auto hidden sm:block">
       <NavLink to="about">
         <p className="text-xs text-center text-main">Team 14 Olives</p>
       </NavLink>
