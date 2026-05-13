@@ -21,7 +21,7 @@ function booleanScore(value: boolean | null) {
 | * Organizes health metrics into 5 categories: Sleep, Habits, Conditions, Symptoms, and Feelings.
 |--------------------------------------------------
 */
-export function buildRadarGraphData(checkIn: DailyCheckInData): RadarPoint[] {
+export function buildRadarChartData(checkIn: DailyCheckInData): RadarPoint[] {
   return [
     {
       metric: "Sleep",
