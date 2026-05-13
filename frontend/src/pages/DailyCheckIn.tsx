@@ -6,6 +6,7 @@ import DailyCheckInForm from "../features/daily-check-in/components/DailyCheckIn
 import { useDailyCheckIn } from "../features/daily-check-in/hooks/useDailyCheckIn";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 import { getTodayDateKey } from "../features/daily-check-in/utils/dateFormatter";
+import { Loader } from "@mantine/core";
 
 export default function DailyCheckIn() {
   const navigate = useNavigate();
@@ -19,7 +20,11 @@ export default function DailyCheckIn() {
   });
 
   if (!accessToken) {
-    return <div>Loading...</div>;
+    return (
+      <div className="min-h-screen w-full flex items-center justify-center">
+        <Loader color="var(--color-focus)" />
+      </div>
+    );
   }
 
   return (

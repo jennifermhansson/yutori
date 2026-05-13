@@ -10,13 +10,18 @@ import AuthSync from "./components/auth/AuthSync";
 import Profile from "./pages/Profile";
 import MainCalender from "./pages/MainCalendar";
 import DailyCheckIn from "./pages/DailyCheckIn";
+import { Loader } from "@mantine/core";
 import { Navbar } from "./components/Navbar";
 
 function App() {
   const { isAuthenticated, isLoading } = useAuth0();
 
   if (isLoading) {
-    return <div>Laddar...</div>;
+    return (
+      <div className="min-h-screen w-full flex items-center justify-center">
+        <Loader color="var(--color-focus)" />
+      </div>
+    );
   }
   return (
     <Router>
