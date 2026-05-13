@@ -15,7 +15,7 @@ export function HealthOverviewContainer({ accessToken }: Props) {
 
   return (
     <Card withBorder w="100%">
-      <Stack w="100%">
+      <Stack gap="md">
         <Title order={4}>Health overview</Title>
 
         <SegmentedControl<DateRange>

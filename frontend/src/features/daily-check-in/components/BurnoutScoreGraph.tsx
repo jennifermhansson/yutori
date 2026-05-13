@@ -23,13 +23,7 @@ function ChartTooltip({ label, payload }: ChartTooltipProps) {
   if (!payload?.length || !label) return null;
 
   return (
-    <Paper
-      withBorder
-      shadow="md"
-      radius="md"
-      p="md"
-      bg="white"
-    >
+    <Paper withBorder shadow="md" radius="md" p="md" bg="white">
       <Stack gap="xs">
         <Text fw={700}>{toDisplayDate(label as string)}</Text>
 
@@ -52,10 +46,7 @@ function ChartTooltip({ label, payload }: ChartTooltipProps) {
               <Text size="sm">Score</Text>
             </Group>
 
-            <Text
-              size="sm"
-              fw={600}
-            >
+            <Text size="sm" fw={600}>
               {item.value}
             </Text>
           </Group>

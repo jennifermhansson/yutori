@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import { Button, Loader, Stack, Text } from "@mantine/core";
+import { Button, Loader, Stack, Text, SimpleGrid } from "@mantine/core";
 import { calculateScoreFromEntry } from "../utils/burnoutScoreCalculator";
 import { useDailyCheckIn } from "../hooks/useDailyCheckIn";
 import { BurnoutScoreSummary } from "./BurnoutScoreSummary";
@@ -36,13 +36,15 @@ export function TodaySummary({ accessToken }: Props) {
     return (
       <Stack gap="sm">
         <Text c="dimmed">No health overview data available for today.</Text>
-        <Button onClick={() => navigate("/daily-check-in")}>Create Today's Entry</Button>
+        <Button onClick={() => navigate("/daily-check-in")}>
+          Create Today's Entry
+        </Button>
       </Stack>
     );
   }
 
   return (
-    <Stack gap="md">
+    <SimpleGrid cols={2} spacing="md">
       <BurnoutScoreSummary
         data={[
           {
@@ -52,6 +54,6 @@ export function TodaySummary({ accessToken }: Props) {
         ]}
       />
       <TodaySummaryRadarChart checkIn={todayCheckIn} />
-    </Stack>
+    </SimpleGrid>
   );
 }

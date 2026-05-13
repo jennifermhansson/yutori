@@ -10,14 +10,14 @@ export function BurnoutScoreSummary({ data }: Props) {
   const latestScore = data[0];
 
   return (
-    <Card withBorder w="100%">
+    <Card withBorder>
       <Stack gap="xs">
-        <Title order={4}>Burnout score</Title>
+        <Title size={"0.8rem"}>Burnout score</Title>
 
         {latestScore ? (
           <>
             <Group align="baseline" gap="xs">
-              <Text size="3rem" fw={700} lh={1}>
+              <Text size="2rem" fw={700}>
                 {latestScore.burnoutScore}
               </Text>
               <Text c="dimmed" fw={500}>
