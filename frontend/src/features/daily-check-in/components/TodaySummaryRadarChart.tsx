@@ -1,14 +1,14 @@
 import { useMemo } from "react";
 import { RadarChart } from "@mantine/charts";
 import type { DailyCheckInData } from "../types/dailyCheckIn";
-import { buildRadarData } from "../utils/buildRadarData";
+import { buildRadarGraphData } from "../utils/buildRadarGraphData";
 
 type Props = {
   checkIn: DailyCheckInData;
 };
 
 export function TodaySummaryRadarChart({ checkIn }: Props) {
-  const radarData = useMemo(() => buildRadarData(checkIn), [checkIn]);
+  const radarData = useMemo(() => buildRadarGraphData(checkIn), [checkIn]);
 
   return (
     <RadarChart
