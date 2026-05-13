@@ -20,7 +20,7 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
   const { isPromptDismissed, dismissPrompt } = useDailyCheckInPrompt();
 
   if (isLoading) {
-    return <Loader size={30} />;
+    return <Loader color="var(--color-focus)" />;
   }
 
   if (viewMode === "create") {
