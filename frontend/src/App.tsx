@@ -41,7 +41,7 @@ function App() {
               element={<Profile />}
             />
             <Route
-              path="/calender"
+              path="/calendar"
               element={<Calendar />}
             />
             <Route

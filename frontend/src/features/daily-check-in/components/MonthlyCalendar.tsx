@@ -9,7 +9,11 @@ type Props = {
   checkInDates: string[];
 };
 
-export default function MonthlyCalendar({ value, onChange, checkInDates }: Props) {
+export default function MonthlyCalendar({
+  value,
+  onChange,
+  checkInDates,
+}: Props) {
   const checkInDateSet = new Set(checkInDates);
 
   return (
@@ -54,7 +58,7 @@ export default function MonthlyCalendar({ value, onChange, checkInDates }: Props
           return (
             <Indicator
               size={8}
-              color="var(--color-focus)"
+              color="var(--color-muted)"
               position="top-center"
               offset={2}
               disabled={!hasCheckIn}
