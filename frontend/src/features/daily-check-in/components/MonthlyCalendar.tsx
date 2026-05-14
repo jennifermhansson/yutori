@@ -23,7 +23,6 @@ export default function MonthlyCalendar({
         size="lg"
         value={value}
         maxDate={getTodayDateKey()}
-        defaultLevel="year"
         numberOfColumns={1}
         previousIcon={<Icons.ArrowLeft size={20} />}
         nextIcon={<Icons.ArrowRight size={20} />}
@@ -39,9 +38,16 @@ export default function MonthlyCalendar({
           yearsListControl:
             "text-base font-medium transition-colors hover:bg-[var(--color-base)]",
 
-          day: "rounded-full transition-colors hover:bg-[var(--color-base)]",
+          day: "calendar-day rounded-full transition-colors hover:bg-[var(--color-base)]",
         }}
         styles={{
+          datePickerRoot: {
+            "--mantine-primary-color-filled": "var(--color-primary)",
+            "--mantine-primary-color-filled-hover":
+              "var(--color-primary-hover)",
+            "--mantine-primary-color-contrast": "var(--color-inverted)",
+            "--mantine-primary-color-light": "var(--color-base)",
+          },
           monthsList: {
             borderCollapse: "separate",
             borderSpacing: "18px 14px",
@@ -51,6 +57,7 @@ export default function MonthlyCalendar({
             width: 64,
             height: 48,
             borderRadius: 12,
+            backgroundColor: "var(--pill-color)",
           },
 
           yearsList: {
@@ -62,6 +69,7 @@ export default function MonthlyCalendar({
             width: 72,
             height: 48,
             borderRadius: 12,
+            backgroundColor: "var(--pill-color)",
           },
 
           day: {
@@ -82,7 +90,7 @@ export default function MonthlyCalendar({
           return (
             <Indicator
               size={7}
-              color="var(--color-muted)"
+              color="var(--pill-color)"
               position="top-center"
               offset={3}
               disabled={!hasCheckIn}
