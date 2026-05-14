@@ -6,10 +6,9 @@ import DailyCheckInForm from "../features/daily-check-in/components/DailyCheckIn
 import { useDailyCheckIn } from "../features/daily-check-in/hooks/useDailyCheckIn";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 import {
-  API_DATE_FORMAT,
   getTodayDateKey,
+  normalizeDate,
 } from "../features/daily-check-in/utils/dateFormatter";
-import dayjs from "dayjs";
 
 export default function DailyCheckIn() {
   const navigate = useNavigate();
@@ -67,10 +66,4 @@ export default function DailyCheckIn() {
   function goToDashboard() {
     navigate("/dashboard");
   }
-}
-
-function normalizeDate(value?: string) {
-  if (!value) return null;
-  const parsed = dayjs(value, API_DATE_FORMAT, true);
-  return parsed.isValid() ? parsed.format(API_DATE_FORMAT) : null;
 }
