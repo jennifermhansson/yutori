@@ -26,6 +26,18 @@
   --color-error: #ef4444;
   --color-warning: #f59e0b;
   --color-info: #bc6c25;
+  /* Insight backgrounds */
+  /* Soft icon tones */
+
+  --icon-sleep: #bc6c25;
+  --icon-health: #588157;
+  --icon-focus: #606c38;
+  --icon-mindfulness: #7c6f64;
+  --icon-study: #7f5539;
+  --icon-stress: #a68a64;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
 @layer base {
