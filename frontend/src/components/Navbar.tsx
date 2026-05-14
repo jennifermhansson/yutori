@@ -17,7 +17,7 @@ export const Navbar = () => {
             <Icons.Profile className="w-10 h-10 mb-1 text-muted" />
           </NavLink>
 
-          <NavLink to="/calender">
+          <NavLink to="/calendar">
             <Icons.Calender className="w-10 h-10 mb-1 text-muted" />
           </NavLink>
           <NavLink to="/daily-check-in">
