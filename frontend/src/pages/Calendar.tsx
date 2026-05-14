@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import { Loader } from "@mantine/core";
 import MonthlyCalendar from "../features/daily-check-in/components/MonthlyCalendar";
 import { useBurnoutScoreData } from "../features/daily-check-in/hooks/useBurnoutScoreData";
+import { Icons } from "../components/ui/iconsLibrary";
 
 const CalendarPage = () => {
   const [selectedDate, setSelectedDate] = useState(getTodayDateKey());
@@ -25,11 +26,23 @@ const CalendarPage = () => {
   }
   return (
     <div>
-      <MonthlyCalendar
-        value={selectedDate}
-        onChange={handleDateChange}
-        checkInDates={checkInDates}
-      />
+      <div className="mx-auto mb-6 max-w-[560px] px-1">
+        <div className="rounded-2xl border border-[var(--color-muted) bg-[var(--color-surface)] p-5">
+          <h1 className="mb-2 text-lg font-semibold text-[var(--color-main)]">
+            Your rhythm <Icons.Calendar />
+          </h1>
+
+          <p className="text-sm leading-7 text-[var(--color-muted)]">
+            Explore your past check-ins, revisit difficult days, and notice
+            moments of balance along the way.
+          </p>
+          <MonthlyCalendar
+            value={selectedDate}
+            onChange={handleDateChange}
+            checkInDates={checkInDates}
+          />
+        </div>
+      </div>
     </div>
   );
 };
