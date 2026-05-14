@@ -5,9 +5,12 @@ import type { DailyCheckInData } from "../features/daily-check-in/types/dailyChe
 import DailyCheckInForm from "../features/daily-check-in/components/DailyCheckInForm";
 import { useDailyCheckIn } from "../features/daily-check-in/hooks/useDailyCheckIn";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
-import { getTodayDateKey } from "../features/daily-check-in/utils/dateFormatter";
 import { SuccessMessage } from "../components/ui/NotificationSystem";
 import { Loader } from "@mantine/core";
+import {
+  getTodayDateKey,
+  normalizeDate,
+} from "../features/daily-check-in/utils/dateFormatter";
 
 export default function DailyCheckIn() {
   const navigate = useNavigate();
@@ -70,10 +73,4 @@ export default function DailyCheckIn() {
   function goToDashboard() {
     navigate("/dashboard");
   }
-}
-
-function normalizeDate(value?: string) {
-  if (!value) return null;
-  const parsed = dayjs(value, API_DATE_FORMAT, true);
-  return parsed.isValid() ? parsed.format(API_DATE_FORMAT) : null;
 }

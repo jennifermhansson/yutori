@@ -47,3 +47,9 @@ export function getMonthDateRange(date: string | Date) {
 export function addMonths(date: string | Date, months: number) {
   return dayjs(date).add(months, "month").format(API_DATE_FORMAT);
 }
+
+export function normalizeDate(value?: string) {
+  if (!value) return null;
+  const parsed = dayjs(value, API_DATE_FORMAT, true);
+  return parsed.isValid() ? parsed.format(API_DATE_FORMAT) : null;
+}
