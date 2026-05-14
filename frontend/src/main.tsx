@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import "@mantine/core/styles.css";
+import "@mantine/dates/styles.css";
 
 import { MantineProvider } from "@mantine/core";
 import "./index.css";
