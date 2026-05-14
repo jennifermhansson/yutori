@@ -27,10 +27,22 @@ const CalendarPage = () => {
   return (
     <div>
       <div className="mx-auto mb-6 max-w-[560px] px-1">
-        <div className="rounded-2xl border border-[var(--color-muted) bg-[var(--color-surface)] p-5">
-          <h1 className="mb-2 text-lg font-semibold text-[var(--color-main)]">
-            Your rhythm <Icons.Calendar />
-          </h1>
+        <div
+          className="flex flex-col gap-5 rounded-2xl border border-[var(--color-muted)] bg-[var(--color-surface)] p-7"
+          style={{ boxShadow: "var(--shadow-soft)" }}
+        >
+          <div className="flex items-center justify-center gap-2">
+            <h2
+              className="text-3xl font-bold"
+              style={{ color: "var(--color-main)" }}
+            >
+              Overview
+            </h2>
+            <Icons.Calendar
+              size={24}
+              style={{ color: "var(--icon-health)" }}
+            />
+          </div>
 
           <p className="text-sm leading-7 text-[var(--color-muted)]">
             Explore your past check-ins, revisit difficult days, and notice
