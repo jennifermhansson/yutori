@@ -28,8 +28,11 @@ const CalendarPage = () => {
     <div>
       <div className="mx-auto mb-6 max-w-[560px] px-1">
         <div
-          className="flex flex-col gap-5 rounded-2xl border border-[var(--color-muted)] bg-[var(--color-surface)] p-7"
-          style={{ boxShadow: "var(--shadow-soft)" }}
+          className="flex flex-col gap-5 rounded-4xl border shadow-[var(--shadow-soft)] bg-[var(--color-surface)] p-7"
+          style={{
+            background: "var(--color-surface)",
+            borderColor: "var(--color-base)",
+          }}
         >
           <div className="flex items-center justify-center gap-2">
             <h2
@@ -44,9 +47,9 @@ const CalendarPage = () => {
             />
           </div>
 
-          <p className="text-sm leading-7 text-[var(--color-muted)]">
-            Explore your past check-ins, revisit difficult days, and notice
-            moments of balance along the way.
+          <p className="text-md text-center leading-7 text-[var(--color-muted)]">
+            Explore your past check-ins and notice moments of balance along the
+            way.
           </p>
           <MonthlyCalendar
             value={selectedDate}

@@ -76,6 +76,7 @@ export default function MonthlyCalendar({
             width: 44,
             height: 44,
             fontSize: "1rem",
+            color: "var(--color-muted<)",
           },
         }}
         onChange={(date) => {
