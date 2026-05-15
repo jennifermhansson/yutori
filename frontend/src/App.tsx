@@ -2,14 +2,13 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Footer from "./components/Footer";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 import { useAuth0 } from "@auth0/auth0-react";
-
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Dashboard from "./pages/Dashboard";
 import AuthSync from "./components/auth/AuthSync";
 import Profile from "./pages/Profile";
-import MainCalender from "./pages/MainCalendar";
 import DailyCheckIn from "./pages/DailyCheckIn";
+import Calendar from "./pages/Calendar";
 import { Loader } from "@mantine/core";
 import { Navbar } from "./components/Navbar";
 
@@ -48,11 +47,15 @@ function App() {
               element={<Profile />}
             />
             <Route
-              path="/maincalender"
-              element={<MainCalender />}
+              path="/calendar"
+              element={<Calendar />}
             />
             <Route
               path="/daily-check-in"
+              element={<DailyCheckIn />}
+            />
+            <Route
+              path="/daily-check-in/:date"
               element={<DailyCheckIn />}
             />
           </Route>
