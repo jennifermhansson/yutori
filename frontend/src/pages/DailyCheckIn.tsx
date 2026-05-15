@@ -1,24 +1,40 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import type { DailyCheckInData } from "../features/daily-check-in/types/dailyCheckIn";
 import DailyCheckInForm from "../features/daily-check-in/components/DailyCheckInForm";
 import { useDailyCheckIn } from "../features/daily-check-in/hooks/useDailyCheckIn";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
-import { getTodayDateKey } from "../features/daily-check-in/utils/dateFormatter";
 import { SuccessMessage } from "../components/ui/NotificationSystem";
 import { Loader } from "@mantine/core";
+import {
+  getTodayDateKey,
+  normalizeDate,
+} from "../features/daily-check-in/utils/dateFormatter";
 
 export default function DailyCheckIn() {
   const navigate = useNavigate();
+  const { date: routeDate } = useParams();
   const queryClient = useQueryClient();
-  const [selectedDate, setSelectedDate] = useState(() => getTodayDateKey());
+  const [selectedDate, setSelectedDate] = useState(
+    () => normalizeDate(routeDate) ?? getTodayDateKey(),
+  );
 
   const { accessToken } = useAuthenticatedUser();
   const { dailyCheckIn } = useDailyCheckIn({
     accessToken: accessToken!,
     date: selectedDate,
   });
+
+  useEffect(() => {
+    if (!routeDate) {
+      setSelectedDate(getTodayDateKey());
+      return;
+    }
+
+    const normalized = normalizeDate(routeDate) ?? getTodayDateKey();
+    setSelectedDate(normalized);
+  }, [routeDate]);
 
   if (!accessToken) {
     return (
@@ -34,11 +50,16 @@ export default function DailyCheckIn() {
       initialData={dailyCheckIn || undefined}
       mode={dailyCheckIn ? "edit" : "create"}
       date={selectedDate}
-      onDateChange={setSelectedDate}
+      onDateChange={handleDateChange}
       onSuccess={handleSuccess}
       onCancel={goToDashboard}
     />
   );
+
+  function handleDateChange(date: string) {
+    setSelectedDate(date);
+    navigate(`/daily-check-in/${date}`);
+  }
 
   function handleSuccess(savedCheckIn: DailyCheckInData) {
     const queryKey = ["dailyCheckIn", selectedDate];

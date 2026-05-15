@@ -15,7 +15,7 @@ export const Icons = {
   Start: Home,
   Edit: Pen,
   Close: X,
-  Calender: Calendar,
+  Calendar: Calendar,
   ArrowLeft: ChevronLeft,
   ArrowRight: ChevronRight,
   Heart: Heart,
