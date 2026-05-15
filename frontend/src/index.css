@@ -26,6 +26,20 @@
   --color-error: #ef4444;
   --color-warning: #f59e0b;
   --color-info: #bc6c25;
+  /* Insight backgrounds */
+  /* Soft icon tones */
+
+  --icon-sleep: #bc6c25;
+  --icon-health: #588157;
+  --icon-focus: #606c38;
+  --icon-mindfulness: #7c6f64;
+  --icon-study: #7f5539;
+  --icon-stress: #a68a64;
+
+  --pill-color: #588157;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
 @layer base {
@@ -50,4 +64,18 @@
     font-size: 12px;
     border-radius: 10px;
   } */
+}
+
+.calendar-day[data-selected] {
+  background-color: #88b087 !important;
+  color: var(--color-inverted) !important;
+}
+
+.calendar-day[data-today][data-highlight-today]:not(
+    [data-selected],
+    [data-in-range]
+  ) {
+  background-color: transparent !important;
+  border: 1px solid var(--color-primary) !important;
+  color: var(--color-main) !important;
 }
