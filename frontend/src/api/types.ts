@@ -17,3 +17,11 @@ export type SyncUserResponse = {
     username: string;
   };
 };
+
+
+export type QuotesData = {
+  quote: string
+  author: string
+  work?: string
+  categories?: string[]
+}
