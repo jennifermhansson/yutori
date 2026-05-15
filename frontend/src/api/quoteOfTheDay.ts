@@ -3,7 +3,6 @@ import type { QuotesData } from "./types";
 
 export async function getQuote() {
 
-  const apiKey: string = "QHnw3oRE5slBd4TJEtlkfkRzF7Uq6qusmqv4yqoT"
   const base_URL: string = "https://api.api-ninjas.com/v2/randomquotes" 
   const keywords: string[] = [
     "inspirational",
@@ -19,7 +18,7 @@ export async function getQuote() {
     {
       method: "GET",
       headers: {
-        "X-Api-Key": apiKey
+        "X-Api-Key": import.meta.env.VITE_APININJAS_API_KEY 
       }
     },
   );
