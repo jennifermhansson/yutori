@@ -2,6 +2,7 @@ import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 import DailyCheckInWidget from "../features/daily-check-in/components/DailyCheckInWidget";
 import { BurnoutScoreWidget } from "../features/daily-check-in/components/BurnoutScoreWidget";
 import { Loader } from "@mantine/core";
+import QuoteContainer from "../features/daily-check-in/components/QuoteContainer";
 
 export default function Dashboard() {
   const { accessToken, isAuthenticated, isLoading, user } =
@@ -20,6 +21,7 @@ export default function Dashboard() {
 
         <DailyCheckInWidget accessToken={accessToken} />
         <BurnoutScoreWidget accessToken={accessToken} />
+        <QuoteContainer />
       </div>
     </>
   );
