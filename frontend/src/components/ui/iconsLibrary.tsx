@@ -18,6 +18,8 @@ import {
   Sparkles,
   Bird,
   Moon,
+  Leaf,
+  Rose,
 } from "lucide-react";
 
 export const Icons = {
@@ -55,6 +57,9 @@ export const insightIconMap = {
   sparkles: Icons.sparkles,
   LightMode: Sun,
   DarkMode: Moon,
+  Leaf: Leaf,
+  Rose: Rose,
+
 } as const;
 
 export type InsightIconName = keyof typeof insightIconMap;
