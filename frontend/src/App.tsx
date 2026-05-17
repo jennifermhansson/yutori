@@ -11,6 +11,7 @@ import DailyCheckIn from "./pages/DailyCheckIn";
 import Calendar from "./pages/Calendar";
 import { Loader } from "@mantine/core";
 import { Navbar } from "./components/Navbar";
+import DailyCheckInWizardPage from "./pages/DailyCheckInWizardPage";
 
 function App() {
   const { isAuthenticated, isLoading } = useAuth0();
@@ -58,6 +59,7 @@ function App() {
               path="/daily-check-in/:date"
               element={<DailyCheckIn />}
             />
+            <Route path="/daily-check-in-wizard/:date?" element={<DailyCheckInWizardPage />} />
           </Route>
         </Routes>
       </main>

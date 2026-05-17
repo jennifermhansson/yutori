@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import DailyCheckInForm from "./DailyCheckInForm";
 import DailyCheckInPromptModal from "./DailyCheckInPromptModal";
 import { useDailyCheckInPrompt } from "../hooks/useDailyCheckInPrompt";
@@ -13,6 +14,7 @@ type Props = {
 
 export default function DailyCheckInWidget({ accessToken }: Props) {
   const [selectedDate, setSelectedDate] = useState(() => toApiDate(new Date()));
+  const navigate = useNavigate();
 
   const { dailyCheckIn, isLoading, viewMode, setViewMode, handleSuccess } =
     useDailyCheckIn({ accessToken, date: selectedDate });
@@ -50,12 +52,14 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
     );
   }
 
+  // Blocket för "wizard" är nu borttaget härifrån
+
   if (!dailyCheckIn && !isPromptDismissed) {
     return (
       <DailyCheckInPromptModal
         isOpen={true}
         onClose={dismissPrompt}
-        onRegister={() => setViewMode("create")}
+        onRegister={() => navigate("/daily-check-in-wizard")}
       />
     );
   }
@@ -70,7 +74,7 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
         <button
           type="button"
           className="rounded-lg bg-primary px-3 py-2 font-semibold text-inverted shadow-sm transition hover:bg-primary-hover"
-          onClick={() => setViewMode("create")}
+          onClick={() => navigate("/daily-check-in-wizard")}
         >
           Create today's check-in
         </button>
