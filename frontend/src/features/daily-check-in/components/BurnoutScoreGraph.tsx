@@ -1,16 +1,10 @@
 import { Paper, Group, Text, Stack, Box } from "@mantine/core";
 import { AreaChart } from "@mantine/charts";
-import type { Range } from "../hooks/useBurnoutScoreData";
 import { toChartDate, toDisplayDate } from "../utils/dateFormatter";
-
-type BurnoutScorePoint = {
-  date: string;
-  burnoutScore: number;
-};
+import type { BurnoutScorePoint } from "../types/burnoutScore";
 
 type Props = {
   data: BurnoutScorePoint[];
-  range: Range;
 };
 
 type ChartTooltipPayloadItem = {
@@ -29,13 +23,7 @@ function ChartTooltip({ label, payload }: ChartTooltipProps) {
   if (!payload?.length || !label) return null;
 
   return (
-    <Paper
-      withBorder
-      shadow="md"
-      radius="md"
-      p="md"
-      bg="white"
-    >
+    <Paper withBorder shadow="md" radius="md" p="md" bg="white">
       <Stack gap="xs">
         <Text fw={700}>{toDisplayDate(label as string)}</Text>
 
@@ -58,10 +46,7 @@ function ChartTooltip({ label, payload }: ChartTooltipProps) {
               <Text size="sm">Score</Text>
             </Group>
 
-            <Text
-              size="sm"
-              fw={600}
-            >
+            <Text size="sm" fw={600}>
               {item.value}
             </Text>
           </Group>

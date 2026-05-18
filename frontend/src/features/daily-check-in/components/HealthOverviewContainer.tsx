@@ -1,0 +1,41 @@
+import { useState } from "react";
+import { Card, Center, SegmentedControl, Stack, Title } from "@mantine/core";
+import { TodaySummary } from "./TodaySummary";
+import { BurnoutTrendView } from "./BurnoutTrendView";
+import type { DateRange } from "../types/burnoutScore";
+
+type Props = {
+  accessToken: string;
+};
+
+export function HealthOverviewContainer({ accessToken }: Props) {
+  const [range, setRange] = useState<DateRange>("1d");
+
+  if (!accessToken) return null;
+
+  return (
+    <Card withBorder>
+      <Stack gap="md">
+        <Center>
+          <Title order={4}>Health Overview</Title>
+        </Center>
+
+        <SegmentedControl<DateRange>
+          value={range}
+          onChange={setRange}
+          data={[
+            { label: "Today", value: "1d" },
+            { label: "7d", value: "7d" },
+            { label: "30d", value: "30d" },
+          ]}
+        />
+
+        {range === "1d" ? (
+          <TodaySummary accessToken={accessToken} />
+        ) : (
+          <BurnoutTrendView accessToken={accessToken} range={range} />
+        )}
+      </Stack>
+    </Card>
+  );
+}
