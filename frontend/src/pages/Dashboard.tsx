@@ -1,8 +1,8 @@
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
-import DailyCheckInWidget from "../features/daily-check-in/components/DailyCheckInWidget";
-import { BurnoutScoreWidget } from "../features/daily-check-in/components/BurnoutScoreWidget";
-import { Loader } from "@mantine/core";
+import { HealthOverviewContainer } from "../features/daily-check-in/components/HealthOverviewContainer";
 import QuoteContainer from "../features/daily-check-in/components/QuoteContainer";
+import { Badge, Center, Divider, Loader, Stack, Title } from "@mantine/core";
+import { Icons } from "../components/ui/iconsLibrary";
 
 export default function Dashboard() {
   const { accessToken, isAuthenticated, isLoading, user } =
@@ -14,15 +14,24 @@ export default function Dashboard() {
 
   return (
     <>
-      <div className="bg-base w-full h-40 p-10"></div>
-      <div className="p-10">
-        <h1>My page</h1>
-        <h3>Welcome back {user?.name} </h3>
+      <Center>
+        <p>BR Logo</p>
+        <Icons.Bird />
+      </Center>
 
-        <DailyCheckInWidget accessToken={accessToken} />
-        <BurnoutScoreWidget accessToken={accessToken} />
+      <Stack gap={"md"}>
+        <Center>
+          <Title>My page</Title>
+        </Center>
+
+        <Center>
+          <Badge>{user?.name}</Badge>
+        </Center>
+        <Divider m={"md"} size={"sm"} label={"Welcome back!"} />
+
+        <HealthOverviewContainer accessToken={accessToken} />
         <QuoteContainer />
-      </div>
+      </Stack>
     </>
   );
 }

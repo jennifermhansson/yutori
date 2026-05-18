@@ -16,6 +16,7 @@ import {
   Wind,
   Sprout,
   Sparkles,
+  Bird,
 } from "lucide-react";
 
 export const Icons = {
@@ -37,6 +38,8 @@ export const Icons = {
   footprints: Footprints,
   sprout: Sprout,
   sparkles: Sparkles,
+  Bird,
+
 } as const;
 
 export const insightIconMap = {
