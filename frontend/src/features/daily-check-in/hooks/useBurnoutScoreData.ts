@@ -23,11 +23,11 @@ export function useBurnoutScoreData(range: DateRange, accessToken: string) {
     return calculateBurnoutScore(data ?? null);
   }, [data]);
 
-    return {
+  return {
     chartData,
     checkIns: data ?? [],
     isLoading,
     isError: Boolean(error),
     error,
-  };;
+  };
 }
