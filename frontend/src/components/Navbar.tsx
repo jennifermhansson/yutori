@@ -12,6 +12,9 @@ export const Navbar = () => {
           <NavLink to="/dashboard">
             <Icons.Start className="w-10 h-10 text-muted" />
           </NavLink>
+          <NavLink to="/insights">
+            <Icons.Insights className="w-10 h-10 text-muted" />
+          </NavLink>
 
           <NavLink to="/profile">
             <Icons.Profile className="w-10 h-10 mb-1 text-muted" />
