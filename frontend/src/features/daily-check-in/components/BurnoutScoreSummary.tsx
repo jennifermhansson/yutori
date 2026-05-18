@@ -1,6 +1,6 @@
 import { Card, Group, Stack, Text, Title } from "@mantine/core";
-import type { BurnoutScorePoint } from "../hooks/useBurnoutScoreData";
 import { toDisplayDate } from "../utils/dateFormatter";
+import type { BurnoutScorePoint } from "../types/burnoutScore";
 
 type Props = {
   data: BurnoutScorePoint[];
