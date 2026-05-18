@@ -2,7 +2,7 @@ import type { DailyCheckInData } from "../types/dailyCheckIn";
 import { BOOLEAN_FIELD_GROUPS } from "../constants/dailyCheckInFields";
 import { getDateRange as getDateRangeFromFormatter } from "./dateFormatter";
 
-export function getDateRange(range: "7d" | "30d"): {
+export function getDateRange(range: "1d" | "7d" | "30d"): {
   from: string;
   to: string;
 } {
