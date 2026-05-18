@@ -8,6 +8,8 @@ import {
   ChevronRight,
   Heart,
   BedDouble,
+  Sun,
+  Moon,
 } from "lucide-react";
 
 export const Icons = {
@@ -20,4 +22,6 @@ export const Icons = {
   ArrowRight: ChevronRight,
   Heart: Heart,
   Sleep: BedDouble,
+  LightMode: Sun,
+  DarkMode: Moon,
 } as const;
