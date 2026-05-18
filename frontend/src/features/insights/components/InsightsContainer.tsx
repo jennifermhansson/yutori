@@ -1,10 +1,10 @@
-import { useBurnoutScoreData } from "../features/daily-check-in/hooks/useBurnoutScoreData";
-import { InsightsList } from "../features/insights/components/InsightsList";
-import { ErrorMessage } from "../components/ui/NotificationSystem";
-import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 import { Loader } from "@mantine/core";
+import { ErrorMessage } from "../../../components/ui/NotificationSystem";
+import { useAuthenticatedUser } from "../../../hooks/useAuthenticatedUser";
+import { useBurnoutScoreData } from "../../daily-check-in/hooks/useBurnoutScoreData";
+import { InsightsList } from "./InsightsList";
 
-export function Insights() {
+export default function InsightsContainer() {
   const { accessToken } = useAuthenticatedUser();
   const { checkIns, isLoading, isError } = useBurnoutScoreData(
     "7d",
