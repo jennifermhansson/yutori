@@ -1,17 +1,17 @@
 import { InsightCard } from "./InsightCard";
-import type { DailyCheckInData } from "../types/insights";
 import { getInsightsForDateRange } from "../utils/getInsightsForDateRange";
 import { Icons } from "../../../components/ui/iconsLibrary";
+import type { DailyCheckInInsightData } from "../types/insights";
 
 type Props = {
-  checkIns: DailyCheckInData[];
+  checkIns: DailyCheckInInsightData[];
 };
 
 export function InsightsList({ checkIns }: Props) {
   const insights = getInsightsForDateRange(checkIns);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col md:flex-row gap-6">
       <div>
         <div className="flex items-center justify-center gap-2">
           <h2

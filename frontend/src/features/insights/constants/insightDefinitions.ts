@@ -1,4 +1,4 @@
-import type { DailyCheckInData, Insight } from "../types/insights";
+import type { InsightDefinition } from "../types/insights";
 import {
   hasHighBurnoutRisk,
   hasLowFocusTrend,
@@ -9,11 +9,18 @@ import {
   hasPositiveHabitTrend,
 } from "../utils/insightCalculations";
 
-export type InsightRule = Insight & {
-  condition: (checkIns: DailyCheckInData[]) => boolean;
-};
-
-export const INSIGHT_RULES: InsightRule[] = [
+export const INSIGHT_DEFINITIONS: InsightDefinition[] = [
+  {
+    id: "slow-down-today",
+    title: "Slow Down Today",
+    description:
+      "Your burnout score has been trending low. Try reducing your workload today.",
+    icon: "heart",
+    category: "stress",
+    tags: ["BURNOUT", "REST"],
+    priority: 10,
+    condition: hasHighBurnoutRisk,
+  },
   {
     id: "five-minute-breathing",
     title: "5-Minute Breathing",
@@ -22,7 +29,7 @@ export const INSIGHT_RULES: InsightRule[] = [
     icon: "wind",
     category: "mindfulness",
     tags: ["MINDFULNESS", "QUICK"],
-    priority: 100,
+    priority: 9,
     condition: hasStressTrend,
   },
   {
@@ -33,7 +40,7 @@ export const INSIGHT_RULES: InsightRule[] = [
     icon: "sun",
     category: "sleep",
     tags: ["SLEEP"],
-    priority: 90,
+    priority: 8,
     condition: hasLowSleepTrend,
   },
   {
@@ -44,29 +51,29 @@ export const INSIGHT_RULES: InsightRule[] = [
     icon: "footprints",
     category: "health",
     tags: ["HEALTH", "RECOVERY"],
-    priority: 80,
+    priority: 7,
     condition: hasLowRecoveryTrend,
   },
   {
-    id: "slow-down-today",
-    title: "Slow Down Today",
+    id: "small-win",
+    title: "Celebrate Small Wins",
     description:
-      "Your burnout score has been trending low. Try reducing your workload today.",
-    icon: "heart",
-    category: "stress",
-    tags: ["BURNOUT", "REST"],
-    priority: 110,
-    condition: hasHighBurnoutRisk,
+      "Your recent healthy habits are building a stronger and healthier routine. Small steps create lasting change.",
+    icon: "sparkles",
+    category: "motivation",
+    tags: ["MOTIVATION", "POSITIVE"],
+    priority: 6,
+    condition: hasPositiveHabitTrend,
   },
   {
     id: "focus-reset",
     title: "Focus Reset",
     description:
-      "Your focus has been lower recently. Try planning one clear task before starting.",
+      "Your focus has been lower recently. Try planning your day and complete one chore/task.",
     icon: "coffee",
     category: "focus",
     tags: ["FOCUS", "STUDY"],
-    priority: 70,
+    priority: 5,
     condition: hasLowFocusTrend,
   },
   {
@@ -77,7 +84,7 @@ export const INSIGHT_RULES: InsightRule[] = [
     icon: "droplets",
     category: "health",
     tags: ["ENERGY", "HEALTH"],
-    priority: 75,
+    priority: 4,
     condition: hasTiredTrend,
   },
   {
@@ -88,19 +95,7 @@ export const INSIGHT_RULES: InsightRule[] = [
     icon: "coffee",
     category: "study",
     tags: ["STUDY HACK", "FOCUS"],
-    priority: 10,
+    priority: 1,
     condition: () => true,
-  },
-
-  {
-    id: "small-win",
-    title: "Celebrate Small Wins",
-    description:
-      "Your recent healthy habits are building a stronger and healthier routine. Small steps create lasting change.",
-    icon: "sparkles",
-    category: "motivation",
-    tags: ["MOTIVATION", "POSITIVE"],
-    priority: 50,
-    condition: hasPositiveHabitTrend,
   },
 ];
