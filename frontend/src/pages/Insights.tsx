@@ -24,7 +24,7 @@ export function Insights() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-screen-sm px-4 py-10">
+    <div className="mx-auto w-full max-w-screen-2xl px-4 py-10">
       <InsightsList
         checkIns={checkIns.map((checkIn) => ({
           ...checkIn,

@@ -26,7 +26,7 @@ function App() {
   return (
     <Router>
       <AuthSync />
-      <main className="bg-surface w-96 mx-auto m-10">
+      <main className="bg-surface mx-auto w-full max-w-screen-xl px-4 py-10">
         <Routes>
           <Route
             path="/"
