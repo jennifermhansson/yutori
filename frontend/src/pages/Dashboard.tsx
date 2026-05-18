@@ -1,16 +1,7 @@
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 import { HealthOverviewContainer } from "../features/daily-check-in/components/HealthOverviewContainer";
 import QuoteContainer from "../features/daily-check-in/components/QuoteContainer";
-import {
-  Badge,
-  Card,
-  Center,
-  Divider,
-  Loader,
-  Stack,
-  Title,
-} from "@mantine/core";
-import { Container } from "@mantine/core";
+import { Badge, Center, Divider, Loader, Stack, Title } from "@mantine/core";
 import { Icons } from "../components/ui/iconsLibrary";
 
 export default function Dashboard() {
@@ -24,6 +15,7 @@ export default function Dashboard() {
   return (
     <>
       <Center>
+        <p>BR Logo</p>
         <Icons.Bird />
       </Center>
 
@@ -37,12 +29,8 @@ export default function Dashboard() {
         </Center>
         <Divider m={"md"} size={"sm"} label={"Welcome back!"} />
 
-        <Container w={"100%"}>
-          <Card withBorder>
-            <HealthOverviewContainer accessToken={accessToken} />
-            <QuoteContainer />
-      </Card>
-        </Container>
+        <HealthOverviewContainer accessToken={accessToken} />
+        <QuoteContainer />
       </Stack>
     </>
   );
