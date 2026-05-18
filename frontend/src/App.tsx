@@ -11,6 +11,7 @@ import DailyCheckIn from "./pages/DailyCheckIn";
 import Calendar from "./pages/Calendar";
 import { Loader } from "@mantine/core";
 import { Navbar } from "./components/Navbar";
+import { Insights } from "./pages/Insights";
 
 function App() {
   const { isAuthenticated, isLoading } = useAuth0();
@@ -25,8 +26,7 @@ function App() {
   return (
     <Router>
       <AuthSync />
-
-      <main className="bg-surface w-96 mx-auto m-10">
+      <main className="bg-surface mx-auto w-full max-w-screen-xl px-4 py-10">
         <Routes>
           <Route
             path="/"
@@ -57,6 +57,10 @@ function App() {
             <Route
               path="/daily-check-in/:date"
               element={<DailyCheckIn />}
+            />
+            <Route
+              path="/insights"
+              element={<Insights />}
             />
           </Route>
         </Routes>

@@ -8,6 +8,14 @@ import {
   ChevronRight,
   Heart,
   BedDouble,
+  Lightbulb,
+  Coffee,
+  Droplets,
+  Footprints,
+  Sun,
+  Wind,
+  Sprout,
+  Sparkles,
   Bird,
 } from "lucide-react";
 
@@ -21,5 +29,27 @@ export const Icons = {
   ArrowRight: ChevronRight,
   Heart: Heart,
   Sleep: BedDouble,
+  Insights: Lightbulb,
+  wind: Wind,
+  droplets: Droplets,
+  coffee: Coffee,
+  sun: Sun,
+  heart: Heart,
+  footprints: Footprints,
+  sprout: Sprout,
+  sparkles: Sparkles,
   Bird,
+
 } as const;
+
+export const insightIconMap = {
+  wind: Icons.wind,
+  droplets: Icons.droplets,
+  coffee: Icons.coffee,
+  sun: Icons.sun,
+  heart: Icons.heart,
+  footprints: Icons.footprints,
+  sparkles: Icons.sparkles,
+} as const;
+
+export type InsightIconName = keyof typeof insightIconMap;
