@@ -46,7 +46,7 @@ export type DailyCheckInInsightData = Pick<
   | "feelsStressed"
   | "feelsAnxious"
   | "feelsTired"
-  | "feelsFocused"
+  | "feelsUnfocused"
   | "didWalk"
   | "didWorkout"
   | "didReflection"

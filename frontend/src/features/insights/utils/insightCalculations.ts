@@ -64,7 +64,7 @@ export function hasTiredTrend(checkIns: DailyCheckInInsightData[]): boolean {
 export function hasLowFocusTrend(checkIns: DailyCheckInInsightData[]): boolean {
   if (!hasEnoughData(checkIns)) return false;
 
-  return countTrue(checkIns, "feelsFocused") <= 2;
+  return countTrue(checkIns, "feelsUnfocused") >= 2;
 }
 
 export function hasLowRecoveryTrend(

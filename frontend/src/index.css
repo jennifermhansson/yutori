@@ -29,14 +29,13 @@
   /* Insight backgrounds */
   /* Soft icon tones */
 
-  --icon-sleep: #bc6c25;
-  --icon-health: #588157;
-  --icon-focus: #606c38;
-  --icon-mindfulness: #7c6f64;
-  --icon-study: #7f5539;
-  --icon-stress: #a68a64;
-
-  --pill-color: #588157;
+  --icon-sleep: #bc6c25; /* focus/info */
+  --icon-health: #606c38; /* primary */
+  --icon-focus: #283618; /* secondary/main */
+  --icon-mindfulness: #7c8570; /* muted olive */
+  --icon-study: #8b6f47; /* warm earthy */
+  --icon-stress: #a3a380; /* soft sand */
+  --pill-color: #606c38;
 
   /* Shadows */
   --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.06);
@@ -67,7 +66,7 @@
 }
 
 .calendar-day[data-selected] {
-  background-color: #88b087 !important;
+  background-color: #606c38 !important;
   color: var(--color-inverted) !important;
 }
 
