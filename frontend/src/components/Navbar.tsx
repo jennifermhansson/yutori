@@ -8,7 +8,7 @@ export const Navbar = () => {
   return (
     <>
       {isAuthenticated && (
-        <nav className="fixed bottom-0 bg-primary mx-auto flex w-full items-center justify-between gap-6 border-b-gray-50 p-4 sm:justify-center sm:gap-10">
+        <nav className=" bg-primary mx-auto flex w-full items-center justify-between gap-6 border-b-gray-50 p-4 sm:justify-center sm:gap-10">
           <NavLink to="/dashboard">
             <Icons.Start className="w-10 h-10 text-inverted" />
           </NavLink>
