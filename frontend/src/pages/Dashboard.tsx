@@ -4,26 +4,11 @@ import QuoteContainer from "../features/daily-check-in/components/QuoteContainer
 import { Badge, Loader, Title } from "@mantine/core";
 import { Icons } from "../components/ui/iconsLibrary";
 import InsightsContainer from "../features/insights/components/InsightsContainer";
-import { useDailyCheckInPrompt } from "../features/daily-check-in/hooks/useDailyCheckInPrompt";
-import { useNavigate } from "react-router-dom";
-import DailyCheckInPromptModal from "../features/daily-check-in/components/DailyCheckInPromptModal";
-import { useDailyCheckIn } from "../features/daily-check-in/hooks/useDailyCheckIn";
-import { useState } from "react";
-import { toApiDate } from "../features/daily-check-in/utils/dateFormatter";
+import CheckInPrompt from "../features/wizard/components/CheckInPrompt";
 
 export default function Dashboard() {
   const { accessToken, isAuthenticated, isLoading, user } =
     useAuthenticatedUser();
-
-  const { isPromptDismissed, dismissPrompt } = useDailyCheckInPrompt();
-  const navigate = useNavigate();
-
-  const [selectedDate] = useState(() => toApiDate(new Date()));
-
-  const { dailyCheckIn, isLoading: isCheckInLoading } = useDailyCheckIn({
-    accessToken: accessToken || "",
-    date: selectedDate,
-  });
 
   if (isLoading) return <Loader color="var(--color-focus)" />;
 
@@ -31,13 +16,7 @@ export default function Dashboard() {
 
   return (
     <>
-    {!dailyCheckIn && !isPromptDismissed && !isCheckInLoading && (
-        <DailyCheckInPromptModal
-          isOpen={true}
-          onClose={dismissPrompt}
-          onRegister={() => navigate("/daily-check-in-wizard")}
-        />
-      )}
+      <CheckInPrompt accessToken={accessToken} />
 
       <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
         <div className="flex flex-col gap-8">
