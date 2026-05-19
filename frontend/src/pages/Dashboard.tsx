@@ -12,26 +12,24 @@ export default function Dashboard() {
   if (!isAuthenticated || !accessToken) return <p>You have to login</p>;
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
-      <div className="flex flex-col gap-8">
-        <section>
-          <p className="text-sm text-slate-500">Welcome back</p>
-          <Title order={1} className="text-3xl font-bold">
-            My Page
-          </Title>
-        </section>
+    <div className="flex flex-col gap-8">
+      <section>
+        <p className="text-sm text-slate-500">Welcome back</p>
+        <Title order={1} className="text-3xl font-bold">
+          My Page
+        </Title>
+      </section>
 
-        <section className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
-          <div className="flex flex-col gap-6">
-            <HealthOverviewContainer accessToken={accessToken} />
-            <InsightsContainer />
-          </div>
+      <section className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
+        <div className="flex flex-col gap-6">
+          <HealthOverviewContainer accessToken={accessToken} />
+          <InsightsContainer />
+        </div>
 
-          <aside className="flex flex-col gap-6">
-            <QuoteContainer />
-          </aside>
-        </section>
-      </div>
-    </main>
+        <aside className="flex flex-col gap-6">
+          <QuoteContainer />
+        </aside>
+      </section>
+    </div>
   );
 }

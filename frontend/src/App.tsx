@@ -12,9 +12,11 @@ import Calendar from "./pages/Calendar";
 import { AppShell, Loader } from "@mantine/core";
 import { Navbar } from "./components/Navbar";
 import Header from "./components/Header";
+import { useHeadroom } from "@mantine/hooks";
 
 function App() {
   const { isAuthenticated, isLoading, user } = useAuth0();
+  const { pinned } = useHeadroom();
 
   if (isLoading) {
     return (
@@ -27,13 +29,18 @@ function App() {
     <Router>
       <AuthSync />
 
-      <AppShell footer={{ height: 300 }}>
+      <AppShell
+        withBorder={false}
+        header={{ height: 100, collapsed: !pinned, offset: false }}
+        footer={{ height: 75, offset: true }}
+        padding="xl"
+      >
         <AppShell.Header>
           <Header user={user} />
         </AppShell.Header>
 
-        <AppShell.Main>
-          <main className="bg-surface mx-auto w-full max-w-screen-xl px-4 py-10">
+        <AppShell.Main pt="var(--app-shell-header-height)">
+          <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
@@ -52,13 +59,13 @@ function App() {
               </Route>
             </Routes>
           </main>
+
+          <Footer />
         </AppShell.Main>
 
         <AppShell.Footer>
           <Navbar />
         </AppShell.Footer>
-
-        <Footer />
       </AppShell>
     </Router>
   );

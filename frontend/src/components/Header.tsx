@@ -9,12 +9,10 @@ type Props = {
 function Header({ user }: Props) {
   return (
     <>
-      <header className="flex items-center justify-between gap-4">
+      <header className="flex items-center justify-between gap-4 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
         <div className="flex items-center gap-2">
-          <Icons.Bird className="h-7 w-7 text-[var(--color-focus)]" />
-          <p className="font-semibold text-[var(--color-text)]">
-            Burnout Radar
-          </p>
+          <Icons.Bird className="h-7 w-7 text-(--color-focus)" />
+          <p className="font-semibold text-(--color-text)">Burnout Radar</p>
         </div>
 
         <Badge variant="light">{user?.name}</Badge>
