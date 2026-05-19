@@ -9,11 +9,12 @@ import AuthSync from "./components/auth/AuthSync";
 import Profile from "./pages/Profile";
 import DailyCheckIn from "./pages/DailyCheckIn";
 import Calendar from "./pages/Calendar";
-import { Loader } from "@mantine/core";
+import { AppShell, Loader } from "@mantine/core";
 import { Navbar } from "./components/Navbar";
+import Header from "./components/Header";
 
 function App() {
-  const { isAuthenticated, isLoading } = useAuth0();
+  const { isAuthenticated, isLoading, user } = useAuth0();
 
   if (isLoading) {
     return (
@@ -25,43 +26,40 @@ function App() {
   return (
     <Router>
       <AuthSync />
-      <main className="bg-surface mx-auto w-full max-w-screen-xl px-4 py-10">
-        <Routes>
-          <Route
-            path="/"
-            element={<Home />}
-          />
-          <Route
-            path="/about"
-            element={<About />}
-          />
 
-          <Route element={<ProtectedRoute isAuthenticated={isAuthenticated} />}>
-            <Route
-              path="/dashboard"
-              element={<Dashboard />}
-            />
-            <Route
-              path="/profile"
-              element={<Profile />}
-            />
-            <Route
-              path="/calendar"
-              element={<Calendar />}
-            />
-            <Route
-              path="/daily-check-in"
-              element={<DailyCheckIn />}
-            />
-            <Route
-              path="/daily-check-in/:date"
-              element={<DailyCheckIn />}
-            />
-          </Route>
-        </Routes>
-      </main>
-      <Navbar />
-      <Footer />
+      <AppShell footer={{ height: 300 }}>
+        <AppShell.Header>
+          <Header user={user} />
+        </AppShell.Header>
+
+        <AppShell.Main>
+          <main className="bg-surface mx-auto w-full max-w-screen-xl px-4 py-10">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+
+              <Route
+                element={<ProtectedRoute isAuthenticated={isAuthenticated} />}
+              >
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/calendar" element={<Calendar />} />
+                <Route path="/daily-check-in" element={<DailyCheckIn />} />
+                <Route
+                  path="/daily-check-in/:date"
+                  element={<DailyCheckIn />}
+                />
+              </Route>
+            </Routes>
+          </main>
+        </AppShell.Main>
+
+        <AppShell.Footer>
+          <Navbar />
+        </AppShell.Footer>
+
+        <Footer />
+      </AppShell>
     </Router>
   );
 }
