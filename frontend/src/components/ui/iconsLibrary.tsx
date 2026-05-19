@@ -21,6 +21,8 @@ import {
   Leaf,
   Rose,
   Moon,
+  Leaf,
+  Rose,
 } from "lucide-react";
 
 export const Icons = {
@@ -46,6 +48,7 @@ export const Icons = {
   Moon: Moon,
   LightMode: Sun,
   DarkMode: Moon,
+  Bird: Bird,
   Leaf: Leaf,
   Rose: Rose,
   Moon: Moon,
