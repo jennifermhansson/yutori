@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Card, Center, SegmentedControl, Stack, Title } from "@mantine/core";
+import { Box, Center, SegmentedControl, Stack, Title } from "@mantine/core";
 import { TodaySummary } from "./TodaySummary";
 import { BurnoutTrendView } from "./BurnoutTrendView";
 import type { DateRange } from "../types/burnoutScore";
@@ -14,7 +14,13 @@ export function HealthOverviewContainer({ accessToken }: Props) {
   if (!accessToken) return null;
 
   return (
-    <Card withBorder>
+    <Box
+      className="rounded-3xl border p-6 shadow-(--shadow-soft)"
+      style={{
+        background: "var(--color-surface)",
+        borderColor: "var(--color-base)",
+      }}
+    >
       <Stack gap="md">
         <Center>
           <Title order={4}>Health Overview</Title>
@@ -36,6 +42,6 @@ export function HealthOverviewContainer({ accessToken }: Props) {
           <BurnoutTrendView accessToken={accessToken} range={range} />
         )}
       </Stack>
-    </Card>
+    </Box>
   );
 }
