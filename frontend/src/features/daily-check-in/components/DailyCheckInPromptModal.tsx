@@ -42,7 +42,7 @@ export default function DailyCheckInPromptModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div
         ref={modalRef}
-        className="relative w-52 max-w-sm rounded-xl bg-white p-7 text-center shadow-xl shadow-black/30"
+        className="relative w-52 max-w-sm rounded-xl bg-[var(--color-base)] p-7 text-center shadow-xl shadow-black/30"
       >
         <button
           type="button"
