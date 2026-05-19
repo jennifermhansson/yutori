@@ -9,14 +9,14 @@ export default function InsightsContainer() {
 
   if (isLoading) {
     return (
-      <div className="flex h-[300px] items-center justify-center">
+      <div className="flex h-75 items-center justify-center">
         <Loader color="var(--color-focus)" />
       </div>
     );
   }
 
   return (
-    <div className="mx-auto w-full max-w-screen-2xl px-4 py-10">
+    <div className="mx-auto w-full max-w-screen-2xl py-10">
       <InsightsList
         checkIns={checkIns.map((checkIn) => ({
           ...checkIn,
