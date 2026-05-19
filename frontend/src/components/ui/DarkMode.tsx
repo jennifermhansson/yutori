@@ -1,26 +1,40 @@
-import React, { useContext } from 'react';
-import { ActionIcon } from '@mantine/core';
+import { ActionIcon, Menu, useComputedColorScheme, useMantineColorScheme } from '@mantine/core';
 import { Icons } from './iconsLibrary';
 
-import ColorSchemeContext from '../../context/ColorSchemeContext';
+function DarkMode() {
+  const { LightMode, DarkMode } = Icons;
+  const { setColorScheme } = useMantineColorScheme({ keepTransitions: true });
+  const computedColorScheme = useComputedColorScheme('light', {
+    getInitialValueInEffect: true,
+  });
 
-function Demo() {
-    const { LightMode, DarkMode } = Icons;
-  const colorSchemeContext = useContext(ColorSchemeContext);
-  const dark = colorSchemeContext.colorScheme === 'dark';
+  const dark = computedColorScheme === 'dark';
 
   return (
-    <ActionIcon
-      variant="outline"
-      color={dark ? 'yellow' : 'blue'}
-      onClick={() => colorSchemeContext.onChange(dark ? 'light' : 'dark')}
-      title="Toggle color scheme"
-    >
-      {dark ? (
-        <LightMode style={{ width: 18, height: 18 }} />
-      ) : (
-        <DarkMode style={{ width: 18, height: 18 }} />
-      )}
-    </ActionIcon>
+    <Menu position="bottom-end" shadow="md" withinPortal>
+      <Menu.Target>
+        <ActionIcon
+          variant="outline"
+          color={dark ? 'yellow' : 'blue'}
+          title="Change color scheme"
+          aria-label="Change color scheme"
+        >
+          {dark ? (
+            <LightMode style={{ width: 18, height: 18 }} />
+          ) : (
+            <DarkMode style={{ width: 18, height: 18 }} />
+          )}
+        </ActionIcon>
+      </Menu.Target>
+
+      <Menu.Dropdown>
+        <Menu.Label>Theme</Menu.Label>
+        <Menu.Item onClick={() => setColorScheme('light')}>Light</Menu.Item>
+        <Menu.Item onClick={() => setColorScheme('dark')}>Dark</Menu.Item>
+        <Menu.Item onClick={() => setColorScheme('auto')}>Auto</Menu.Item>
+      </Menu.Dropdown>
+    </Menu>
   );
 }
+
+export default DarkMode;

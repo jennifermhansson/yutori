@@ -41,10 +41,43 @@
   --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
+:root {
+  color-scheme: light;
+}
+
+[data-mantine-color-scheme="dark"] {
+  color-scheme: dark;
+
+  /* Primary colors */
+  --color-primary: #b4c06f;
+  --color-primary-hover: #cfd98a;
+  --color-secondary: #dde5c4;
+
+  /* Background colors */
+  --color-base: #11140d;
+  --color-surface: #1a1f15;
+  
+
+  /* Border colors */
+  --color-line: #445238;
+  --color-focus: #d38a41;
+
+  /* Text colors */
+  --color-main: #f4f2e8;
+  --color-muted: #aab29b;
+  --color-inverted: #11140d;
+
+  /* Status colors */
+  --color-success: #57c97f;
+  --color-error: #f58b8b;
+  --color-warning: #f4c15f;
+  --color-info: #d38a41;
+}
+
 @layer base {
   body {
     background-color: var(--color-base);
-    color: var(--color-text-main);
+    color: var(--color-main);
     width: 100%;
     min-height: 100vh;
   }
