@@ -1,10 +1,9 @@
-﻿import { StrictMode, useState } from "react";
+﻿import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import ColorSchemeContext, { type ColorScheme } from "./context/ColorSchemeContext.tsx";
 import "@mantine/core/styles.css";
 
-import { MantineProvider } from "@mantine/core";
+import { ColorSchemeScript, MantineProvider } from "@mantine/core";
 import "./index.css";
 
 import App from "./App.tsx";
@@ -22,20 +21,9 @@ if (!domain || !clientId) {
 
 const queryClient = new QueryClient();
 
-function Root() {
-  const [colorScheme, setColorScheme] = useState<ColorScheme>("light");
-
-  return (
-    <ColorSchemeContext.Provider value={{ colorScheme, setColorScheme }}>
-      <MantineProvider forceColorScheme={colorScheme}>
-        <App />
-      </MantineProvider>
-    </ColorSchemeContext.Provider>
-  );
-}
-
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
+    <ColorSchemeScript defaultColorScheme="auto" />
     <Auth0Provider
       domain={domain}
       clientId={clientId}
@@ -47,7 +35,9 @@ createRoot(document.getElementById("root")!).render(
       }}
     >
       <QueryClientProvider client={queryClient}>
-        <Root />
+        <MantineProvider defaultColorScheme="auto">
+          <App />
+        </MantineProvider>
       </QueryClientProvider>
     </Auth0Provider>
   </StrictMode>,

@@ -62,7 +62,7 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
 
   if (!dailyCheckIn) {
     return (
-      <div className="w-52 max-w-sm rounded-xl bg-white p-7 text-center shadow-xl shadow-black/30">
+      <div className="w-52 max-w-sm rounded-xl bg-[var(--color-base)] p-7 text-center shadow-xl shadow-black/30">
         <p className="mb-4 text-s text-main">
           You haven't created a check-in for today.
         </p>
