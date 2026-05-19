@@ -2,7 +2,7 @@ import { ActionIcon, Menu, useComputedColorScheme, useMantineColorScheme } from 
 import { Icons } from './iconsLibrary';
 
 function DarkMode() {
-  const { LightMode, DarkMode } = Icons;
+  const { LightMode, DarkMode: DarkModeIcon } = Icons;
   const { setColorScheme } = useMantineColorScheme({ keepTransitions: true });
   const computedColorScheme = useComputedColorScheme('light', {
     getInitialValueInEffect: true,
@@ -22,7 +22,7 @@ function DarkMode() {
           {dark ? (
             <LightMode style={{ width: 18, height: 18 }} />
           ) : (
-            <DarkMode style={{ width: 18, height: 18 }} />
+            <DarkModeIcon style={{ width: 18, height: 18 }} />
           )}
         </ActionIcon>
       </Menu.Target>
