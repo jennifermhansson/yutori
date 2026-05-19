@@ -31,7 +31,7 @@ function App() {
 
       <AppShell
         withBorder={false}
-        header={{ height: 100, collapsed: !pinned, offset: false }}
+        header={{ height: 100, collapsed: !pinned, offset: true }}
         footer={{ height: 75, offset: true }}
         padding="xl"
       >
