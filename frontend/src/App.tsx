@@ -36,7 +36,13 @@ function App() {
         footer={{ height: 75, offset: true }}
         padding="xl"
       >
-        <AppShell.Header>
+        <AppShell.Header
+          className="border-b shadow-(--shadow-soft)"
+          style={{
+            background: "var(--color-surface)",
+            borderColor: "var(--color-base)",
+          }}
+        >
           <Header user={user} />
         </AppShell.Header>
 
