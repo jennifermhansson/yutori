@@ -41,6 +41,8 @@ export const Icons = {
   sprout: Sprout,
   sparkles: Sparkles,
   Bird,
+  Leaf: Leaf,
+  Rose: Rose,
   
 } as const;
 
@@ -52,8 +54,6 @@ export const insightIconMap = {
   heart: Icons.heart,
   footprints: Icons.footprints,
   sparkles: Icons.sparkles,
-  Leaf: Leaf,
-  Rose: Rose,
 
 } as const;
 

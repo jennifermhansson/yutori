@@ -4,14 +4,29 @@ import QuoteContainer from "../features/daily-check-in/components/QuoteContainer
 import { Badge, Loader, Title } from "@mantine/core";
 import { Icons } from "../components/ui/iconsLibrary";
 import InsightsContainer from "../features/insights/components/InsightsContainer";
+import { useDailyCheckInPrompt } from "../features/daily-check-in/hooks/useDailyCheckInPrompt";
+import { useNavigate } from "react-router-dom";
+import DailyCheckInPromptModal from "../features/daily-check-in/components/DailyCheckInPromptModal";
 
 export default function Dashboard() {
   const { accessToken, isAuthenticated, isLoading, user } =
     useAuthenticatedUser();
+  const { isPromptDismissed, dismissPrompt } = useDailyCheckInPrompt();
+  const navigate = useNavigate();
 
   if (isLoading) return <Loader color="var(--color-focus)" />;
 
   if (!isAuthenticated || !accessToken) return <p>You have to login</p>;
+
+  if (!isPromptDismissed) {
+      return (
+        <DailyCheckInPromptModal
+          isOpen={true}
+          onClose={dismissPrompt}
+          onRegister={() => navigate("/daily-check-in-wizard")}
+        />
+      );
+    }
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
@@ -29,10 +44,7 @@ export default function Dashboard() {
 
         <section>
           <p className="text-sm text-slate-500">Welcome back</p>
-          <Title
-            order={1}
-            className="text-3xl font-bold"
-          >
+          <Title order={1} className="text-3xl font-bold">
             My page
           </Title>
         </section>

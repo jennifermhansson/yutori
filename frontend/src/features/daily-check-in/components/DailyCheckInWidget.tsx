@@ -1,4 +1,4 @@
-import { useState } from "react";
+/* import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import DailyCheckInForm from "./DailyCheckInForm";
 import DailyCheckInPromptModal from "./DailyCheckInPromptModal";
@@ -81,4 +81,4 @@ export default function DailyCheckInWidget({ accessToken }: Props) {
   }
 
   return <DailyCheckInCard checkIn={dailyCheckIn} />;
-}
+} */
