@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import type { DailyCheckInData } from "../features/daily-check-in/types/dailyCheckIn";
-import DailyCheckInWizard from "../features/daily-check-in/components/DailyCheckInWizard";
+import DailyCheckInWizard from "../features/wizard/components/DailyCheckInWizard";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 import { SuccessMessage } from "../components/ui/NotificationSystem";
 import { Loader } from "@mantine/core";

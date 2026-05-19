@@ -2,7 +2,7 @@ import { MoodSwitchGroup } from "../../../components/ui/MoodSwitchGroup";
 import type {
   DailyCheckInData,
   DailyCheckInBooleanField,
-} from "../types/dailyCheckIn";
+} from "../../daily-check-in/types/dailyCheckIn";
 
 // Dubbelkolla constants
 const MOOD_FIELDS = [

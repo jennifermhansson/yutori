@@ -2,7 +2,7 @@ import { useState } from "react";
 import WizardStepSleep from "./WizardStepSleep";
 import WizardStepSymptoms from "./WizardStepSymptoms";
 import WizardStepMood from "./WizardStepMood";
-import { initialDailyCheckInFormData } from "../constants/initialFormData";
+import { initialDailyCheckInFormData } from "../../daily-check-in/constants/initialFormData";
 import { createCheckInByDate } from "../../../api/dailyReport";
 import { ErrorMessage } from "../../../components/ui/NotificationSystem";
 
@@ -10,7 +10,7 @@ import type {
   DailyCheckInData,
   DailyCheckInBooleanField,
   DailyCheckInPayload,
-} from "../types/dailyCheckIn";
+} from "../../daily-check-in/types/dailyCheckIn";
 import { Icons } from "../../../components/ui/iconsLibrary";
 
 type Props = {

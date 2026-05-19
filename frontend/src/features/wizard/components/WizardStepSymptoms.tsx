@@ -1,4 +1,4 @@
-import type { DailyCheckInData, DailyCheckInBooleanField } from "../types/dailyCheckIn";
+import type { DailyCheckInData, DailyCheckInBooleanField } from "../../../features/daily-check-in/types/dailyCheckIn";
 
 const SYMPTOM_FIELDS: { id: DailyCheckInBooleanField; label: string }[] = [
   { id: "isSick", label: "Sick" },
