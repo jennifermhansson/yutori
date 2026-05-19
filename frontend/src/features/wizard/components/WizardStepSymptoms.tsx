@@ -1,14 +1,18 @@
-import type { DailyCheckInData, DailyCheckInBooleanField } from "../../../features/daily-check-in/types/dailyCheckIn";
+import { SymptomsSwitchGroup } from "../../../components/ui/SymptomsSwitchGroup";
+import type {
+  DailyCheckInData,
+  DailyCheckInBooleanField,
+} from "../../../features/daily-check-in/types/dailyCheckIn";
 
-const SYMPTOM_FIELDS: { id: DailyCheckInBooleanField; label: string }[] = [
-  { id: "isSick", label: "Sick" },
-  { id: "hasHangover", label: "Hangover" },
-  { id: "hasInsomnia", label: "Insomnia" },
-  { id: "hasFatigue", label: "Fatigue" },
-  { id: "hasHeadache", label: "Headache" },
-  { id: "hasMigraine", label: "Migraine" },
-  { id: "hasBrainfog", label: "Brain Fog" },
-  { id: "hasCravings", label: "Cravings" },
+const SYMPTOM_FIELDS = [
+  { name: "isSick" as DailyCheckInBooleanField, label: "Sick" },
+  { name: "hasHangover" as DailyCheckInBooleanField, label: "Hangover" },
+  { name: "hasInsomnia" as DailyCheckInBooleanField, label: "Insomnia" },
+  { name: "hasFatigue" as DailyCheckInBooleanField, label: "Fatigue" },
+  { name: "hasHeadache" as DailyCheckInBooleanField, label: "Headache" },
+  { name: "hasMigraine" as DailyCheckInBooleanField, label: "Migraine" },
+  { name: "hasBrainfog" as DailyCheckInBooleanField, label: "Brain Fog" },
+  { name: "hasCravings" as DailyCheckInBooleanField, label: "Cravings" },
 ];
 
 type Props = {
@@ -18,25 +22,10 @@ type Props = {
 
 export default function WizardStepSymptoms({ values, onToggle }: Props) {
   return (
-    <div className="grid grid-cols-2 gap-3">
-      {SYMPTOM_FIELDS.map((symptom) => {
-        const isSelected = !!values[symptom.id];
-
-        return (
-          <button
-            key={symptom.id}
-            type="button"
-            onClick={() => onToggle(symptom.id, !isSelected)}
-            className={`rounded-lg border p-3 text-sm font-medium transition-colors ${
-              isSelected
-                ? "border-primary bg-primary/30 text-primary"
-                : "border-gray-200 text-main/70 hover:border-primary/50 hover:bg-gray-50"
-            }`}
-          >
-            {symptom.label}
-          </button>
-        );
-      })}
-    </div>
+    <SymptomsSwitchGroup
+      fields={SYMPTOM_FIELDS}
+      formData={values}
+      onChange={onToggle}
+    />
   );
 }
