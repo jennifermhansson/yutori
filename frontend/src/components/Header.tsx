@@ -1,4 +1,4 @@
-import { Badge, useComputedColorScheme } from "@mantine/core";
+import { Badge, Box, useComputedColorScheme } from "@mantine/core";
 import { Icons } from "./ui/iconsLibrary";
 import type { AuthState } from "@auth0/auth0-react/dist/auth-state";
 import DarkMode from "./ui/DarkMode";
@@ -27,7 +27,9 @@ function Header({ user }: Props) {
 
         <div className="flex items-center gap-4">
           <Badge variant="light">{user?.nickname ?? user?.name}</Badge>
-          <DarkMode />
+          <Box className="mx-auto hidden sm:block">
+            <DarkMode />
+          </Box>
         </div>
       </header>
     </>
