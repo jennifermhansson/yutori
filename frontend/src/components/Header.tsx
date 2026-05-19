@@ -25,9 +25,9 @@ function Header({ user }: Props) {
           />
         </div>
 
-        <div className="flex items-center">
-          <DarkMode />
+        <div className="flex items-center gap-4">
           <Badge variant="light">{user?.nickname ?? user?.name}</Badge>
+          <DarkMode />
         </div>
       </header>
     </>
