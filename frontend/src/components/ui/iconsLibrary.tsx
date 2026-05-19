@@ -20,6 +20,7 @@ import {
   Moon,
   Leaf,
   Rose,
+  Moon,
 } from "lucide-react";
 
 export const Icons = {
@@ -47,7 +48,9 @@ export const Icons = {
   DarkMode: Moon,
   Leaf: Leaf,
   Rose: Rose,
-  
+  Moon: Moon,
+  LightMode: Sun,
+  DarkMode: Moon,
 } as const;
 
 export const insightIconMap = {
