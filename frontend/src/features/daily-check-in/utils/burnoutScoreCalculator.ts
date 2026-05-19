@@ -9,19 +9,17 @@ export function getDateRange(range: "1d" | "7d" | "30d"): {
   return getDateRangeFromFormatter(range);
 }
 
-const BASE_SCORE = 100;
-
-function scoreSum(score: number): number {
-  return Math.min(100, Math.max(0, score));
-}
+const BASE_VALUE = 100;
 
 function calculateSleepScoreImpact(entry: DailyCheckInData): number {
   let scoreImpact = 0;
 
-  if (entry.sleepHours < 6) {
+  if (entry.sleepHours < 5) {
+    scoreImpact += 25;
+  } else if (entry.sleepHours < 6) {
     scoreImpact += 15;
   } else if (entry.sleepHours < 7) {
-    scoreImpact += 8;
+    scoreImpact += 5;
   } else if (entry.sleepHours <= 9) {
     scoreImpact -= 8;
   } else if (entry.sleepHours > 10) {
@@ -35,22 +33,29 @@ function calculateSleepScoreImpact(entry: DailyCheckInData): number {
   } else if (entry.sleepRating >= 5) {
     scoreImpact -= 8;
   }
-
   return scoreImpact;
+}
+function limitScore(score: number): number {
+  return Math.min(100, Math.max(0, Math.round(score)));
 }
 
 export function calculateScoreFromEntry(entry: DailyCheckInData): number {
-  const booleanScoreImpact = BOOLEAN_FIELD_GROUPS.flatMap(
-    (group) => group.fields,
-  ).reduce((total, field) => {
-    if (!field.scoreImpact) return total;
+  const allFields = BOOLEAN_FIELD_GROUPS.flatMap((group) => group.fields);
 
-    return entry[field.name] ? total + field.scoreImpact : total;
+  const fieldImpact = allFields.reduce((total, field) => {
+    if (entry[field.name] !== true || !field.scoreImpact) {
+      return total;
+    }
+
+    return total + field.scoreImpact;
   }, 0);
 
-  const sleepScoreImpact = calculateSleepScoreImpact(entry);
+  const sleepImpact = calculateSleepScoreImpact(entry);
 
-  return scoreSum(BASE_SCORE + booleanScoreImpact + sleepScoreImpact);
+  const result = (fieldImpact + sleepImpact) / BASE_VALUE;
+  const percentage = result * 100;
+
+  return limitScore(percentage);
 }
 
 export function calculateBurnoutScore(
