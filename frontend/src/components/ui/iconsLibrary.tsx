@@ -50,7 +50,6 @@ export const Icons = {
   DarkMode: Moon,
   Leaf: Leaf,
   Rose: Rose,
-  
 } as const;
 
 export const insightIconMap = {
