@@ -15,7 +15,7 @@ function Header({ user }: Props) {
           <p className="font-semibold text-(--color-text)">Burnout Radar</p>
         </div>
 
-        <Badge variant="light">{user?.name}</Badge>
+        <Badge variant="light">{user?.nickname ?? user?.name}</Badge>
       </header>
     </>
   );
