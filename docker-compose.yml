@@ -29,6 +29,7 @@ services:
   frontend:
     build:
       context: frontend
+      target: dev
     ports:
       - 5173:5173
     env_file:

@@ -10,7 +10,4 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
-  server: {
-      allowedHosts: true
-  }
 })
