@@ -38,7 +38,7 @@ createRoot(document.getElementById("root")!).render(
       }}
     >
       <QueryClientProvider client={queryClient}>
-        <MantineProvider>
+        <MantineProvider defaultColorScheme="auto">
           <Notifications />
           <App />
         </MantineProvider>

@@ -53,6 +53,8 @@ export const insightIconMap = {
   sparkles: Icons.sparkles,
   LightMode: Sun,
   DarkMode: Moon,
+  LightMode: Sun,
+  DarkMode: Moon,
 } as const;
 
 export type InsightIconName = keyof typeof insightIconMap;
