@@ -26,6 +26,10 @@ export function BurnoutTrendView({ accessToken, range }: Props) {
     );
   }
 
+  if (error) {
+    return <Text c="red">Failed to load burnout trend</Text>;
+  }
+
   if (chartData.length === 0) {
     return (
       <Stack gap="sm">
@@ -38,10 +42,6 @@ export function BurnoutTrendView({ accessToken, range }: Props) {
         </Button>
       </Stack>
     );
-  }
-
-  if (error) {
-    return <Text c="red">Failed to load burnout trend</Text>;
   }
 
   return <BurnoutRadarGraph data={chartData} />;
