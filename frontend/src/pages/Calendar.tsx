@@ -14,7 +14,7 @@ const CalendarPage = () => {
   const [selectedDate, setSelectedDate] = useState(getTodayDateKey());
   const { accessToken, isLoading, tokenError } = useAuthenticatedUser();
   const navigate = useNavigate();
-  const { checkIns } = useBurnoutScoreData("30d", accessToken ?? "");
+  const { checkIns } = useBurnoutScoreData(accessToken ?? "");
   const checkInDates = checkIns.map((c) => toApiDate(c.checkInDate));
 
   if (isLoading) return <Loader color="var(--color-primary)" />;
@@ -41,10 +41,7 @@ const CalendarPage = () => {
             >
               Overview
             </h2>
-            <Icons.Calendar
-              size={24}
-              style={{ color: "var(--icon-health)" }}
-            />
+            <Icons.Calendar size={24} style={{ color: "var(--icon-health)" }} />
           </div>
 
           <p className="text-md text-center leading-7 text-muted">

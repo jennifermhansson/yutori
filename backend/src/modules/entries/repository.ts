@@ -45,7 +45,7 @@ export async function getCheckInsByDateSpan(
   userId: number,
   from: string,
   to: string,
-): Promise<CheckInEntity[] | null> {
+): Promise<CheckInEntity[]> {
   try {
     const rows = await db<CheckInEntity[]>`
     SELECT *
@@ -55,7 +55,7 @@ export async function getCheckInsByDateSpan(
     ORDER BY check_in_date
     `;
 
-    return rows.length ? rows : null;
+    return rows;
   } catch (error) {
     throw mapPostgresError(error);
   }
@@ -63,14 +63,14 @@ export async function getCheckInsByDateSpan(
 
 export async function getAllCheckIns(
   userId: number,
-): Promise<CheckInEntity[] | null> {
+): Promise<CheckInEntity[]> {
   try {
     const rows = await db<CheckInEntity[]>`
     SELECT * from daily_check_ins
     WHERE user_id = ${userId}
     `;
 
-    return rows.length ? rows : null;
+    return rows;
   } catch (error) {
     throw mapPostgresError(error);
   }
