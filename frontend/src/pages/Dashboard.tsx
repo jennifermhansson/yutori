@@ -1,7 +1,8 @@
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 import { HealthOverviewContainer } from "../features/daily-check-in/components/HealthOverviewContainer";
 import QuoteContainer from "../features/daily-check-in/components/QuoteContainer";
-import { Loader, Title } from "@mantine/core";
+import { Loader } from "@mantine/core";
+
 import InsightsContainer from "../features/insights/components/InsightsContainer";
 import CheckInPrompt from "../features/wizard/components/CheckInPrompt";
 
@@ -16,13 +17,6 @@ export default function Dashboard() {
     <>
       <CheckInPrompt accessToken={accessToken} />
       <div className="flex flex-col gap-8">
-        <section>
-          <p className="text-sm text-slate-500">Welcome back</p>
-          <Title order={1} className="text-3xl font-bold">
-            My Page
-          </Title>
-        </section>
-
         <section className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
           <div className="flex flex-col gap-6">
             <HealthOverviewContainer accessToken={accessToken} />
