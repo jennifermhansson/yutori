@@ -18,7 +18,7 @@ export function InsightsList({ checkIns }: Props) {
     <section className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
-          <h2 className="text-2xl font-semibold text-[var(--color-text)]">
+          <h2 className="text-2xl font-semibold text-(--color-text)">
             Insights
           </h2>
 
@@ -30,13 +30,13 @@ export function InsightsList({ checkIns }: Props) {
       </div>
 
       <div
-        className="rounded-3xl border p-6 shadow-[var(--shadow-soft)]"
+        className="rounded-3xl border p-6 shadow-(--shadow-soft)"
         style={{
           background: "var(--color-surface)",
           borderColor: "var(--color-base)",
         }}
       >
-        <div className="divide-y divide-[var(--color-base)]">
+        <div className="divide-y divide-base">
           {insights.map((insight) => (
             <InsightCard
               key={insight.id}
