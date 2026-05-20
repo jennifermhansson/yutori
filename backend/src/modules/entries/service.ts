@@ -62,6 +62,21 @@ export async function updateCheckIn(
   return EntryMapper.toDomain(updated);
 }
 
+export async function deleteCheckIn(
+  auth0Sub: string,
+  date: string,
+): Promise<void> {
+  const user = await usersService.getUserByAuth0Sub(auth0Sub);
+
+  const deleted = await repository.deleteCheckInByDate(user.id, date);
+
+  if (!deleted) {
+    throw new NotFoundError({
+      message: "No daily check-in found for today",
+    });
+  }
+}
+
 /**
 |--------------------------------------------------
 | Daily Reports

@@ -98,3 +98,21 @@ export async function updateCheckInByDate(
     throw mapPostgresError(error);
   }
 }
+
+export async function deleteCheckInByDate(
+  userId: number,
+  date: string,
+): Promise<CheckInEntity | null> {
+  try {
+    const rows = await db<CheckInEntity[]>`
+      DELETE FROM daily_check_ins
+      WHERE user_id = ${userId}
+      AND check_in_date = ${date}
+      RETURNING *
+    `;
+
+    return rows[0] ?? null;
+  } catch (error) {
+    throw mapPostgresError(error);
+  }
+}
