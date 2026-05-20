@@ -5,7 +5,10 @@ import type { DailyCheckInData } from "../features/daily-check-in/types/dailyChe
 import DailyCheckInForm from "../features/daily-check-in/components/DailyCheckInForm";
 import { useDailyCheckIn } from "../features/daily-check-in/hooks/useDailyCheckIn";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
-import { SuccessMessage } from "../components/ui/NotificationSystem";
+import {
+  DeleteMessage,
+  SuccessMessage,
+} from "../components/ui/NotificationSystem";
 import { Loader } from "@mantine/core";
 import {
   getTodayDateKey,
@@ -46,7 +49,7 @@ export default function DailyCheckIn() {
       exact: true,
     });
     queryClient.removeQueries({ queryKey: ["burnoutScore"] });
-    SuccessMessage();
+    DeleteMessage();
     navigate("/dashboard");
   }, [deleteCheckInMutation.isSuccess, navigate, queryClient, selectedDate]);
 
