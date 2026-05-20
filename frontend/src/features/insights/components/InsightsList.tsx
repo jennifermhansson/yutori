@@ -10,6 +10,10 @@ type Props = {
 export function InsightsList({ checkIns }: Props) {
   const insights = getInsightsForDateRange(checkIns);
 
+  if (!insights.length) {
+    return null;
+  }
+
   return (
     <section className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
@@ -23,10 +27,6 @@ export function InsightsList({ checkIns }: Props) {
             style={{ color: "var(--color-primary)" }}
           />
         </div>
-
-        <p style={{ color: "var(--color-muted)" }}>
-          Personalized suggestions based on your recent check-ins.
-        </p>
       </div>
 
       <div
