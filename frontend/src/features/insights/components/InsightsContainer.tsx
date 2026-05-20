@@ -16,7 +16,7 @@ export default function InsightsContainer() {
   }
 
   return (
-    <div className="py-10">
+
       <InsightsList
         checkIns={checkIns.map((checkIn) => ({
           ...checkIn,
@@ -26,6 +26,6 @@ export default function InsightsContainer() {
             0,
         }))}
       />
-    </div>
+
   );
 }
