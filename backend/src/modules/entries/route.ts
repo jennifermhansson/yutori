@@ -29,6 +29,14 @@ export default async function dailyCheckInRoutes(
     handler: controller.updateCheckInByDate,
   });
 
+    fastifyServer.route({
+    method: "DELETE",
+    url: "/me/daily-report/:date",
+    preHandler: [requireAuth(fastifyServer)],
+    schema: updateCheckInByDateSchema,
+    handler: controller.deleteCheckInByDate,
+  });
+
   /**
   |--------------------------------------------------
   | Daily Reports
