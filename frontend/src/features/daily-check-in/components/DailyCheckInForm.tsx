@@ -29,6 +29,8 @@ type Props = {
   onDateChange: (date: string) => void;
   onSuccess?: (data: DailyCheckInData) => void;
   onCancel?: () => void;
+  onDelete?: () => void;
+  isDeleting?: boolean;
 };
 
 export default function DailyCheckInForm({
@@ -39,6 +41,8 @@ export default function DailyCheckInForm({
   onDateChange,
   onSuccess,
   onCancel,
+  isDeleting,
+  onDelete,
 }: Props) {
   const [formData, setFormData] = useState<DailyCheckInData>(
     initialData ?? initialDailyCheckInFormData,
@@ -169,6 +173,17 @@ export default function DailyCheckInForm({
         >
           {isSubmitting ? "Saving..." : mode === "edit" ? "Update" : "Save"}
         </button>
+
+        {mode === "edit" && onDelete && (
+          <button
+            type="button"
+            disabled={isDeleting}
+            className="rounded-lg border px-4 py-2 font-semibold disabled:opacity-50"
+            onClick={onDelete}
+          >
+            {isDeleting ? "Deleting..." : "Delete"}
+          </button>
+        )}
 
         {onCancel ? (
           <button

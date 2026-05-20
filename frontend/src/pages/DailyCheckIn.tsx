@@ -11,6 +11,7 @@ import {
   getTodayDateKey,
   normalizeDate,
 } from "../features/daily-check-in/utils/dateFormatter";
+import { useDeleteDailyCheckIn } from "../features/daily-check-in/hooks/useDeleteDailyCheckIn";
 
 export default function DailyCheckIn() {
   const navigate = useNavigate();
@@ -25,6 +26,7 @@ export default function DailyCheckIn() {
     accessToken: accessToken!,
     date: selectedDate,
   });
+  const deleteCheckInMutation = useDeleteDailyCheckIn(accessToken!);
 
   useEffect(() => {
     if (!routeDate) {
@@ -53,6 +55,8 @@ export default function DailyCheckIn() {
       onDateChange={handleDateChange}
       onSuccess={handleSuccess}
       onCancel={goToDashboard}
+      onDelete={() => deleteCheckInMutation.mutate(selectedDate)}
+      isDeleting={deleteCheckInMutation.isPending}
     />
   );
 
