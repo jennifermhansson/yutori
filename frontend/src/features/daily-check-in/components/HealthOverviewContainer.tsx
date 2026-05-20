@@ -1,46 +1,51 @@
 import { useState } from "react";
-import { Box, Center, SegmentedControl, Stack, Title } from "@mantine/core";
-import { TodaySummary } from "./TodaySummary";
+import { Box, Group, SegmentedControl, Stack, Text } from "@mantine/core";
 import { BurnoutTrendView } from "./BurnoutTrendView";
+import { formatTrailingRangeLabel } from "../utils/dateFormatter";
 import type { DateRange } from "../types/burnoutScore";
 
 type Props = {
   accessToken: string;
 };
 
+type TrendRange = Extract<DateRange, "7d" | "30d">;
+
 export function HealthOverviewContainer({ accessToken }: Props) {
-  const [range, setRange] = useState<DateRange>("1d");
+  const [range, setRange] = useState<TrendRange>("7d");
 
   if (!accessToken) return null;
 
+  const days = range === "7d" ? 7 : 30;
+
   return (
     <Box
-      className="rounded-3xl border p-6 shadow-(--shadow-soft)"
+      className="rounded-3xl p-4 shadow-(--shadow-soft)"
       style={{
         background: "var(--color-surface)",
-        borderColor: "var(--color-base)",
       }}
     >
       <Stack gap="md">
-        <Center>
-          <Title order={4}>Health Overview</Title>
-        </Center>
+        <Group justify="space-between" align="center" wrap="nowrap">
+          <Text size="md" fw={500} c="#6e7380">
+            {formatTrailingRangeLabel(days)}
+          </Text>
 
-        <SegmentedControl<DateRange>
-          value={range}
-          onChange={setRange}
-          data={[
-            { label: "Today", value: "1d" },
-            { label: "7d", value: "7d" },
-            { label: "30d", value: "30d" },
-          ]}
-        />
+          <SegmentedControl<TrendRange>
+            size="sm"
+            value={range}
+            onChange={setRange}
+            styles={{
+              control: { minWidth: 64 },
+              label: { textAlign: "center", fontSize: 16 },
+            }}
+            data={[
+              { label: "7d", value: "7d" },
+              { label: "30d", value: "30d" },
+            ]}
+          />
+        </Group>
 
-        {range === "1d" ? (
-          <TodaySummary accessToken={accessToken} />
-        ) : (
-          <BurnoutTrendView accessToken={accessToken} range={range} />
-        )}
+        <BurnoutTrendView accessToken={accessToken} range={range} />
       </Stack>
     </Box>
   );
