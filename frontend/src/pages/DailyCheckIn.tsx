@@ -38,6 +38,18 @@ export default function DailyCheckIn() {
     setSelectedDate(normalized);
   }, [routeDate]);
 
+  useEffect(() => {
+    if (!deleteCheckInMutation.isSuccess) return;
+
+    queryClient.removeQueries({
+      queryKey: ["dailyCheckIn", selectedDate],
+      exact: true,
+    });
+    queryClient.removeQueries({ queryKey: ["burnoutScore"] });
+    SuccessMessage();
+    navigate("/dashboard");
+  }, [deleteCheckInMutation.isSuccess, navigate, queryClient, selectedDate]);
+
   if (!accessToken) {
     return (
       <div className="min-h-screen w-full flex items-center justify-center">

@@ -9,14 +9,12 @@ export async function apiFetch<T>(
 ): Promise<T> {
   const { method = "GET", body, token } = options;
 
-  const headers: HeadersInit = {
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
-  };
-
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method,
-    headers,
+    headers: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+    },
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
   });
 
@@ -24,7 +22,9 @@ export async function apiFetch<T>(
     throw new Error(`API request failed: ${response.status}`);
   }
 
-  return response.json() as Promise<T>;
+  const text = await response.text();
+
+  return text ? (JSON.parse(text) as T) : (undefined as T);
 }
 
 export async function apiFetchExternal<T>(

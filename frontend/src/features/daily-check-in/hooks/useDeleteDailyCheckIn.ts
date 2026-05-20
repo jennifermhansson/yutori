@@ -7,10 +7,20 @@ export function useDeleteDailyCheckIn(accessToken: string) {
   return useMutation({
     mutationFn: (date: string) => deleteCheckInByDate(accessToken, date),
 
-    onSuccess: (_, date) => {
-      queryClient.invalidateQueries({ queryKey: ["dailyCheckIn", date] });
-      queryClient.invalidateQueries({ queryKey: ["dailyCheckIns"] });
-      queryClient.invalidateQueries({ queryKey: ["burnoutScoreData"] });
+    onSuccess: async (_, date) => {
+      queryClient.setQueryData(["dailyCheckIn", date], null);
+
+      await queryClient.invalidateQueries({
+        queryKey: ["dailyCheckIn", date],
+      });
+
+      await queryClient.invalidateQueries({
+        queryKey: ["dailyCheckIns"],
+      });
+
+      await queryClient.invalidateQueries({
+        queryKey: ["burnoutScore"],
+      });
     },
   });
 }
