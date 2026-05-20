@@ -1,6 +1,6 @@
 import type { InsightDefinition } from "../types/insights";
 import {
-  hasHighBurnoutRisk,
+  hasBurnoutRisk,
   hasLowFocusTrend,
   hasLowRecoveryTrend,
   hasLowSleepTrend,
@@ -14,12 +14,12 @@ export const INSIGHT_DEFINITIONS: InsightDefinition[] = [
     id: "slow-down-today",
     title: "Slow Down Today",
     description:
-      "Your burnout score has been trending low. Try reducing your workload today.",
+      "Your burnout score has been trending high. Try reducing your workload today.",
     icon: "heart",
     category: "stress",
     tags: ["BURNOUT", "REST"],
     priority: 10,
-    condition: hasHighBurnoutRisk,
+    condition: hasBurnoutRisk,
   },
   {
     id: "five-minute-breathing",

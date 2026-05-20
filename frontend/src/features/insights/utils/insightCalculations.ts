@@ -22,15 +22,12 @@ function hasEnoughData(checkIns: DailyCheckInInsightData[]): boolean {
   return checkIns.length >= MIN_DAYS_FOR_INSIGHTS;
 }
 
-// OBS denna måste skrivas om när algoritmen är klar!
-export function hasHighBurnoutRisk(
-  checkIns: DailyCheckInInsightData[],
-): boolean {
+export function hasBurnoutRisk(checkIns: DailyCheckInInsightData[]): boolean {
   if (!hasEnoughData(checkIns)) return false;
 
   const averageScore = average(checkIns.map((item) => item.burnoutScore));
 
-  return averageScore !== null && averageScore < 60;
+  return averageScore !== null && averageScore >= 35;
 }
 
 export function hasLowSleepTrend(checkIns: DailyCheckInInsightData[]): boolean {
