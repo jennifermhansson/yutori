@@ -10,6 +10,16 @@ export function SuccessMessage() {
   });
 }
 
+export function DeleteMessage() {
+  return notifications.show({
+    title: "Deleted!",
+    message: "Your daily check-in was succesfully deleted👍",
+    autoClose: 3000,
+    position: "top-center",
+    color: "var(--color-focus)",
+  });
+}
+
 export function ErrorMessage() {
   return notifications.show({
     title: "Error❌",
