@@ -1,21 +1,27 @@
-import { ActionIcon, Menu, useComputedColorScheme, useMantineColorScheme } from '@mantine/core';
-import { Icons } from './iconsLibrary';
+import {
+  ActionIcon,
+  Menu,
+  useComputedColorScheme,
+  useMantineColorScheme,
+} from "@mantine/core";
+import { Icons } from "./iconsLibrary";
 
 function DarkMode() {
   const { LightMode, DarkMode: DarkModeIcon } = Icons;
   const { setColorScheme } = useMantineColorScheme({ keepTransitions: true });
-  const computedColorScheme = useComputedColorScheme('light', {
+  const computedColorScheme = useComputedColorScheme("light", {
     getInitialValueInEffect: true,
   });
 
-  const dark = computedColorScheme === 'dark';
+  const dark = computedColorScheme === "dark";
 
   return (
     <Menu position="bottom-end" shadow="md" withinPortal>
       <Menu.Target>
         <ActionIcon
+          data-cy="dark-mode-toggle"
           variant="outline"
-          color={dark ? 'yellow' : 'blue'}
+          color={dark ? "yellow" : "blue"}
           title="Change color scheme"
           aria-label="Change color scheme"
         >
@@ -29,9 +35,9 @@ function DarkMode() {
 
       <Menu.Dropdown>
         <Menu.Label>Theme</Menu.Label>
-        <Menu.Item onClick={() => setColorScheme('light')}>Light</Menu.Item>
-        <Menu.Item onClick={() => setColorScheme('dark')}>Dark</Menu.Item>
-        <Menu.Item onClick={() => setColorScheme('auto')}>Auto</Menu.Item>
+        <Menu.Item onClick={() => setColorScheme("light")}>Light</Menu.Item>
+        <Menu.Item onClick={() => setColorScheme("dark")}>Dark</Menu.Item>
+        <Menu.Item onClick={() => setColorScheme("auto")}>Auto</Menu.Item>
       </Menu.Dropdown>
     </Menu>
   );

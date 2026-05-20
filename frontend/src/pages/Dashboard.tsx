@@ -18,7 +18,7 @@ export default function Dashboard() {
       <CheckInPrompt accessToken={accessToken} />
 
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
-        <div className="flex flex-col gap-10 py-6">
+        <div className="flex flex-col gap-10 py-6" data-cy="dashboard-section">
           <HealthOverviewContainer accessToken={accessToken} />
           <InsightsContainer />
         </div>
