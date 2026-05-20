@@ -9,6 +9,7 @@ import { fastifyErrorHandler } from "./errors/fastifyErrorHandler";
 import { InternalError } from "./errors/errors";
 import { assertNonEmptyString } from "./utils/typeGuards";
 import authDecorators from "./auth/authDecorators";
+import fastifyRateLimit from "@fastify/rate-limit";
 
 const fastifyServer: FastifyInstance = fastify({ logger: true });
 
@@ -57,6 +58,11 @@ async function registerPlugins(clientOrigin: string) {
   });
 
   await fastifyServer.register(fastifyHelmet);
+
+  await fastifyServer.register(fastifyRateLimit, {
+    max: 100,
+    timeWindow: "1 minute",
+  });
 }
 
 async function checkDatabase() {
