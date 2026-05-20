@@ -1,4 +1,5 @@
 import { Button, Center, Loader, Stack, Text } from "@mantine/core";
+import { useMemo } from "react";
 import { useBurnoutScoreData } from "../hooks/useBurnoutScoreData";
 import { BurnoutRadarGraph } from "./BurnoutScoreGraph";
 import { rangeLabels, type DateRange } from "../types/burnoutScore";
@@ -11,14 +12,15 @@ type Props = {
 
 export function BurnoutTrendView({ accessToken, range }: Props) {
   const navigate = useNavigate();
-  const { chartData, isLoading, error } = useBurnoutScoreData(
-    range,
-    accessToken,
-  );
+  const { chartData, isLoading, error } = useBurnoutScoreData(accessToken);
 
   const displayRange = rangeLabels[range];
 
-  if (isLoading) {
+  const visibleChartData = useMemo(() => {
+    return range === "7d" ? chartData.slice(-7) : chartData;
+  }, [chartData, range]);
+
+  if (isLoading && visibleChartData.length === 0) {
     return (
       <Stack w="100%" align="center" justify="center" h="350px">
         <Loader />
@@ -30,7 +32,7 @@ export function BurnoutTrendView({ accessToken, range }: Props) {
     return <Text c="red">Failed to load burnout trend</Text>;
   }
 
-  if (chartData.length === 0) {
+  if (visibleChartData.length === 0) {
     return (
       <Stack gap="sm">
         <Center>
@@ -44,5 +46,5 @@ export function BurnoutTrendView({ accessToken, range }: Props) {
     );
   }
 
-  return <BurnoutRadarGraph data={chartData} />;
+  return <BurnoutRadarGraph data={visibleChartData} />;
 }
