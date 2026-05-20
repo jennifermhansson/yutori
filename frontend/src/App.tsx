@@ -25,6 +25,7 @@ function App() {
       </div>
     );
   }
+
   return (
     <Router>
       <AuthSync />
@@ -33,7 +34,6 @@ function App() {
         withBorder={false}
         header={{ height: 100, collapsed: !pinned, offset: true }}
         footer={{ height: 75, offset: true }}
-        padding="xl"
       >
         <AppShell.Header
           className="border-b shadow-(--shadow-soft)"
