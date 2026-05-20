@@ -1,37 +1,46 @@
 import { Loader, Stack, Text } from "@mantine/core";
-import { useBurnoutScoreData } from "../hooks/useBurnoutScoreData";
+import dayjs from "dayjs";
+import { useAllBurnoutScores } from "../hooks/useAllBurnoutScores";
 import { BurnoutRadarGraph } from "./BurnoutScoreGraph";
-import {
-  type BurnoutScorePoint,
-  type DateRange,
-} from "../types/burnoutScore";
-import { subtractDays, toApiDate } from "../utils/dateFormatter";
+import { type BurnoutScorePoint, type DateRange } from "../types/burnoutScore";
+import { API_DATE_FORMAT, toApiDate } from "../utils/dateFormatter";
 
 type Props = {
   accessToken: string;
   range: Extract<DateRange, "7d" | "30d">;
+  onVisibleRangeChange?: (startDate: string, endDate: string) => void;
 };
 
-function padToLastNDays(
+function buildFullHistory(
   entries: BurnoutScorePoint[],
-  n: number,
+  fallbackDays: number,
 ): BurnoutScorePoint[] {
-  const today = new Date();
+  const todayKey = toApiDate(new Date());
   const byDate = new Map(
     entries.map((e) => [toApiDate(e.date), e.burnoutScore]),
   );
 
-  return Array.from({ length: n }, (_, i) => {
-    const date = subtractDays(today, n - 1 - i);
+  const sortedKeys = entries.map((e) => toApiDate(e.date)).sort();
+  const firstKey = sortedKeys[0];
+
+  const startDate = firstKey
+    ? dayjs(firstKey)
+    : dayjs(todayKey).subtract(fallbackDays - 1, "day");
+  const endDate = dayjs(todayKey);
+
+  const totalDays = endDate.diff(startDate, "day") + 1;
+  return Array.from({ length: totalDays }, (_, i) => {
+    const date = startDate.add(i, "day").format(API_DATE_FORMAT);
     return { date, burnoutScore: byDate.get(date) ?? 0 };
   });
 }
 
-export function BurnoutTrendView({ accessToken, range }: Props) {
-  const { chartData, isLoading, error } = useBurnoutScoreData(
-    range,
-    accessToken,
-  );
+export function BurnoutTrendView({
+  accessToken,
+  range,
+  onVisibleRangeChange,
+}: Props) {
+  const { chartData, isLoading, error } = useAllBurnoutScores(accessToken);
 
   if (isLoading) {
     return (
@@ -45,7 +54,14 @@ export function BurnoutTrendView({ accessToken, range }: Props) {
     return <Text c="red">Failed to load burnout trend</Text>;
   }
 
-  const days = range === "7d" ? 7 : 30;
+  const barsPerView = range === "7d" ? 7 : 30;
+  const data = buildFullHistory(chartData, barsPerView);
 
-  return <BurnoutRadarGraph data={padToLastNDays(chartData, days)} />;
+  return (
+    <BurnoutRadarGraph
+      data={data}
+      barsPerView={barsPerView}
+      onVisibleRangeChange={onVisibleRangeChange}
+    />
+  );
 }

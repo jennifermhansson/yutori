@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import dayjs from "dayjs";
 import { Box, Group, SegmentedControl, Stack, Text } from "@mantine/core";
 import { BurnoutTrendView } from "./BurnoutTrendView";
-import { formatTrailingRangeLabel } from "../utils/dateFormatter";
 import type { DateRange } from "../types/burnoutScore";
 
 type Props = {
@@ -10,16 +10,39 @@ type Props = {
 
 type TrendRange = Extract<DateRange, "7d" | "30d">;
 
+function formatVisibleRangeLabel(startDate: string, endDate: string): string {
+  const start = dayjs(startDate);
+  const end = dayjs(endDate);
+
+  if (start.year() === end.year()) {
+    return `${start.format("MMM D")} – ${end.format("MMM D, YYYY")}`;
+  }
+  return `${start.format("MMM D, YYYY")} – ${end.format("MMM D, YYYY")}`;
+}
+
 export function HealthOverviewContainer({ accessToken }: Props) {
   const [range, setRange] = useState<TrendRange>("7d");
+  const [visibleRange, setVisibleRange] = useState<{
+    start: string;
+    end: string;
+  } | null>(null);
+
+  const handleVisibleRangeChange = useCallback(
+    (start: string, end: string) => {
+      setVisibleRange({ start, end });
+    },
+    [],
+  );
 
   if (!accessToken) return null;
 
-  const days = range === "7d" ? 7 : 30;
+  const rangeLabel = visibleRange
+    ? formatVisibleRangeLabel(visibleRange.start, visibleRange.end)
+    : "";
 
   return (
     <Box
-      className="rounded-3xl p-4 shadow-(--shadow-soft)"
+      className="health-overview-container rounded-3xl p-4 shadow-(--shadow-soft)"
       style={{
         background: "var(--color-surface)",
       }}
@@ -27,7 +50,7 @@ export function HealthOverviewContainer({ accessToken }: Props) {
       <Stack gap="md">
         <Group justify="space-between" align="center" wrap="nowrap">
           <Text size="md" fw={500} c="#6e7380">
-            {formatTrailingRangeLabel(days)}
+            {rangeLabel}
           </Text>
 
           <SegmentedControl<TrendRange>
@@ -45,7 +68,11 @@ export function HealthOverviewContainer({ accessToken }: Props) {
           />
         </Group>
 
-        <BurnoutTrendView accessToken={accessToken} range={range} />
+        <BurnoutTrendView
+          accessToken={accessToken}
+          range={range}
+          onVisibleRangeChange={handleVisibleRangeChange}
+        />
       </Stack>
     </Box>
   );
