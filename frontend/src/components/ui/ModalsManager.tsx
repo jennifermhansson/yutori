@@ -32,8 +32,8 @@ export default function DeleteModal({ disabled, onConfirm, onCancel }: Props) {
         root: {
           backgroundColor: "var(--color-focus)",
           color: "var(--color-inverted)",
-          paddingInline: 16,
-          paddingBlock: 8,
+          paddingInline: 10,
+          height: 42,
         },
       }}
       disabled={disabled}
