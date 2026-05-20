@@ -79,3 +79,16 @@ export async function updateCheckInByDate(
   );
   return response.data;
 }
+
+export async function deleteCheckInByDate(
+  token: string,
+  date: string,
+): Promise<void> {
+  await apiFetch<ApiSuccess<DailyCheckInData>>(
+    `/me/daily-report/${encodeURIComponent(date)}`,
+    {
+      method: "DELETE",
+      token,
+    },
+  );
+}
