@@ -2,30 +2,45 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getBurnoutScore } from "../../../api/burnoutScore";
 import {
-  calculateBurnoutScore,
+  calculateScoreFromEntry,
   getDateRange,
 } from "../utils/burnoutScoreCalculator";
-import type { DateRange } from "../types/burnoutScore";
+import type { DailyCheckInData } from "../types/dailyCheckIn";
 
-export function useBurnoutScoreData(range: DateRange, accessToken: string) {
-  const dateRange = useMemo(() => getDateRange(range), [range]);
+type DailyCheckInWithScore = DailyCheckInData & {
+  burnoutScore: number;
+};
+
+export function useBurnoutScoreData(accessToken: string) {
+  const dateRange = useMemo(() => getDateRange("30d"), []);
 
   const { data, isLoading, error } = useQuery({
-    queryKey: ["burnoutScore", range, dateRange.from, dateRange.to],
+    queryKey: ["burnoutScore", "30d", dateRange.from, dateRange.to],
     queryFn: () => getBurnoutScore(dateRange.from, dateRange.to, accessToken),
     enabled: !!accessToken,
     staleTime: 5 * 60 * 1000, // Data fresh for 5 minutes
     gcTime: 10 * 60 * 1000, // Keep in cache for 10 minutes
     refetchOnWindowFocus: false, // Don't refetch when switching tabs
+    placeholderData: (previousData) => previousData,
   });
 
-  const chartData = useMemo(() => {
-    return calculateBurnoutScore(data ?? null);
+  const checkIns = useMemo<DailyCheckInWithScore[]>(() => {
+    return (data ?? []).map((checkIn) => ({
+      ...checkIn,
+      burnoutScore: calculateScoreFromEntry(checkIn),
+    }));
   }, [data]);
+
+  const chartData = useMemo(() => {
+    return checkIns.map((checkIn) => ({
+      date: checkIn.checkInDate,
+      burnoutScore: checkIn.burnoutScore,
+    }));
+  }, [checkIns]);
 
   return {
     chartData,
-    checkIns: data ?? [],
+    checkIns,
     isLoading,
     isError: Boolean(error),
     error,

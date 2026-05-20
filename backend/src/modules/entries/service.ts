@@ -68,16 +68,10 @@ export async function updateCheckIn(
 |--------------------------------------------------
 */
 
-export async function getAllReports(
-  auth0Sub: string,
-): Promise<DailyReport[] | null> {
+export async function getAllReports(auth0Sub: string): Promise<DailyReport[]> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
   const checkInEntities = await repository.getAllCheckIns(user.id);
-
-  if (!checkInEntities) {
-    throw new NotFoundError({ message: "No check-ins found" });
-  }
 
   const checkIns = checkInEntities.map(
     (row): CheckIn => EntryMapper.toDomain(row),
@@ -116,7 +110,7 @@ export async function getReportsByDateSpan(
   auth0Sub: string,
   from: string,
   to: string,
-) {
+): Promise<DailyReport[]> {
   const user = await usersService.getUserByAuth0Sub(auth0Sub);
 
   const checkInEntities = await repository.getCheckInsByDateSpan(
@@ -124,10 +118,6 @@ export async function getReportsByDateSpan(
     from,
     to,
   );
-
-  if (!checkInEntities) {
-    throw new NotFoundError({ message: "No check-ins found in date span" });
-  }
 
   const checkIns = checkInEntities.map(EntryMapper.toDomain);
   return checkIns.map(EntryMapper.toDailyReport);
