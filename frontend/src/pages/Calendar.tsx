@@ -26,9 +26,9 @@ const CalendarPage = () => {
   }
   return (
     <div>
-      <div className="mx-auto mb-6 max-w-[560px] px-1">
+      <div className="mx-auto mb-6 max-w-140 px-1">
         <div
-          className="flex flex-col gap-5 rounded-4xl border shadow-[var(--shadow-soft)] bg-[var(--color-surface)] p-7"
+          className="flex flex-col gap-5 rounded-4xl border shadow-(--shadow-soft) bg-surface p-7"
           style={{
             background: "var(--color-surface)",
             borderColor: "var(--color-base)",
@@ -47,7 +47,7 @@ const CalendarPage = () => {
             />
           </div>
 
-          <p className="text-md text-center leading-7 text-[var(--color-muted)]">
+          <p className="text-md text-center leading-7 text-muted">
             Explore your past check-ins and notice moments of balance along the
             way.
           </p>
