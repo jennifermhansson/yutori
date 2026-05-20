@@ -25,6 +25,7 @@
     "@mantine/spotlight": "^9.1.0",
     "@mantine/tiptap": "^9.1.0",
     "@tailwindcss/vite": "^4.2.2",
+    "@tanstack/react-query": "^5.100.5",
     "@tiptap/extension-link": "^3.22.4",
     "@tiptap/pm": "^3.22.4",
     "@tiptap/react": "^3.22.4",
@@ -32,7 +33,6 @@
     "dayjs": "^1.11.20",
     "embla-carousel": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
-    "@tanstack/react-query": "^5.100.5",
     "lucide-react": "^1.8.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
@@ -59,6 +59,7 @@
     "postcss-simple-vars": "^7.0.1",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.57.0",
-    "vite": "^8.0.1"
+    "vite": "^8.0.1",
+    "vite-plugin-svgr": "^5.2.0"
   }
 }

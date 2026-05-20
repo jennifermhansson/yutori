@@ -18,7 +18,7 @@ export default function MonthlyCalendar({
   const checkInDateSet = new Set(checkInDates);
 
   return (
-    <div className="mx-auto w-full max-w-[360px] px-3 sm:px-4">
+    <div className="flex mx-auto justify-center w-full max-w-90 px-3 sm:px-4">
       <DatePicker
         size="lg"
         value={value}
