@@ -16,7 +16,7 @@ export default function InsightsContainer() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-screen-2xl py-10">
+    <div className="py-10">
       <InsightsList
         checkIns={checkIns.map((checkIn) => ({
           ...checkIn,
