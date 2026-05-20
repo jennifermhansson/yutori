@@ -175,6 +175,17 @@ export default function DailyCheckInForm({
           {isSubmitting ? "Saving..." : mode === "edit" ? "Update" : "Save"}
         </button>
 
+        {mode === "edit" && onDelete && (
+          <button
+            type="button"
+            disabled={isDeleting}
+            className="rounded-lg border px-4 py-2 font-semibold disabled:opacity-50"
+            onClick={onDelete}
+          >
+            {isDeleting ? "Deleting..." : "Delete"}
+          </button>
+        )}
+
         {onCancel ? (
           <button
             type="button"
