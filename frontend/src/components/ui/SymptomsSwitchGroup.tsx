@@ -1,0 +1,49 @@
+import { Switch, Stack, Title, SimpleGrid, Text } from "@mantine/core";
+import type {
+  DailyCheckInBooleanField,
+  DailyCheckInData,
+} from "../../features/daily-check-in/types/dailyCheckIn";
+
+type Field = {
+  name: DailyCheckInBooleanField;
+  label: string;
+};
+
+type Props = {
+  title?: string;
+  fields: Field[];
+  formData: DailyCheckInData;
+  onChange: (field: DailyCheckInBooleanField, value: boolean) => void;
+};
+
+export function SymptomsSwitchGroup({ title, fields, formData, onChange }: Props) {
+  return (
+    <Stack
+      gap="sm"
+      align="center"
+      className="w-full rounded-2xl border border-line bg-white p-6 shadow-sm shadow-black/5"
+    >
+      {title && <Title order={5}>{title}</Title>}
+
+      <SimpleGrid cols={{ base: 2, sm: 3, md: 4 }} spacing="md">
+        {fields.map((field) => (
+          <Stack key={field.name} align="center" gap={4}>
+            <Text size="sm" ta="center">
+              {field.label}
+            </Text>
+
+            <Switch
+              checked={formData[field.name] === true}
+              onChange={(event) =>
+                onChange(field.name, event.currentTarget.checked)
+              }
+              size="md"
+              radius="xl"
+              color="indigo"
+            />
+          </Stack>
+        ))}
+      </SimpleGrid>
+    </Stack>
+  );
+}
