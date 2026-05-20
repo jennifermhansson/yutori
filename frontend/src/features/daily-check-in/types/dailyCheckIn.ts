@@ -51,4 +51,4 @@ export type DailyCheckInPayload = {
   sleepRating: number;
 } & Partial<Record<DailyCheckInBooleanField, boolean>>;
 
-export type DailyCheckInViewMode = "view" | "create" | "edit";
+export type DailyCheckInViewMode = "view" | "create" | "edit" | "wizard";
