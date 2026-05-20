@@ -17,7 +17,6 @@ import {
   Sprout,
   Sparkles,
   Bird,
-  Moon,
   Leaf,
   Rose,
   Moon,
