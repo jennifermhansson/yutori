@@ -3,6 +3,7 @@ import { Box, Center, SegmentedControl, Stack, Title } from "@mantine/core";
 import { TodaySummary } from "./TodaySummary";
 import { BurnoutTrendView } from "./BurnoutTrendView";
 import type { DateRange } from "../types/burnoutScore";
+import { usePrefetchBurnoutData } from "../hooks/usePrefetchBurnoutData";
 
 type Props = {
   accessToken: string;
@@ -10,6 +11,8 @@ type Props = {
 
 export function HealthOverviewContainer({ accessToken }: Props) {
   const [range, setRange] = useState<DateRange>("1d");
+
+  usePrefetchBurnoutData(accessToken);
 
   if (!accessToken) return null;
 
