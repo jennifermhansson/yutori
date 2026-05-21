@@ -1,0 +1,104 @@
+[
+  {
+    "id": 1,
+    "text": "Smile, breathe and go slowly.",
+    "author": "Thich Nhat Hanh"
+  },
+  { "id": 2, "text": "Peace begins with a smile.", "author": "Mother Teresa" },
+  { "id": 3, "text": "Nature does not hurry.", "author": "Laozi" },
+  {
+    "id": 4,
+    "text": "Dwell on the beauty of life.",
+    "author": "Marcus Aurelius"
+  },
+  { "id": 5, "text": "Be still and know yourself.", "author": "Rumi" },
+  {
+    "id": 6,
+    "text": "Turn your wounds into wisdom.",
+    "author": "Oprah Winfrey"
+  },
+  {
+    "id": 7,
+    "text": "Nothing can bring you peace.",
+    "author": "Ralph Waldo Emerson"
+  },
+  {
+    "id": 8,
+    "text": "The quieter you become, the wiser.",
+    "author": "Ram Dass"
+  },
+  { "id": 9, "text": "Rest and be thankful.", "author": "William Wordsworth" },
+  { "id": 10, "text": "Let go, or be dragged.", "author": "Zen proverb" },
+  {
+    "id": 11,
+    "text": "Almost everything will work again.",
+    "author": "Anne Lamott"
+  },
+  { "id": 12, "text": "Act without expectation.", "author": "Laozi" },
+  { "id": 13, "text": "This too shall pass.", "author": "Persian proverb" },
+  { "id": 14, "text": "Wherever you are, be there.", "author": "Jim Rohn" },
+  { "id": 15, "text": "Do less, better.", "author": "Marcus Aurelius" },
+  { "id": 16, "text": "Enough is a feast.", "author": "Buddhist proverb" },
+  { "id": 17, "text": "Breathe. You are alive.", "author": "Thich Nhat Hanh" },
+  {
+    "id": 18,
+    "text": "Balance is not something found.",
+    "author": "Jana Kingsford"
+  },
+  { "id": 19, "text": "Be gentle with yourself.", "author": "Max Ehrmann" },
+  { "id": 20, "text": "Stillness speaks.", "author": "Eckhart Tolle" },
+  {
+    "id": 21,
+    "text": "Calm mind brings inner strength.",
+    "author": "Dalai Lama"
+  },
+  {
+    "id": 22,
+    "text": "Simplicity is the ultimate sophistication.",
+    "author": "Leonardo da Vinci"
+  },
+  { "id": 23, "text": "Slow down and enjoy life.", "author": "Eddie Cantor" },
+  { "id": 24, "text": "Take rest; a field recovers.", "author": "Ovid" },
+  {
+    "id": 25,
+    "text": "Quiet the mind, soul speaks.",
+    "author": "Ma Jaya Sati Bhagavati"
+  },
+  {
+    "id": 26,
+    "text": "Happiness depends upon ourselves.",
+    "author": "Aristotle"
+  },
+  { "id": 27, "text": "Be where your feet are.", "author": "Unknown" },
+  {
+    "id": 28,
+    "text": "Silence is sometimes the answer.",
+    "author": "Dalai Lama"
+  },
+  { "id": 29, "text": "Joy is found in simplicity.", "author": "Unknown" },
+  { "id": 30, "text": "Healing takes time and kindness.", "author": "Unknown" },
+  { "id": 31, "text": "Protect your peace.", "author": "Unknown" },
+  { "id": 32, "text": "Pause. Reset. Continue gently.", "author": "Unknown" },
+  { "id": 33, "text": "Your pace is enough.", "author": "Unknown" },
+  { "id": 34, "text": "Choose rest without guilt.", "author": "Unknown" },
+  { "id": 35, "text": "Inner peace creates outer calm.", "author": "Unknown" },
+  { "id": 36, "text": "Small steps still move forward.", "author": "Unknown" },
+  { "id": 37, "text": "Softness is also strength.", "author": "Unknown" },
+  { "id": 38, "text": "A calm heart sees clearly.", "author": "Unknown" },
+  { "id": 39, "text": "Wellness begins with one breath.", "author": "Unknown" },
+  { "id": 40, "text": "Rest is productive too.", "author": "Unknown" },
+  { "id": 41, "text": "Presence over perfection.", "author": "Unknown" },
+  { "id": 42, "text": "Kindness starts within yourself.", "author": "Unknown" },
+  { "id": 43, "text": "Slow mornings heal busy minds.", "author": "Unknown" },
+  { "id": 44, "text": "Create space for yourself.", "author": "Unknown" },
+  { "id": 45, "text": "Balance grows from small habits.", "author": "Unknown" },
+  { "id": 46, "text": "Breathe deeper, worry less.", "author": "Unknown" },
+  {
+    "id": 47,
+    "text": "Gentle days are still meaningful.",
+    "author": "Unknown"
+  },
+  { "id": 48, "text": "You deserve quiet moments.", "author": "Unknown" },
+  { "id": 49, "text": "Take life one breath slower.", "author": "Unknown" },
+  { "id": 50, "text": "Peace grows in still moments.", "author": "Unknown" }
+]
