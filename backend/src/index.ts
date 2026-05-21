@@ -10,6 +10,7 @@ import { InternalError } from "./errors/errors";
 import { assertNonEmptyString } from "./utils/typeGuards";
 import authDecorators from "./auth/authDecorators";
 import fastifyRateLimit from "@fastify/rate-limit";
+import metricsPlugin from "./plugins/metrics";
 
 const fastifyServer: FastifyInstance = fastify({ logger: true });
 
@@ -57,6 +58,7 @@ async function registerPlugins(clientOrigin: string) {
     allowedHeaders: ["Authorization", "Content-Type"],
   });
 
+  await fastifyServer.register(metricsPlugin);
   await fastifyServer.register(fastifyHelmet);
 
   await fastifyServer.register(fastifyRateLimit, {
