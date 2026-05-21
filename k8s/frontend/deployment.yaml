@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${STACK_NAME}-frontend
+spec:
+  replicas: ${REPLICAS}
+  selector:
+    matchLabels:
+      app: ${STACK_NAME}-frontend
+  template:
+    metadata:
+      labels:
+        app: ${STACK_NAME}-frontend
+    spec:
+      imagePullSecrets:
+        - name: grupp14-registry
+      containers:
+        - name: frontend
+          image: ${IMAGE}
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 10
