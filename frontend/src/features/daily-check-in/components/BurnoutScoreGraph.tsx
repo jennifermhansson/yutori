@@ -1,15 +1,13 @@
 import { useState } from "react";
-import { Paper, Group, Text, Stack, Box } from "@mantine/core";
 import {
   Bar,
   BarChart,
   CartesianGrid,
   ResponsiveContainer,
-  Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
-import { toChartDate, toDisplayDate } from "../utils/dateFormatter";
+import { toChartDate } from "../utils/dateFormatter";
 import type { BurnoutScorePoint } from "../types/burnoutScore";
 
 const CHART_MARGIN_TOP = 8;
@@ -18,54 +16,6 @@ const X_AXIS_RESERVED = 24;
 type Props = {
   data: BurnoutScorePoint[];
 };
-
-type ChartTooltipPayloadItem = {
-  name?: string;
-  dataKey?: string;
-  value?: number | string;
-  color?: string;
-};
-
-type ChartTooltipProps = {
-  label?: string | number;
-  payload?: readonly ChartTooltipPayloadItem[];
-};
-
-function ChartTooltip({ label, payload }: ChartTooltipProps) {
-  if (!payload?.length || !label) return null;
-
-  return (
-    <Paper withBorder shadow="md" radius="md" p="md" bg="white">
-      <Stack gap="xs">
-        <Text fw={700}>{toDisplayDate(label as string)}</Text>
-
-        {payload.slice(0, 1).map((item) => (
-          <Group
-            key={item.dataKey ?? item.name}
-            justify="space-between"
-            gap="xl"
-          >
-            <Group gap="sm">
-              <Box
-                w={10}
-                h={10}
-                style={{
-                  borderRadius: "50%",
-                  backgroundColor: item.color ?? "#e7c58b",
-                }}
-              />
-              <Text size="sm">Score</Text>
-            </Group>
-
-            <Text size="sm" fw={600}>
-              {item.value}
-            </Text>
-          </Group>
-        ))}
-      </Stack>
-    </Paper>
-  );
-}
 
 const SPARSE_TICK_COUNT = 6;
 
@@ -132,17 +82,6 @@ export function BurnoutRadarGraph({ data }: Props) {
               position: "insideLeft",
               style: { fontSize: 12, fill: "#4f4f4f", textAnchor: "middle" },
             }}
-          />
-          <Tooltip
-            cursor={{ fill: "rgba(0,0,0,0.04)" }}
-            content={({ label, payload }) => (
-              <ChartTooltip
-                label={label as string | number | undefined}
-                payload={
-                  payload as readonly ChartTooltipPayloadItem[] | undefined
-                }
-              />
-            )}
           />
           <Bar
             dataKey="burnoutScore"
