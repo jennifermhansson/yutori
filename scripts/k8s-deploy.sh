@@ -13,7 +13,7 @@ kubectl create secret docker-registry grupp14-registry \
     --docker-password=$CI_DEPLOY_PASSWORD \
     --dry-run=client -o yaml | kubectl apply -f -
 
-if [ "$CI_COMMIT_REF_NAME = $CI_DEFAULT_BRANCH" ]; then
+if [ "$CI_COMMIT_REF_NAME" = "$CI_DEFAULT_BRANCH" ]; then
     export STACK_NAME="${CI_PROJECT_NAME}-main"
 else 
     export STACK_NAME="${CI_PROJECT_NAME}-${CI_COMMIT_REF_SLUG}"
