@@ -15,7 +15,7 @@ function Header({ user }: Props) {
         <div className="flex items-center gap-4">
           <Icons.Bird className="h-7 w-auto text-(--color-focus)" />
 
-          <YutoriLogo className="h-10 w-auto" />
+          <YutoriLogo className="h-10 w-auto"  />
         </div>
 
         <div className="flex items-center gap-4">

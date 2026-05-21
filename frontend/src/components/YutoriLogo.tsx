@@ -11,6 +11,7 @@ function YutoriLogo({ className = "" }: Props) {
       style={{
         fill: "currentColor",
       }}
+      data-cy="yutori-logo"
     />
   );
 }
