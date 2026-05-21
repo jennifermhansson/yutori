@@ -111,7 +111,9 @@ export default function DailyCheckInWizard({
 
           {currentStep === 2 && (
             <div>
-              <h2 className="mb-6 text-lg font-bold">Any physical symptoms?</h2>
+              <h2 className="mb-6 text-lg font-bold" data-cy="symptoms-title">
+                Any physical symptoms?
+              </h2>
               <div className="flex justify-center m-10">
                 <Icons.Leaf size={150} color="grey" />
               </div>
@@ -124,7 +126,7 @@ export default function DailyCheckInWizard({
 
           {currentStep === 3 && (
             <div>
-              <h2 className="mb-6 text-lg font-bold">
+              <h2 className="mb-6 text-lg font-bold" data-cy="mood-title">
                 How is your mood today?
               </h2>
               <div className="flex justify-center m-10">
@@ -144,6 +146,7 @@ export default function DailyCheckInWizard({
               type="button"
               onClick={onEscape}
               className=" cursor-pointer "
+              data-cy="wizard-advanced-form-button"
             >
               Advanced form
             </button>
@@ -154,6 +157,7 @@ export default function DailyCheckInWizard({
                 type="button"
                 onClick={onCancel}
                 className="bg-muted text-inverted rounded-lg px-4 py-2 text-sm cursor-pointer"
+                data-cy="wizard-cancel-button"
               >
                 Cancel
               </button>
@@ -162,6 +166,7 @@ export default function DailyCheckInWizard({
                 type="button"
                 onClick={() => setCurrentStep((prev) => (prev - 1) as 1 | 2)}
                 className="bg-muted text-inverted rounded-lg px-4 py-2 text-sm cursor-pointer "
+                data-cy="wizard-back-button"
               >
                 Back
               </button>
@@ -173,6 +178,7 @@ export default function DailyCheckInWizard({
                 disabled={isSubmitting}
                 className="rounded-lg bg-primary px-4 py-2 text-sm text-inverted cursor-pointer"
                 onClick={handleFinish}
+                data-cy="wizard-finish-button"
               >
                 {isSubmitting ? "Saving..." : "Finish"}
               </button>
@@ -181,6 +187,7 @@ export default function DailyCheckInWizard({
                 type="button"
                 className="rounded-lg bg-primary px-4 py-2 text-sm text-inverted cursor-pointer"
                 onClick={() => setCurrentStep((prev) => (prev + 1) as 2 | 3)}
+                data-cy="wizard-next-button"
               >
                 Next
               </button>
