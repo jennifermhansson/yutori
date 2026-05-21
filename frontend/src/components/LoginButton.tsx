@@ -6,8 +6,9 @@ const LoginButton = () => {
     <button
       onClick={() => loginWithRedirect()}
       className="bg-primary m-5 p-5 rounded-2xl text-inverted"
+      data-cy="login-button"
     >
-      Logga in
+      Login
     </button>
   );
 };
