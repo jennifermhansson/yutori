@@ -42,5 +42,4 @@ describe("calculateBurnoutScore", () => {
     ]);
   });
 
-  it("Checks")
 });
