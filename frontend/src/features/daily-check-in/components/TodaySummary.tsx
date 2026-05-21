@@ -38,7 +38,7 @@ export function TodaySummary({ accessToken }: Props) {
         <Center>
           <Text c="dimmed">No entry created for today.</Text>
         </Center>
-        <Button onClick={() => navigate("/daily-check-in")}>
+        <Button onClick={() => navigate("/daily-check-in")} data-cy="create-entry-button">
           Create Today's Entry
         </Button>
       </Stack>
