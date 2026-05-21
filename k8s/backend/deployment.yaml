@@ -7,28 +7,39 @@ spec:
   selector:
     matchLabels:
       app: ${STACK_NAME}-backend
-    template:
-      metadata:
-        labels:
-          app: ${STACK_NAME}-backend
-      spec:
-        imagePullSecrets:
-          - name: grupp14-registry
-        containers:
-          - name: backend
-            image: ${IMAGE}
-            imagePullPolicy: Always
-            ports:
-              - containerPort: 3000
-            readinessProbe:
-              httpGet:
-                path: /
-                port: 3000
-              initialDelaySeconds: 3
-              periodSeconds: 10
-            livenessProbe:
-              httpGet:
-                path: /
-                port: 3000
-              initialDelaySeconds: 10
-              periodSeconds: 10
+  template:
+    metadata:
+      labels:
+        app: ${STACK_NAME}-backend
+    spec:
+      imagePullSecrets:
+        - name: grupp14-registry
+      containers:
+        - name: backend
+          image: ${IMAGE}
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: DATABASE_URL
+              value: "${DATABASE_URL}"
+            - name: AUTH0_DOMAIN
+              value: "${AUTH0_DOMAIN}"
+            - name: AUTH0_AUDIENCE
+              value: "${AUTH0_AUDIENCE}"
+            - name: CLIENT_ORIGIN
+              value: "https://${APP_HOST}"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
