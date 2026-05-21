@@ -5,7 +5,8 @@ import { InsightsList } from "./InsightsList";
 
 export default function InsightsContainer() {
   const { accessToken } = useAuthenticatedUser();
-  const { checkIns, isLoading } = useBurnoutScoreData("7d", accessToken ?? "");
+  const { checkIns, isLoading } = useBurnoutScoreData(accessToken ?? "");
+  const last7 = checkIns.slice(-7);
 
   if (isLoading) {
     return (
@@ -15,17 +16,5 @@ export default function InsightsContainer() {
     );
   }
 
-  return (
-
-      <InsightsList
-        checkIns={checkIns.map((checkIn) => ({
-          ...checkIn,
-          burnoutScore:
-            (checkIn as { burnoutScore?: number }).burnoutScore ??
-            (checkIn as { burnout_score?: number }).burnout_score ??
-            0,
-        }))}
-      />
-
-  );
+  return <InsightsList checkIns={last7} />;
 }

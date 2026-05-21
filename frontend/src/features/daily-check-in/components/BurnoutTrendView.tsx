@@ -1,7 +1,10 @@
-import { Loader, Stack, Text } from "@mantine/core";
+import { Button, Center, Loader, Stack, Text } from "@mantine/core";
+import { useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import { useBurnoutScoreData } from "../hooks/useBurnoutScoreData";
 import { BurnoutRadarGraph } from "./BurnoutScoreGraph";
 import {
+  rangeLabels,
   type BurnoutScorePoint,
   type DateRange,
 } from "../types/burnoutScore";
@@ -28,12 +31,18 @@ function padToLastNDays(
 }
 
 export function BurnoutTrendView({ accessToken, range }: Props) {
-  const { chartData, isLoading, error } = useBurnoutScoreData(
-    range,
-    accessToken,
-  );
+  const navigate = useNavigate();
+  const { chartData, isLoading, error } = useBurnoutScoreData(accessToken);
 
-  if (isLoading) {
+  const displayRange = rangeLabels[range];
+
+  const visibleChartData = useMemo(() => {
+    const days = range === "7d" ? 7 : 30;
+    const sliced = range === "7d" ? chartData.slice(-7) : chartData;
+    return padToLastNDays(sliced, days);
+  }, [chartData, range]);
+
+  if (isLoading && chartData.length === 0) {
     return (
       <Stack w="100%" align="center" justify="center" h="350px">
         <Loader />
@@ -45,7 +54,19 @@ export function BurnoutTrendView({ accessToken, range }: Props) {
     return <Text c="red">Failed to load burnout trend</Text>;
   }
 
-  const days = range === "7d" ? 7 : 30;
+  if (chartData.length === 0) {
+    return (
+      <Stack gap="sm">
+        <Center>
+          <Text c="dimmed">No entries for the last {displayRange}.</Text>
+        </Center>
 
-  return <BurnoutRadarGraph data={padToLastNDays(chartData, days)} />;
+        <Button onClick={() => navigate("/daily-check-in")}>
+          Create Today's Entry
+        </Button>
+      </Stack>
+    );
+  }
+
+  return <BurnoutRadarGraph data={visibleChartData} />;
 }

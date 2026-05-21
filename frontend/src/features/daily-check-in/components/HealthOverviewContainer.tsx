@@ -3,6 +3,7 @@ import { Box, Group, SegmentedControl, Stack, Text } from "@mantine/core";
 import { BurnoutTrendView } from "./BurnoutTrendView";
 import { formatTrailingRangeLabel } from "../utils/dateFormatter";
 import type { DateRange } from "../types/burnoutScore";
+import { usePrefetchBurnoutData } from "../hooks/usePrefetchBurnoutData";
 
 type Props = {
   accessToken: string;
@@ -12,6 +13,8 @@ type TrendRange = Extract<DateRange, "7d" | "30d">;
 
 export function HealthOverviewContainer({ accessToken }: Props) {
   const [range, setRange] = useState<TrendRange>("7d");
+
+  usePrefetchBurnoutData(accessToken);
 
   if (!accessToken) return null;
 
