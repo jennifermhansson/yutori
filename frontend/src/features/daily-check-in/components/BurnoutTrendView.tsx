@@ -4,6 +4,7 @@ import { useBurnoutScoreData } from "../hooks/useBurnoutScoreData";
 import { BurnoutRadarGraph } from "./BurnoutScoreGraph";
 import { rangeLabels, type DateRange } from "../types/burnoutScore";
 import { useNavigate } from "react-router-dom";
+import { subtractDays } from "../utils/dateFormatter";
 
 type Props = {
   accessToken: string;
@@ -17,7 +18,12 @@ export function BurnoutTrendView({ accessToken, range }: Props) {
   const displayRange = rangeLabels[range];
 
   const visibleChartData = useMemo(() => {
-    return range === "7d" ? chartData.slice(-7) : chartData;
+    if (range === "30d") {
+      return chartData;
+    }
+
+    const cutoff = subtractDays(new Date(), 6);
+    return chartData.filter((entry) => entry.date >= cutoff);
   }, [chartData, range]);
 
   if (isLoading && visibleChartData.length === 0) {
