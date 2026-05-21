@@ -41,7 +41,9 @@ export function BurnoutRadarGraph({
 }: Props) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [viewportWidth, setViewportWidth] = useState(0);
-  const [scrollLeft, setScrollLeft] = useState(0);
+  // Initialize "scrolled fully right" so visibleWindow stays right-anchored
+  // until the real measured value arrives via the useLayoutEffect below.
+  const [scrollLeft, setScrollLeft] = useState(Number.POSITIVE_INFINITY);
   const [chartHeight, setChartHeight] = useState(160);
 
   useLayoutEffect(() => {
@@ -69,11 +71,13 @@ export function BurnoutRadarGraph({
   const visibleWindow = useMemo(() => {
     if (data.length === 0) return [];
     const maxStart = Math.max(0, data.length - barsPerView);
+    const maxScrollLeft = maxStart * barCellWidth;
+    const effectiveScrollLeft = Math.min(scrollLeft, maxScrollLeft);
     const startIndex =
       barCellWidth > 0
         ? Math.min(
             maxStart,
-            Math.max(0, Math.round(scrollLeft / barCellWidth)),
+            Math.max(0, Math.round(effectiveScrollLeft / barCellWidth)),
           )
         : maxStart;
     const endIndex = Math.min(data.length - 1, startIndex + barsPerView - 1);
@@ -160,7 +164,7 @@ export function BurnoutRadarGraph({
           >
             <BarChart
               data={visibleWindow}
-              margin={{ top: CHART_MARGIN_TOP, right: 16, left: 0, bottom: 8 }}
+              margin={{ top: CHART_MARGIN_TOP, right: 16, left: 16, bottom: 8 }}
             >
               <defs>
                 <linearGradient

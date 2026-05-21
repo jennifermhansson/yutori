@@ -13,7 +13,7 @@ type Props = {
 
 function buildFullHistory(
   entries: BurnoutScorePoint[],
-  fallbackDays: number,
+  minDays: number,
 ): BurnoutScorePoint[] {
   const todayKey = toApiDate(new Date());
   const byDate = new Map(
@@ -23,9 +23,14 @@ function buildFullHistory(
   const sortedKeys = entries.map((e) => toApiDate(e.date)).sort();
   const firstKey = sortedKeys[0];
 
-  const startDate = firstKey
-    ? dayjs(firstKey)
-    : dayjs(todayKey).subtract(fallbackDays - 1, "day");
+  // Always span at least `minDays` ending today so the visible window stays
+  // full in the chart, even when the user has fewer entries. Older days
+  // before the first entry render as 0.
+  const minStart = dayjs(todayKey).subtract(minDays - 1, "day");
+  const firstEntryStart = firstKey ? dayjs(firstKey) : minStart;
+  const startDate = firstEntryStart.isBefore(minStart)
+    ? firstEntryStart
+    : minStart;
   const endDate = dayjs(todayKey);
 
   const totalDays = endDate.diff(startDate, "day") + 1;
