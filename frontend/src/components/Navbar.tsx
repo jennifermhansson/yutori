@@ -8,18 +8,18 @@ export const Navbar = () => {
   return (
     <>
       {isAuthenticated && (
-        <nav className=" bg-primary mx-auto flex w-full items-center justify-between gap-6 border-b-gray-50 p-4 sm:justify-center sm:gap-10">
-          <NavLink to="/dashboard">
+        <nav className=" bg-primary mx-auto flex w-full items-center justify-between gap-6 border-b-gray-50 p-4 sm:justify-center sm:gap-10" data-cy="navbar">
+          <NavLink to="/dashboard" data-cy="dashboard-button">
             <Icons.Start className="w-10 h-10 text-inverted transition-transform duration-200 hover:scale-110" />
           </NavLink>
 
-          <NavLink to="/calendar">
+          <NavLink to="/calendar" data-cy="calendar-button">
             <Icons.Calendar className="w-10 h-10 mb-1 text-inverted transition-transform duration-200 hover:scale-110" />
           </NavLink>
-          <NavLink to="/daily-check-in">
+          <NavLink to="/daily-check-in" data-cy="daily-check-in-button">
             <Icons.Edit className="w-10 h-10 mb-1 text-inverted transition-transform duration-200 hover:scale-110" />
           </NavLink>
-          <NavLink to="/profile">
+          <NavLink to="/profile" data-cy="profile-button">
             <Icons.Profile className="w-10 h-10 mb-1 text-inverted transition-transform duration-200 hover:scale-110" />
           </NavLink>
         </nav>
