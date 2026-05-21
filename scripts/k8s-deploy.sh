@@ -14,9 +14,9 @@ kubectl create secret docker-registry grupp14-registry \
     --dry-run=client -o yaml | kubectl apply -f -
 
 if [ "$CI_COMMIT_REF_NAME" = "$CI_DEFAULT_BRANCH" ]; then
-    export STACK_NAME="${CI_PROJECT_NAME}-main"
+    export STACK_NAME="main-${CI_PROJECT_NAME}"
 else 
-    export STACK_NAME="${CI_PROJECT_NAME}-${CI_COMMIT_REF_SLUG}"
+    export STACK_NAME="mr-${CI_PROJECT_NAME}-${CI_COMMIT_REF_SLUG}"
 fi
 export DATABASE_URL="postgresql://${POSTGRES_USER}:${POSTGRES_PWD}@${STACK_NAME}-db:5432/${POSTGRES_DB}"
 export FRONTEND_IMAGE="${CI_REGISTRY_IMAGE}/frontend:${CI_COMMIT_SHORT_SHA}"
