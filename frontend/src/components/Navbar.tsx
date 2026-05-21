@@ -19,7 +19,7 @@ export const Navbar = () => {
           <NavLink to="/daily-check-in" data-cy="daily-check-in-button">
             <Icons.Edit className="w-10 h-10 mb-1 text-inverted transition-transform duration-200 hover:scale-110" />
           </NavLink>
-          <NavLink to="/profile" data-cy="profile-button">
+          <NavLink to="/profile" data-cy="profile-button" >
             <Icons.Profile className="w-10 h-10 mb-1 text-inverted transition-transform duration-200 hover:scale-110" />
           </NavLink>
         </nav>

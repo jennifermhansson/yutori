@@ -8,7 +8,7 @@ const LogoutButton = () => {
       className="bg-red-500 m-5 p-5 rounded-2xl text-inverted"
       data-cy="logout-button"
     >
-      Logga ut
+      Logout
     </button>
   )
 }

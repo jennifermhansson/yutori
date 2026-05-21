@@ -61,6 +61,7 @@ export default function DailyCheckInPromptModal({
           type="button"
           className="mx-auto rounded-lg bg-primary px-3 py-3 font-semibold text-inverted shadow-sm transition hover:bg-primary-hover"
           onClick={onRegister}
+          data-cy="prompt-entry-button"
         >
           Register your day
         </button>
