@@ -159,11 +159,8 @@ deploy burnout:
   variables:
     KUBE_NS: "doe25-group-14"
     APP_HOST: "$CI_COMMIT_SHORT_SHA-yutori.cc.k3s.chas-lab.dev"
-    FRONTEND_IMAGE: "$CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA"
-    BACKEND_IMAGE: "$CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA"
     APP_ENV: "$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA"
     REPLICAS: "3"
-    STACK_NAME: "$CI_PROJECT_NAME-main"
   script:
     - bash scripts/k8s-deploy.sh
   rules:
@@ -179,11 +176,8 @@ deploy mr:
   variables:
     KUBE_NS: "doe25-group-14"
     APP_HOST: "$CI_COMMIT_SHORT_SHA-yutori.cc.k3s.chas-lab.dev"
-    FRONTEND_IMAGE: "$CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA"
-    BACKEND_IMAGE: "$CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA"
     APP_ENV: "$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA"
     REPLICAS: "1"
-    STACK_NAME: "$$CI_PROJECT_NAME-$CI_COMMIT_REF_SLUG"
   script:
     - bash scripts/k8s-deploy.sh
   rules:
