@@ -94,7 +94,6 @@ build frontend:
       --build-arg VITE_AUTH0_DOMAIN=$VITE_AUTH0_DOMAIN \
       --build-arg VITE_AUTH0_CLIENT_ID=$VITE_AUTH0_CLIENT_ID \
       --build-arg VITE_API_BASE_URL=$API_BASE_URL \
-      --build-arg VITE_APININJAS_API_KEY=$VITE_APININJAS_API_KEY \
       --provenance=false \
       -f frontend/Dockerfile \
       -t $CI_REGISTRY_IMAGE/frontend:$REGISTRY_TAG \
