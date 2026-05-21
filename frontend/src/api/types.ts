@@ -18,10 +18,8 @@ export type SyncUserResponse = {
   };
 };
 
-
-export type QuotesData = {
-  quote: string
-  author: string
-  work?: string
-  categories?: string[]
-}
+export type Quote = {
+  id: number;
+  text: string;
+  author: string;
+};
