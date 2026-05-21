@@ -14,7 +14,9 @@ export async function apiFetch<T>(
     headers: {
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+      ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
     },
+    ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
   });
 
