@@ -16,7 +16,7 @@ spec:
         - name: grupp14-registry
       containers:
         - name: frontend
-          image: ${IMAGE}
+          image: ${FRONTEND_IMAGE}
           imagePullPolicy: Always
           ports:
             - containerPort: 80
