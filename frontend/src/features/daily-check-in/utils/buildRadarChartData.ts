@@ -5,10 +5,16 @@ export type RadarPoint = {
   score: number;
 };
 
-function average(values: number[]) {
-  if (values.length === 0) return 0;
+function average(values: Array<number | null | undefined>) {
+  const presentValues = values.filter(
+    (value): value is number => value != null,
+  );
 
-  return values.reduce((sum, value) => sum + value, 0) / values.length;
+  if (presentValues.length === 0) return 0;
+
+  return (
+    presentValues.reduce((sum, value) => sum + value, 0) / presentValues.length
+  );
 }
 
 function booleanScore(value: boolean | null) {
@@ -26,8 +32,10 @@ export function buildRadarChartData(checkIn: DailyCheckInData): RadarPoint[] {
     {
       metric: "Sleep",
       score: average([
-        Math.min(checkIn.sleepHours, 10),
-        Math.min(checkIn.sleepRating * 2, 10),
+        checkIn.sleepHours == null ? null : Math.min(checkIn.sleepHours, 10),
+        checkIn.sleepRating == null
+          ? null
+          : Math.min(checkIn.sleepRating * 2, 10),
       ]),
     },
     {
