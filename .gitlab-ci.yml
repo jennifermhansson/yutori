@@ -3,7 +3,7 @@ stages:
   - build_validation
   - build
   - deploy
-  # - cleanup
+  - cleanup
 
 lint frontend:
   stage: lint
@@ -94,7 +94,6 @@ build frontend:
       --build-arg VITE_AUTH0_DOMAIN=$VITE_AUTH0_DOMAIN \
       --build-arg VITE_AUTH0_CLIENT_ID=$VITE_AUTH0_CLIENT_ID \
       --build-arg VITE_API_BASE_URL=$API_BASE_URL \
-      --build-arg VITE_APININJAS_API_KEY=$VITE_APININJAS_API_KEY \
       --provenance=false \
       -f frontend/Dockerfile \
       -t $CI_REGISTRY_IMAGE/frontend:$REGISTRY_TAG \
@@ -172,7 +171,7 @@ deploy mr:
   environment:
     name: $CI_COMMIT_REF_SLUG
     url: https://${APP_HOST}
-    # on_stop: stop_review
+    on_stop: stop_review
   variables:
     KUBE_NS: "doe25-group-14"
     APP_HOST: "$CI_COMMIT_SHORT_SHA-yutori.cc.k3s.chas-lab.dev"
@@ -183,16 +182,14 @@ deploy mr:
   rules:
     - if: $CI_MERGE_REQUEST_ID
 
-# stop_review:
-#   stage: cleanup
-#   image: python:3.14-alpine
-#   environment:
-#     name: $CI_COMMIT_REF_SLUG
-#     action: stop
-#   before_script:
-#     - pip install requests
-#   script:
-#     - python scripts/delete-stack.py
-#   rules:
-#     - if: $CI_MERGE_REQUEST_ID
-#       when: manual
+stop_review:
+  stage: cleanup
+  image: "$CI_REGISTRY_IMAGE/utils:latest"
+  environment:
+    name: $CI_COMMIT_REF_SLUG
+    action: stop
+  script:
+    - bash scripts/k8s-delete.sh
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
+      when: manual
