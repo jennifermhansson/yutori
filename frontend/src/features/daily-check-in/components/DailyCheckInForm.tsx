@@ -16,10 +16,7 @@ import { getTodayDateKey } from "../utils/dateFormatter";
 import SleepHourSlider from "../../../components/ui/SleepHourSlider";
 import SleepRating from "../../../components/ui/SleepRating";
 import { MoodSwitchGroup } from "../../../components/ui/MoodSwitchGroup";
-import {
-  ErrorMessage,
-  InvalidSleep,
-} from "../../../components/ui/NotificationSystem";
+import { ErrorMessage } from "../../../components/ui/NotificationSystem";
 import { openDeleteModal } from "../../../components/ui/ModalsManager";
 import { Icons } from "../../../components/ui/iconsLibrary";
 
@@ -77,11 +74,6 @@ export default function DailyCheckInForm({
       sleepFrom,
       sleepTo,
     );
-
-    if (sleepHours === null) {
-      InvalidSleep();
-      return;
-    }
 
     const booleanPayload = Object.fromEntries(
       BOOLEAN_FIELD_GROUPS.flatMap((group) =>
