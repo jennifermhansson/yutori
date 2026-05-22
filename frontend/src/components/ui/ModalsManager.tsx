@@ -1,5 +1,10 @@
-import { Text } from "@mantine/core";
+import { Button, Stack, Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
+
+type Props = {
+  onClose: () => void;
+  onRegister: () => void;
+};
 
 export function openDeleteModal({
   onConfirm,
@@ -30,5 +35,34 @@ export function openDeleteModal({
       disabled: isDeleting,
     },
     onConfirm,
+  });
+}
+
+export function openDailyCheckInPromptModal({ onClose, onRegister }: Props) {
+  modals.open({
+    centered: true,
+    size: "xs",
+    withCloseButton: true,
+    onClose,
+    children: (
+      <Stack
+        align="center"
+        gap="md"
+        p="sm"
+      >
+        <Text ta="center">
+          You haven't created <br />a check-in for today!
+        </Text>
+
+        <Button
+          onClick={() => {
+            onRegister();
+            modals.closeAll();
+          }}
+        >
+          Register your day
+        </Button>
+      </Stack>
+    ),
   });
 }
