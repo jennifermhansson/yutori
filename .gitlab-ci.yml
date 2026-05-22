@@ -157,7 +157,7 @@ deploy burnout:
     url: https://yutori.cc.k3s.chas-lab.dev
   variables:
     KUBE_NS: "doe25-group-14"
-    APP_HOST: "$CI_COMMIT_SHORT_SHA-yutori.cc.k3s.chas-lab.dev"
+    APP_HOST: "yutori.cc.k3s.chas-lab.dev"
     APP_ENV: "$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA"
     REPLICAS: "3"
   script:
