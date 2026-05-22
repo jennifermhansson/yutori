@@ -89,7 +89,7 @@ build frontend:
       if test $CI_COMMIT_REF_NAME = $CI_DEFAULT_BRANCH; then REGISTRY_TAG=latest;
       else REGISTRY_TAG=$CI_COMMIT_REF_SLUG; fi
       APP_HOST="${CI_COMMIT_SHORT_SHA}-yutori.cc.k3s.chas-lab.dev"
-      API_BASE_URL="https://api.${APP_HOST}"
+      API_BASE_URL="https://${APP_HOST}/api"
       docker buildx build \
       --build-arg VITE_AUTH0_DOMAIN=$VITE_AUTH0_DOMAIN \
       --build-arg VITE_AUTH0_CLIENT_ID=$VITE_AUTH0_CLIENT_ID \
