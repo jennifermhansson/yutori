@@ -20,6 +20,7 @@ import {
   ErrorMessage,
   InvalidSleep,
 } from "../../../components/ui/NotificationSystem";
+import DeleteModal from "../../../components/ui/ModalsManager";
 
 type Props = {
   accessToken: string;
@@ -29,6 +30,8 @@ type Props = {
   onDateChange: (date: string) => void;
   onSuccess?: (data: DailyCheckInData) => void;
   onCancel?: () => void;
+  onDelete?: () => void;
+  isDeleting?: boolean;
 };
 
 export default function DailyCheckInForm({
@@ -39,6 +42,8 @@ export default function DailyCheckInForm({
   onDateChange,
   onSuccess,
   onCancel,
+  isDeleting,
+  onDelete,
 }: Props) {
   const [formData, setFormData] = useState<DailyCheckInData>(
     initialData ?? initialDailyCheckInFormData,
@@ -179,6 +184,13 @@ export default function DailyCheckInForm({
             Cancel
           </button>
         ) : null}
+
+        {mode === "edit" && onDelete && (
+          <DeleteModal
+            disabled={isDeleting}
+            onConfirm={onDelete}
+          />
+        )}
       </div>
     </form>
   );
