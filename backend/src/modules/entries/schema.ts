@@ -58,6 +58,9 @@ export const updateCheckInByDateSchema: FastifySchema = {
   body: dailyCheckInBodySchema,
   params: dateParamSchema,
 };
+export const deleteCheckInByDateSchema: FastifySchema = {
+  params: dateParamSchema,
+};
 
 /**
 |--------------------------------------------------
