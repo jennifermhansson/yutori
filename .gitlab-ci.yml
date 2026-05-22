@@ -88,17 +88,16 @@ build frontend:
     - |
       if test $CI_COMMIT_REF_NAME = $CI_DEFAULT_BRANCH; then REGISTRY_TAG=latest;
       else REGISTRY_TAG=$CI_COMMIT_REF_SLUG; fi
-
-      STACK_NAME=${CI_PROJECT_NAME}-${CI_COMMIT_REF_SLUG}
-      API_BASE_URL="https://api.${STACK_NAME}.doe25.swarm.chas-lab.dev"
+      APP_HOST="${CI_COMMIT_SHORT_SHA}-yutori.cc.k3s.chas-lab.dev"
+      API_BASE_URL="https://${APP_HOST}/api"
       docker buildx build \
       --build-arg VITE_AUTH0_DOMAIN=$VITE_AUTH0_DOMAIN \
       --build-arg VITE_AUTH0_CLIENT_ID=$VITE_AUTH0_CLIENT_ID \
       --build-arg VITE_API_BASE_URL=$API_BASE_URL \
-      --build-arg VITE_APININJAS_API_KEY=$VITE_APININJAS_API_KEY \
       --provenance=false \
       -f frontend/Dockerfile \
       -t $CI_REGISTRY_IMAGE/frontend:$REGISTRY_TAG \
+      -t $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA \
       --cache-from=$CI_REGISTRY_IMAGE/frontend:$REGISTRY_TAG \
       --push frontend/
 
@@ -123,6 +122,7 @@ build backend:
       --provenance=false \
       -f backend/Dockerfile \
       -t $CI_REGISTRY_IMAGE/backend:$REGISTRY_TAG \
+      -t $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA \
       --cache-from=$CI_REGISTRY_IMAGE/backend:$REGISTRY_TAG \
       --push backend/
       echo "REGISTRY_TAG=$REGISTRY_TAG" >> build.env
@@ -133,31 +133,63 @@ build backend:
     - if: $CI_MERGE_REQUEST_ID
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
 
+build utils:
+  stage: build
+  image: docker:29
+  before_script:
+    - docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+  script:
+    - |
+      docker buildx build \
+      --provenance=false \
+      -t ${CI_REGISTRY_IMAGE}/utils:latest \
+      --push --file Dockerfile.utils .
+  rules:
+    - changes:
+        - Dockerfile.utils
+      if: $CI_MERGE_REQUEST_ID || $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+
 deploy burnout:
   stage: deploy
-  image: python:3.14-alpine
+  image: "$CI_REGISTRY_IMAGE/utils:latest"
   environment:
     name: $CI_COMMIT_REF_SLUG
-    url: https://$CI_PROJECT_NAME-$CI_COMMIT_REF_SLUG.doe25.swarm.chas-lab.dev
-    on_stop: stop_review
-  before_script:
-    - pip install requests
+    url: https://yutori.cc.k3s.chas-lab.dev
+  variables:
+    KUBE_NS: "doe25-group-14"
+    APP_HOST: "$CI_COMMIT_SHORT_SHA-yutori.cc.k3s.chas-lab.dev"
+    APP_ENV: "$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA"
+    REPLICAS: "3"
   script:
-    - python scripts/deploy.py
+    - bash scripts/k8s-deploy.sh
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+
+deploy mr:
+  stage: deploy
+  image: "$CI_REGISTRY_IMAGE/utils:latest"
+  environment:
+    name: $CI_COMMIT_REF_SLUG
+    url: https://${APP_HOST}
+    on_stop: stop_review
+  variables:
+    KUBE_NS: "doe25-group-14"
+    APP_HOST: "$CI_COMMIT_SHORT_SHA-yutori.cc.k3s.chas-lab.dev"
+    APP_ENV: "$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA"
+    REPLICAS: "1"
+  script:
+    - bash scripts/k8s-deploy.sh
   rules:
     - if: $CI_MERGE_REQUEST_ID
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
 
 stop_review:
   stage: cleanup
-  image: python:3.14-alpine
+  image: "$CI_REGISTRY_IMAGE/utils:latest"
   environment:
     name: $CI_COMMIT_REF_SLUG
     action: stop
-  before_script:
-    - pip install requests
   script:
-    - python scripts/delete-stack.py
+    - bash scripts/k8s-delete.sh
   rules:
     - if: $CI_MERGE_REQUEST_ID
       when: manual
