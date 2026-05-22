@@ -86,9 +86,13 @@ build frontend:
     - docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
   script:
     - |
-      if test $CI_COMMIT_REF_NAME = $CI_DEFAULT_BRANCH; then REGISTRY_TAG=latest;
-      else REGISTRY_TAG=$CI_COMMIT_REF_SLUG; fi
-      APP_HOST="${CI_COMMIT_SHORT_SHA}-yutori.cc.k3s.chas-lab.dev"
+      if test $CI_COMMIT_REF_NAME = $CI_DEFAULT_BRANCH; then
+        REGISTRY_TAG=latest
+        APP_HOST="yutori.cc.k3s.chas-lab.dev"
+      else 
+        REGISTRY_TAG=$CI_COMMIT_REF_SLUG
+        APP_HOST="${CI_COMMIT_SHORT_SHA}-yutori.cc.k3s.chas-lab.dev"
+      fi
       API_BASE_URL="https://${APP_HOST}/api"
       docker buildx build \
       --build-arg VITE_AUTH0_DOMAIN=$VITE_AUTH0_DOMAIN \
