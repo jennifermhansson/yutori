@@ -10,3 +10,9 @@ export const rangeLabels: Record<DateRange, string> = {
   "7d": "7 days",
   "30d": "30 days",
 };
+
+export const daysPerDateRange: Record<DateRange, number> = {
+  "1d": 1,
+  "7d": 7,
+  "30d": 30,
+};
