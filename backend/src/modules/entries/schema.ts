@@ -11,7 +11,7 @@ const dailyCheckInBodySchema = {
   properties: {
     checkInDate: { type: "string", format: "date" },
     sleepHours: { type: "integer", minimum: 0, maximum: 12 },
-    sleepRating: { type: "integer", minimum: 1, maximum: 5 },
+    sleepRating: { type: "integer", minimum: 1, maximum: 6 },
     ...booleanFieldProperties,
   },
 };
