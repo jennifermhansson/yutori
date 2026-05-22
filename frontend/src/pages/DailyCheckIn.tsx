@@ -5,12 +5,16 @@ import type { DailyCheckInData } from "../features/daily-check-in/types/dailyChe
 import DailyCheckInForm from "../features/daily-check-in/components/DailyCheckInForm";
 import { useDailyCheckIn } from "../features/daily-check-in/hooks/useDailyCheckIn";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
-import { SuccessMessage } from "../components/ui/NotificationSystem";
+import {
+  DeleteMessage,
+  SuccessMessage,
+} from "../components/ui/NotificationSystem";
 import { Loader } from "@mantine/core";
 import {
   getTodayDateKey,
   normalizeDate,
 } from "../features/daily-check-in/utils/dateFormatter";
+import { useDeleteDailyCheckIn } from "../features/daily-check-in/hooks/useDeleteDailyCheckIn";
 
 export default function DailyCheckIn() {
   const navigate = useNavigate();
@@ -25,6 +29,7 @@ export default function DailyCheckIn() {
     accessToken: accessToken!,
     date: selectedDate,
   });
+  const deleteCheckInMutation = useDeleteDailyCheckIn(accessToken!);
 
   useEffect(() => {
     if (!routeDate) {
@@ -35,6 +40,18 @@ export default function DailyCheckIn() {
     const normalized = normalizeDate(routeDate) ?? getTodayDateKey();
     setSelectedDate(normalized);
   }, [routeDate]);
+
+  useEffect(() => {
+    if (!deleteCheckInMutation.isSuccess) return;
+
+    queryClient.removeQueries({
+      queryKey: ["dailyCheckIn", selectedDate],
+      exact: true,
+    });
+    queryClient.removeQueries({ queryKey: ["burnoutScore"] });
+    DeleteMessage();
+    navigate("/dashboard");
+  }, [deleteCheckInMutation.isSuccess, navigate, queryClient, selectedDate]);
 
   if (!accessToken) {
     return (
@@ -53,6 +70,8 @@ export default function DailyCheckIn() {
       onDateChange={handleDateChange}
       onSuccess={handleSuccess}
       onCancel={goToDashboard}
+      onDelete={() => deleteCheckInMutation.mutate(selectedDate)}
+      isDeleting={deleteCheckInMutation.isPending}
     />
   );
 

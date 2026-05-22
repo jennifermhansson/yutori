@@ -1,6 +1,7 @@
 import type { FastifyInstance, FastifyPluginOptions } from "fastify";
 import {
   createCheckInByDateSchema,
+  deleteCheckInByDateSchema,
   getReportByDateSchema,
   getReportByDateSpanSchema,
   updateCheckInByDateSchema,
@@ -27,6 +28,14 @@ export default async function dailyCheckInRoutes(
     preHandler: [requireAuth(fastifyServer)],
     schema: updateCheckInByDateSchema,
     handler: controller.updateCheckInByDate,
+  });
+
+  fastifyServer.route({
+    method: "DELETE",
+    url: "/me/daily-report/:date",
+    preHandler: [requireAuth(fastifyServer)],
+    schema: deleteCheckInByDateSchema,
+    handler: controller.deleteCheckInByDate,
   });
 
   /**

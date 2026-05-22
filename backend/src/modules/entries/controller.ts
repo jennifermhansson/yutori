@@ -13,6 +13,10 @@ type UpdateByDateFastifyRequest = FastifyRequest<{
   Body: CheckInUpdateRequest;
 }>;
 
+type DeleteByDateFastifyRequest = FastifyRequest<{
+  Params: { date: string };
+}>;
+
 type GetReportByDateFastifyRequest = FastifyRequest<{
   Params: { date: string };
 }>;
@@ -57,6 +61,18 @@ export async function updateCheckInByDate(
     success: true,
     data: dailyReport,
   });
+}
+
+export async function deleteCheckInByDate(
+  request: DeleteByDateFastifyRequest,
+  reply: FastifyReply,
+) {
+  await service.deleteCheckIn(
+    request.authClaims.sub,
+    request.params.date,
+  );
+
+  return reply.status(204).send();
 }
 
 /**

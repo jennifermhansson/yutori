@@ -7,6 +7,7 @@ import "@mantine/notifications/styles.css";
 
 import { ColorSchemeScript, MantineProvider } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
+import { ModalsProvider } from "@mantine/modals";
 import "./index.css";
 
 import App from "./App.tsx";
@@ -40,7 +41,9 @@ createRoot(document.getElementById("root")!).render(
       <QueryClientProvider client={queryClient}>
         <MantineProvider defaultColorScheme="auto">
           <Notifications />
-          <App />
+          <ModalsProvider>
+            <App />
+          </ModalsProvider>
         </MantineProvider>
       </QueryClientProvider>
     </Auth0Provider>
