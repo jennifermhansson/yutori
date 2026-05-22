@@ -1,10 +1,10 @@
 apiVersion: v1
 kind: Service
-metdata:
-  name: ${STACK_NAME}-db
+metadata:
+  name: yutori-psql-db
 spec:
   selector:
-    app: ${STACK_NAME}-db
+    app: yutori-psql-db
   clusterIP: None
   ports:
     - port: 5432
