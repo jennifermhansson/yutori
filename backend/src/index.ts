@@ -61,6 +61,9 @@ async function registerPlugins(clientOrigin: string) {
   await fastifyServer.register(metricsPlugin);
   await fastifyServer.register(fastifyHelmet);
 
+  await fastifyServer.register(userRoutes, { prefix: "/api" });
+  await fastifyServer.register(entriesRoutes, { prefix: "/api" });
+
   await fastifyServer.register(fastifyRateLimit, {
     max: 100,
     timeWindow: "1 minute",
