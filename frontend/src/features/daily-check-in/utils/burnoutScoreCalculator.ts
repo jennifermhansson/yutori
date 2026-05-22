@@ -13,7 +13,7 @@ const BASE_VALUE = 100;
 
 // Säkerställer att score alltid ligger mellan 0 och 100.
 // Rundar även av decimaler till heltal för UI/grafer.
-function limitScore(score: number): number {
+export function limitScore(score: number): number {
   return Math.min(100, Math.max(0, Math.round(score)));
 }
 

@@ -41,6 +41,7 @@ export default function SleepHourSlider({ value, onChange }: Props) {
           { value: 8, label: "8h" },
           { value: 10, label: "10" },
         ]}
+        data-cy="sleep-hour-slider"
       />
     </Box>
   );

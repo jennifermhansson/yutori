@@ -7,6 +7,8 @@ describe("Home page", () => {
     cy.get("[data-cy='home-start-image']").should("be.visible");
     cy.get("[data-cy='home-heading']").should("be.visible");
     cy.get("[data-cy='login-button']").should("be.visible");
+
+    cy.log("=== Du har sidan uppe och kan se några element ===");
   });
 
   it("Logs in the user via Auth0 and navigates to the dashboard", () => {
@@ -27,8 +29,17 @@ describe("Home page", () => {
           },
         );
 
+        cy.log("=== Lyckades logga in på Auth0 med Kalle===");
+
         cy.url().should("include", "/dashboard");
-        cy.get("[data-cy='dashboard-section']").should("be.visible");
+        cy.get("[data-cy='navbar']").should("be.visible");
+        cy.get("[data-cy='dashboard-button']").should("be.visible");
+        cy.get("[data-cy='calendar-button']").should("be.visible");
+        cy.get("[data-cy='daily-check-in-button']").should("be.visible");
+        cy.get("[data-cy='profile-button']").should("be.visible");
+        cy.log(
+          "=== Navigerade till dashboard du är bakom en protected route ===",
+        );
       },
     );
   });
