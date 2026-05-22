@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${STACK_NAME}-backend
+spec:
+  replicas: ${REPLICAS}
+  selector:
+    matchLabels:
+      app: ${STACK_NAME}-backend
+  template:
+    metadata:
+      labels:
+        app: ${STACK_NAME}-backend
+    spec:
+      imagePullSecrets:
+        - name: grupp14-registry
+      containers:
+        - name: backend
+          image: ${BACKEND_IMAGE}
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: DATABASE_URL
+              value: "${DATABASE_URL}"
+            - name: AUTH0_DOMAIN
+              value: "${AUTH0_DOMAIN}"
+            - name: AUTH0_AUDIENCE
+              value: "${AUTH0_AUDIENCE}"
+            - name: CLIENT_ORIGIN
+              value: "https://${APP_HOST}"
+          readinessProbe:
+            tcpSocket:
+              port: 3000
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
