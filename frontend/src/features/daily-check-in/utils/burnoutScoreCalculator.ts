@@ -22,24 +22,21 @@ export function limitScore(score: number): number {
 function calculateSleepScoreImpact(entry: DailyCheckInData): number {
   let scoreImpact = 0;
 
-  if (entry.sleepHours < 5) {
-    scoreImpact += 25;
-  } else if (entry.sleepHours < 6) {
-    scoreImpact += 15;
-  } else if (entry.sleepHours < 7) {
-    scoreImpact += 5;
-  } else if (entry.sleepHours <= 9) {
-    scoreImpact -= 8;
-  } else if (entry.sleepHours > 10) {
-    scoreImpact += 5;
+  const { sleepHours } = entry;
+
+  if (sleepHours != null) {
+    if (sleepHours < 5) scoreImpact += 25;
+    else if (sleepHours < 6) scoreImpact += 15;
+    else if (sleepHours < 7) scoreImpact += 5;
+    else if (sleepHours <= 9) scoreImpact -= 8;
+    else if (sleepHours > 10) scoreImpact += 5;
   }
 
-  if (entry.sleepRating <= 2) {
-    scoreImpact += 15;
-  } else if (entry.sleepRating <= 4) {
-    scoreImpact += 5;
-  } else if (entry.sleepRating >= 5) {
-    scoreImpact -= 8;
+  const { sleepRating } = entry;
+  if (sleepRating != null) {
+    if (sleepRating <= 2) scoreImpact += 15;
+    else if (sleepRating <= 4) scoreImpact += 5;
+    else if (sleepRating >= 5) scoreImpact -= 8;
   }
 
   return scoreImpact;
