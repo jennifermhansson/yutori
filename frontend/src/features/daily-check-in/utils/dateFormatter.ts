@@ -1,4 +1,5 @@
 import dayjs from "dayjs";
+import { daysPerDateRange, type DateRange } from "../types/burnoutScore";
 
 export const API_DATE_FORMAT = "YYYY-MM-DD";
 
@@ -26,11 +27,11 @@ export function subtractDays(date: string | Date, days: number) {
   return dayjs(date).subtract(days, "day").format(API_DATE_FORMAT);
 }
 
-export function getDateRange(range: "1d" | "7d" | "30d") {
-  const days = range === "1d" ? 1 : range === "7d" ? 7 : 30;
+export function getDateRange(range: DateRange) {
+  const days = daysPerDateRange[range];
 
   return {
-    from: subtractDays(new Date(), days),
+    from: subtractDays(getTodayDateKey(), days),
     to: getTodayDateKey(),
   };
 }
