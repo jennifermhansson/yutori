@@ -21,6 +21,7 @@ export default function SleepRating({ value, onChange }: Props) {
         size={32}
         value={value}
         onChange={onChange}
+        data-cy="sleep-rating"
       />
     </>
   );

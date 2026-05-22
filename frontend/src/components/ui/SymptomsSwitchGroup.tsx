@@ -16,14 +16,23 @@ type Props = {
   onChange: (field: DailyCheckInBooleanField, value: boolean) => void;
 };
 
-export function SymptomsSwitchGroup({ title, fields, formData, onChange }: Props) {
+export function SymptomsSwitchGroup({
+  title,
+  fields,
+  formData,
+  onChange,
+}: Props) {
   return (
     <Stack
       gap="sm"
       align="center"
       className="w-full rounded-2xl border border-line bg-white p-6 shadow-sm shadow-black/5"
     >
-      {title && <Title order={5}>{title}</Title>}
+      {title && (
+        <Title order={5} data-cy="symptoms-title">
+          {title}
+        </Title>
+      )}
 
       <SimpleGrid cols={{ base: 2, sm: 3, md: 4 }} spacing="md">
         {fields.map((field) => (
@@ -33,6 +42,7 @@ export function SymptomsSwitchGroup({ title, fields, formData, onChange }: Props
             </Text>
 
             <Switch
+              data-cy="symptom-switch"
               checked={formData[field.name] === true}
               onChange={(event) =>
                 onChange(field.name, event.currentTarget.checked)
