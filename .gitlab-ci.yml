@@ -89,7 +89,7 @@ build frontend:
       if test $CI_COMMIT_REF_NAME = $CI_DEFAULT_BRANCH; then
         REGISTRY_TAG=latest
         APP_HOST="yutori.cc.k3s.chas-lab.dev"
-      else 
+      else
         REGISTRY_TAG=$CI_COMMIT_REF_SLUG
         APP_HOST="${CI_COMMIT_SHORT_SHA}-yutori.cc.k3s.chas-lab.dev"
       fi
