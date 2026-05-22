@@ -1,6 +1,6 @@
 export type DailyCheckInData = {
-  sleepHours: number;
-  sleepRating: number;
+  sleepHours: number | null;
+  sleepRating: number | null;
   checkInDate: string;
 
   didWalk: boolean | null;
@@ -47,8 +47,8 @@ export type DailyCheckInBooleanField = Exclude<
 >;
 
 export type DailyCheckInPayload = {
-  sleepHours: number;
-  sleepRating: number;
+  sleepHours: number | null;
+  sleepRating: number | null;
 } & Partial<Record<DailyCheckInBooleanField, boolean>>;
 
 export type DailyCheckInViewMode = "view" | "create" | "edit" | "wizard";
