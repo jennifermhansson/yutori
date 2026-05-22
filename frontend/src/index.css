@@ -14,7 +14,7 @@
 
   /* Border colors */
   --color-line: #2b2e2e;
-  --color-focus: #bc6c25;
+  --color-focus: #bc6c25; // olive color for focus states
 
   /*Text colors */
   --color-main: #283618;
@@ -25,11 +25,11 @@
   --color-success: #22c55e;
   --color-error: #ef4444;
   --color-warning: #f59e0b;
-  --color-info: #bc6c25;
+  --color-info: #bc6c25; // olive color for info states
   /* Insight backgrounds */
   /* Soft icon tones */
 
-  --icon-sleep: #bc6c25; /* focus/info */
+  --icon-sleep: #bc6c25; /* focus/info */ // olive color for sleep
   --icon-health: #606c38; /* primary */
   --icon-focus: #283618; /* secondary/main */
   --icon-mindfulness: #7c8570; /* muted olive */
