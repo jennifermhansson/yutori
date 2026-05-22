@@ -22,8 +22,8 @@ export function BurnoutTrendView({ accessToken, range }: Props) {
       return chartData;
     }
 
-    const cutoff = subtractDays(new Date(), 6);
-    return chartData.filter((entry) => entry.date >= cutoff);
+    const rangeStartDate = subtractDays(new Date(), 6);
+    return chartData.filter((entry) => entry.date >= rangeStartDate);
   }, [chartData, range]);
 
   if (isLoading && visibleChartData.length === 0) {
@@ -52,5 +52,6 @@ export function BurnoutTrendView({ accessToken, range }: Props) {
     );
   }
 
+  console.log(visibleChartData);
   return <BurnoutRadarGraph data={visibleChartData} />;
 }
