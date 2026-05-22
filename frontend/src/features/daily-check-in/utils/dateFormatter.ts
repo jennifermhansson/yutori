@@ -31,7 +31,7 @@ export function getDateRange(range: DateRange) {
   const days = daysPerDateRange[range];
 
   return {
-    from: subtractDays(getTodayDateKey(), days),
+    from: subtractDays(getTodayDateKey(), days - 1),
     to: getTodayDateKey(),
   };
 }
