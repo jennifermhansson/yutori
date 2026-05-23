@@ -2,10 +2,10 @@ import SleepHourSlider from "../../../components/ui/SleepHourSlider";
 import SleepRating from "../../../components/ui/SleepRating";
 
 type Props = {
-  sleepHours: number;
-  sleepRating: number;
-  onHoursChange: (hours: number) => void;
-  onRatingChange: (rating: number) => void;
+  sleepHours: number | null;
+  sleepRating: number | null;
+  onHoursChange: (hours: number | null) => void;
+  onRatingChange: (rating: number | null) => void;
 };
 
 export default function WizardStepSleep({

@@ -57,8 +57,8 @@ export const EntryMapper = {
   toEntityInput(input: CheckInCreateInput): CheckInEntityCreateInput {
     return {
       user_id: input.userId,
-      sleep_hours: input.sleepHours,
-      sleep_rating: input.sleepRating,
+      sleep_hours: input.sleepHours ?? null,
+      sleep_rating: input.sleepRating ?? null,
       did_walk: input.didWalk ?? null,
       did_workout: input.didWorkout ?? null,
       did_reflection: input.didReflection ?? null,
