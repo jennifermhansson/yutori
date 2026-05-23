@@ -1,44 +1,68 @@
-import { Button, Text } from "@mantine/core";
+import { Button, Stack, Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
-import { Icons } from "./iconsLibrary";
 
 type Props = {
-  disabled?: boolean;
-  onConfirm: () => void;
-  onCancel?: () => void;
+  onClose: () => void;
+  onRegister: () => void;
 };
 
-export default function DeleteModal({ disabled, onConfirm, onCancel }: Props) {
-  const openDeleteModal = () =>
-    modals.openConfirmModal({
-      title: "Delete daily-check-in",
-      centered: true,
-      children: (
-        <Text size="sm">
-          Are you sure you want to delete your daily check in? This action will
-          permantly delete the entry.
-        </Text>
-      ),
-      labels: { confirm: "Delete", cancel: "Cancel" },
-      confirmProps: { color: "red" },
-      onCancel,
-      onConfirm,
-    });
+export function openDeleteModal({
+  onConfirm,
+  isDeleting = false,
+}: {
+  onConfirm: () => void;
+  isDeleting?: boolean;
+}) {
+  modals.openConfirmModal({
+    title: "Delete daily-check-in",
+    centered: true,
+    children: (
+      <Text size="sm">
+        Are you sure you want to delete your daily check in? This action will
+        permanently delete the entry.
+      </Text>
+    ),
+    labels: {
+      confirm: "Delete",
+      cancel: "Cancel",
+    },
+    confirmProps: {
+      color: "red",
+      loading: isDeleting,
+      disabled: isDeleting,
+    },
+    cancelProps: {
+      disabled: isDeleting,
+    },
+    onConfirm,
+  });
+}
 
-  return (
-    <Button
-      onClick={openDeleteModal}
-      styles={{
-        root: {
-          backgroundColor: "var(--color-focus)",
-          color: "var(--color-inverted)",
-          paddingInline: 10,
-          height: 42,
-        },
-      }}
-      disabled={disabled}
-    >
-      <Icons.delete />
-    </Button>
-  );
+export function openDailyCheckInPromptModal({ onClose, onRegister }: Props) {
+  modals.open({
+    centered: true,
+    size: "xs",
+    withCloseButton: true,
+    onClose,
+    children: (
+      <Stack
+        align="center"
+        gap="md"
+        p="sm"
+      >
+        <Text ta="center">
+          You haven't created <br />a check-in for today!
+        </Text>
+
+        <Button
+          onClick={() => {
+            onRegister();
+            modals.closeAll();
+          }}
+        >
+          Register your day
+        </Button>
+      </Stack>
+    ),
+  });
 }
