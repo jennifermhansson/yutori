@@ -20,7 +20,8 @@ import {
   ErrorMessage,
   InvalidSleep,
 } from "../../../components/ui/NotificationSystem";
-import DeleteModal from "../../../components/ui/ModalsManager";
+import { openDeleteModal } from "../../../components/ui/ModalsManager";
+import { Icons } from "../../../components/ui/iconsLibrary";
 
 type Props = {
   accessToken: string;
@@ -186,10 +187,19 @@ export default function DailyCheckInForm({
         ) : null}
 
         {mode === "edit" && onDelete && (
-          <DeleteModal
+          <button
+            type="button"
             disabled={isDeleting}
-            onConfirm={onDelete}
-          />
+            onClick={() =>
+              openDeleteModal({
+                onConfirm: onDelete,
+                isDeleting,
+              })
+            }
+            className="bg-[var(--color-focus)] text-[var(--color-inverted)] rounded-lg border px-4 py-2 font-semibold disabled:opacity-50"
+          >
+            <Icons.delete />
+          </button>
         )}
       </div>
     </form>
