@@ -1,8 +1,8 @@
 import type { DailyCheckInData } from "../types/dailyCheckIn";
 
 export const initialDailyCheckInFormData: DailyCheckInData = {
-  sleepHours: 0,
-  sleepRating: 1,
+  sleepHours: null,
+  sleepRating: null,
   checkInDate: new Date().toISOString().split("T")[0],
 
   didWalk: null,
