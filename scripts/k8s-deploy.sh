@@ -38,3 +38,9 @@ envsubst '${POSTGRES_USER} ${POSTGRES_PWD} ${POSTGRES_DB}' \
 
 cd ..
 envsubst '${STACK_NAME} ${APP_HOST}' < ingress.yaml | kubectl apply -n "${KUBE_NS}" -f - 
+
+if [ "$CI_COMMIT_REF_NAME" = "$CI_DEFAULT_BRANCH" ]; then
+    envsubst '${STACK_NAME}' < servicemonitor.yaml | kubectl apply -n "${KUBE_NS}" -f -
+    envsubst '${STACK_NAME}' < prometheusrule.yaml | kubectl apply -n "${KUBE_NS}" -f -
+    envsubst '${STACK_NAME}' < grafana-dashboard.yaml | kubectl apply -n "${KUBE_NS}" -f -
+fi
