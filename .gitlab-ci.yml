@@ -4,6 +4,7 @@ stages:
   - test
   - build
   - deploy
+  - e2e
   - cleanup
 
 lint frontend:
@@ -184,6 +185,22 @@ deploy mr:
     REPLICAS: "1"
   script:
     - bash scripts/k8s-deploy.sh
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
+
+e2e frontend:
+  stage: e2e
+  needs: ["deploy mr"]
+  image: cypress/included:latest
+  variables:
+    CYPRESS_auth0_domain: $AUTH0_DOMAIN
+    CYPRESS_auth0_username: $CYPRESS_USERNAME
+    CYPRESS_auth0_password: $CYPRESS_PASSWORD
+    CYPRESS_BASE_URL: https://$CI_COMMIT_SHORT_SHA-yutori.cc.k3s.chas-lab.dev
+  script:
+    - cd frontend
+    - npm install
+    - npx cypress run --spec "cypress/e2e/home.cy.ts"
   rules:
     - if: $CI_MERGE_REQUEST_ID
 
