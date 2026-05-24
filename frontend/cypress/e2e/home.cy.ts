@@ -14,7 +14,7 @@ describe("Home page", () => {
   it("Logs in the user via Auth0 and navigates to the dashboard", () => {
     cy.env(["auth0_domain", "auth0_username", "auth0_password"]).then(
       ({ auth0_domain, auth0_username, auth0_password }) => {
-        cy.visit("http://localhost:5173");
+        cy.visit("/");
         cy.get("[data-cy='login-button']").click();
 
         cy.origin(
