@@ -80,6 +80,8 @@ unit test:
     - npm install @vitest/coverage-v8
     - npm run test:unit -- --coverage
   coverage: '/All files\s+\|\s+(\d+\.\d+)/'
+  rules:
+    - when: always
 
 build frontend:
   stage: build
