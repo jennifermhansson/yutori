@@ -76,6 +76,7 @@ unit test:
   script:
     - cd frontend
     - npm install
+    - npm install @vitest/coverage-v8
     - npm run test:unit -- --coverage
   coverage: '/Coverage: \d+\.\d+%/'
 
