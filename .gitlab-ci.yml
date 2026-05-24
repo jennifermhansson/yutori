@@ -191,7 +191,9 @@ deploy mr:
 e2e frontend:
   stage: e2e
   needs: ["deploy mr"]
-  image: cypress/included:latest
+  image:
+    name: cypress/included:latest
+    entrypoint: [""]
   variables:
     CYPRESS_auth0_domain: $AUTH0_DOMAIN
     CYPRESS_auth0_username: $CYPRESS_USERNAME
