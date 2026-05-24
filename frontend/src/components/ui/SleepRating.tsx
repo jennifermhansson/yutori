@@ -14,6 +14,7 @@ export default function SleepRating({ value, onChange }: Props) {
       </Text>
       <Rating
         size={32}
+        allowClear
         value={ratingValue}
         onChange={onChange}
         data-cy="sleep-rating"
