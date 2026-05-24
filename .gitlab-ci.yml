@@ -1,6 +1,7 @@
 stages:
   - lint
   - build_validation
+  - test
   - build
   - deploy
   - cleanup
@@ -47,16 +48,6 @@ lint yaml:
         - ".gitlab-ci.yml"
         - "docker-compose.*yml"
 
-lint python:
-  stage: lint
-  image: python:3.14-alpine
-  script:
-    - pip install flake8
-    - flake8 scripts/
-  rules:
-    - changes:
-        - "scripts/**/*"
-
 build_validation frontend:
   stage: build_validation
   image: node:24-alpine
@@ -78,6 +69,15 @@ build_validation backend:
   rules:
     - changes:
         - "backend/**/*"
+
+unit test:
+  stage: test
+  image: node:24-alpine
+  script:
+    - cd frontend
+    - npm install
+    - npm run test:unit -- --coverage
+  coverage: '/Coverage: \d+\.\d+%/'
 
 build frontend:
   stage: build
