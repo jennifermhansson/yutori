@@ -188,7 +188,7 @@ export default function DailyCheckInForm({
                 isDeleting,
               })
             }
-            className="bg-[var(--color-focus)] text-[var(--color-inverted)] rounded-lg border px-4 py-2 font-semibold disabled:opacity-50"
+            className="bg-(--color-focus) text-inverted rounded-lg border px-4 py-2 font-semibold disabled:opacity-50"
           >
             <Icons.delete />
           </button>
