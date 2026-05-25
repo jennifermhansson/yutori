@@ -1,5 +1,5 @@
-import type { DailyCheckInData } from "../types/dailyCheckIn";
-import { BOOLEAN_FIELD_GROUPS } from "../constants/dailyCheckInFields";
+import type { DailyCheckInData } from "../../daily-check-in/types/dailyCheckIn";
+import { BOOLEAN_FIELD_GROUPS } from "../../daily-check-in/constants/dailyCheckInFields";
 
 const BASE_VALUE = 100;
 

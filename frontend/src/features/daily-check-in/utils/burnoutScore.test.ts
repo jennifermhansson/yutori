@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { limitScore, calculateBurnoutScore } from "./burnoutScoreCalculator";
+import {
+  limitScore,
+  calculateBurnoutScore,
+} from "../../reports/utils/burnoutScoreCalculator.ts";
 import type { DailyCheckInData } from "../types/dailyCheckIn";
 
 const mockEntry = {
@@ -26,8 +29,8 @@ describe("limitScore", () => {
   });
 
   it("returns 0 if value is 0", () => {
-  expect(limitScore(0)).toBe(0);
-});
+    expect(limitScore(0)).toBe(0);
+  });
 });
 
 describe("calculateBurnoutScore", () => {
@@ -41,5 +44,4 @@ describe("calculateBurnoutScore", () => {
       { date: "2024-01-01", burnoutScore: expect.any(Number) },
     ]);
   });
-
 });

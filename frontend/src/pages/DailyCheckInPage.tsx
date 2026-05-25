@@ -16,7 +16,7 @@ import {
 } from "../features/daily-check-in/utils/dateFormatter";
 import { useDeleteDailyCheckIn } from "../features/daily-check-in/hooks/useDeleteDailyCheckIn";
 
-export default function DailyCheckIn() {
+export function DailyCheckIn() {
   const navigate = useNavigate();
   const { date: routeDate } = useParams();
   const queryClient = useQueryClient();

@@ -2,8 +2,8 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getBurnoutScore } from "../../../api/burnoutScore";
 import { calculateScoreFromEntry } from "../utils/burnoutScoreCalculator";
-import type { DailyCheckInData } from "../types/dailyCheckIn";
-import { getDateRange } from "../utils/dateFormatter";
+import type { DailyCheckInData } from "../../daily-check-in/types/dailyCheckIn";
+import { getDateRange } from "../../daily-check-in/utils/dateFormatter";
 
 type DailyCheckInWithScore = DailyCheckInData & {
   burnoutScore: number;

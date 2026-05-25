@@ -1,4 +1,4 @@
-import { MoodSwitchGroup } from "../../../components/ui/MoodSwitchGroup";
+import { MoodSwitchGroup } from "../../daily-check-in/components/MoodSwitchGroup";
 import type {
   DailyCheckInData,
   DailyCheckInBooleanField,

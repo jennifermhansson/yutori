@@ -1,6 +1,6 @@
 import { Paper, Group, Text, Stack, Box } from "@mantine/core";
 import { AreaChart } from "@mantine/charts";
-import { toChartDate, toDisplayDate } from "../utils/dateFormatter";
+import { toChartDate, toDisplayDate } from "../../daily-check-in/utils/dateFormatter";
 import type { BurnoutScorePoint } from "../types/burnoutScore";
 
 type Props = {

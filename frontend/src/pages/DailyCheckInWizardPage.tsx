@@ -10,14 +10,14 @@ import {
   normalizeDate,
 } from "../features/daily-check-in/utils/dateFormatter";
 
-export default function DailyCheckInWizardPage() {
+export function DailyCheckInWizardPage() {
   const navigate = useNavigate();
   const { date: routeDate } = useParams();
   const queryClient = useQueryClient();
   const { accessToken } = useAuthenticatedUser();
 
   const selectedDate = routeDate
-    ? normalizeDate(routeDate) ?? getTodayDateKey()
+    ? (normalizeDate(routeDate) ?? getTodayDateKey())
     : getTodayDateKey();
 
   if (!accessToken) {
