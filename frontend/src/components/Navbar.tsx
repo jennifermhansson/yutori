@@ -6,10 +6,14 @@ export const Navbar = () => {
   const { isAuthenticated } = useAuth0();
 
   const links = [
-    { to: "/dashboard", icon: Icons.Start },
-    { to: "/calendar", icon: Icons.Calendar },
-    { to: "/daily-check-in", icon: Icons.Edit },
-    { to: "/profile", icon: Icons.Profile },
+    { to: "/dashboard", icon: Icons.Start, dataCy: "dashboard-button" },
+    { to: "/calendar", icon: Icons.Calendar, dataCy: "calendar-button" },
+    {
+      to: "/daily-check-in",
+      icon: Icons.Edit,
+      dataCy: "daily-check-in-button",
+    },
+    { to: "/profile", icon: Icons.Profile, dataCy: "profile-button" },
   ];
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -22,13 +26,14 @@ export const Navbar = () => {
           className=" bg-primary mx-auto flex h-full w-full items-center justify-between gap-6 border-b-gray-50 p-4 sm:justify-center sm:gap-10"
           data-cy="navbar"
         >
-          {links.map(({ to, icon }) => {
+          {links.map(({ to, icon, dataCy }) => {
             const Icon = icon;
             return (
               <NavLink
                 key={to}
                 to={to}
                 className={navLinkClass}
+                data-cy={dataCy}
               >
                 {Icon && (
                   <Icon
