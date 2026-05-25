@@ -43,7 +43,7 @@ function App() {
             borderColor: "var(--color-base)",
           }}
         >
-          <Header user={user} />
+          <Header user={user} isAuthenticated={isAuthenticated} />
         </AppShell.Header>
 
         <AppShell.Main pt="var(--app-shell-header-height)">
@@ -63,8 +63,11 @@ function App() {
                   path="/daily-check-in/:date"
                   element={<DailyCheckIn />}
                 />
-                <Route path="/daily-check-in-wizard/:date?" element={<DailyCheckInWizardPage />} />
-          </Route>
+                <Route
+                  path="/daily-check-in-wizard/:date?"
+                  element={<DailyCheckInWizardPage />}
+                />
+              </Route>
             </Routes>
           </main>
 
