@@ -4,7 +4,7 @@ import bgImage from "../assets/start.jpg";
 const Home = () => {
   return (
     <div 
-      className="relative flex flex-col items-center justify-center w-full h-[100dvh] overflow-hidden bg-cover bg-center"
+      className="relative flex flex-col items-center justify-center w-full h-dvh overflow-hidden bg-cover bg-center"
       style={{ backgroundImage: `url(${bgImage})` }} data-cy="home-start-image"
     >
       <div className="absolute inset-0 bg-base opacity-50"></div>
