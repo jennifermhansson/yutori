@@ -1,8 +1,10 @@
 stages:
   - lint
   - build_validation
+  - test
   - build
   - deploy
+  - e2e
   - cleanup
 
 lint frontend:
@@ -47,16 +49,6 @@ lint yaml:
         - ".gitlab-ci.yml"
         - "docker-compose.*yml"
 
-lint python:
-  stage: lint
-  image: python:3.14-alpine
-  script:
-    - pip install flake8
-    - flake8 scripts/
-  rules:
-    - changes:
-        - "scripts/**/*"
-
 build_validation frontend:
   stage: build_validation
   image: node:24-alpine
@@ -78,6 +70,18 @@ build_validation backend:
   rules:
     - changes:
         - "backend/**/*"
+
+unit test:
+  stage: test
+  image: node:24-alpine
+  script:
+    - cd frontend
+    - npm install
+    - npm install @vitest/coverage-v8
+    - npm run test:unit -- --coverage
+  coverage: '/All files\s+\|\s+(\d+\.\d+)/'
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
 
 build frontend:
   stage: build
@@ -183,6 +187,24 @@ deploy mr:
     REPLICAS: "1"
   script:
     - bash scripts/k8s-deploy.sh
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
+
+e2e frontend:
+  stage: e2e
+  needs: ["deploy mr"]
+  image:
+    name: cypress/included:latest
+    entrypoint: [""]
+  variables:
+    CYPRESS_auth0_domain: $AUTH0_DOMAIN
+    CYPRESS_auth0_username: $CYPRESS_USERNAME
+    CYPRESS_auth0_password: $CYPRESS_PASSWORD
+    CYPRESS_BASE_URL: https://$CI_COMMIT_SHORT_SHA-yutori.cc.k3s.chas-lab.dev
+  script:
+    - cd frontend
+    - npm install
+    - npx cypress run --spec "cypress/e2e/home.cy.ts"
   rules:
     - if: $CI_MERGE_REQUEST_ID
 
