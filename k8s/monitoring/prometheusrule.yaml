@@ -1,0 +1,42 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: ${STACK_NAME}-backend
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: ${STACK_NAME}-backend.rules
+      rules:
+        - alert: BackendDown
+          expr: up{job="${STACK_NAME}-backend"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Backend is not feeling swell"
+            description: "Unable to scrape ${STACK_NAME}-backend"
+        - alert: HighEventLoopLag
+          expr: nodejs_eventloop_lag_seconds{job="${STACK_NAME}-backend"} > 0.5
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Event loop is lagging"
+            description: "Event loop lag over 0.5s for 2 minutes"
+        - alert: HighMemory
+          expr: process_resident_memory_bytes{job="${STACK_NAME}-backend"} > 157286400
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High memory usage"
+            description: "Memory usage surpassed 150MB for 5 minutes"
+        - alert: BackendPodDown
+          expr: sum(up{job="${STACK_NAME}-backend"}) < 3
+          for: 3m
+          labels:
+            severity: warning
+          annotations:
+            summary: "One or more backend pods is down"
+            description: "Less than 3 backend pods up for the last 3 minutes"
