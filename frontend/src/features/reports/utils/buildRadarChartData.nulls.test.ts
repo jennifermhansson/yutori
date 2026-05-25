@@ -1,6 +1,6 @@
 import { it, expect } from "vitest";
 import { buildRadarChartData } from "./buildRadarChartData";
-import type { DailyCheckInData } from "../types/dailyCheckIn";
+import type { DailyCheckInData } from "../../daily-check-in/types/dailyCheckIn";
 
 it("returns Sleep score 0 when sleepHours and sleepRating are null", () => {
   const entry = {

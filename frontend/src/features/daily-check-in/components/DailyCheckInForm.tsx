@@ -11,11 +11,11 @@ import type {
   DailyCheckInData,
   DailyCheckInPayload,
 } from "../types/dailyCheckIn";
-import { DateNavigator } from "./DateNavigator";
+import { DateNavigator } from "../../DateNavigator";
 import { getTodayDateKey } from "../utils/dateFormatter";
-import SleepHourSlider from "../../../components/ui/SleepHourSlider";
-import SleepRating from "../../../components/ui/SleepRating";
-import { MoodSwitchGroup } from "../../../components/ui/MoodSwitchGroup";
+import SleepHourSlider from "./SleepHourSlider";
+import SleepRating from "./SleepRating";
+import { MoodSwitchGroup } from "./MoodSwitchGroup";
 import { ErrorMessage } from "../../../components/ui/NotificationSystem";
 import { openDeleteModal } from "../../../components/ui/ModalsManager";
 import { Icons } from "../../../components/ui/iconsLibrary";

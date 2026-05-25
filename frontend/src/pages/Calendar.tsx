@@ -6,8 +6,8 @@ import {
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 import { useNavigate } from "react-router-dom";
 import { Loader } from "@mantine/core";
-import MonthlyCalendar from "../features/daily-check-in/components/MonthlyCalendar";
-import { useBurnoutScoreData } from "../features/daily-check-in/hooks/useBurnoutScoreData";
+import MonthlyCalendar from "../features/MonthlyCalendar";
+import { useBurnoutScoreData } from "../features/reports/hooks/useBurnoutScoreData";
 import { Icons } from "../components/ui/iconsLibrary";
 
 const CalendarPage = () => {

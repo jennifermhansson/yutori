@@ -4,7 +4,7 @@ import { useBurnoutScoreData } from "../hooks/useBurnoutScoreData";
 import { BurnoutRadarGraph } from "./BurnoutScoreGraph";
 import { rangeLabels, type DateRange } from "../types/burnoutScore";
 import { useNavigate } from "react-router-dom";
-import { getDateRange } from "../utils/dateFormatter";
+import { getDateRange } from "../../daily-check-in/utils/dateFormatter";
 
 type Props = {
   accessToken: string;

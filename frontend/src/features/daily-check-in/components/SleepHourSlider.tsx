@@ -1,5 +1,5 @@
 import { Box, Slider, Text } from "@mantine/core";
-import { Icons } from "./iconsLibrary";
+import { Icons } from "../../../components/ui/iconsLibrary";
 
 type Props = {
   value: number | null;

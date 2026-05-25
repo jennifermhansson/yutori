@@ -1,11 +1,11 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button, Loader, Stack, Text, SimpleGrid, Center } from "@mantine/core";
-import { calculateScoreFromEntry } from "../utils/burnoutScoreCalculator";
-import { useDailyCheckIn } from "../hooks/useDailyCheckIn";
+import { calculateScoreFromEntry } from "../utils/burnoutScoreCalculator"; 
+import { useDailyCheckIn } from "../../daily-check-in/hooks/useDailyCheckIn";
 import { BurnoutScoreSummary } from "./BurnoutScoreSummary";
 import { TodaySummaryRadarChart } from "./TodaySummaryRadarChart";
-import { getTodayDateKey } from "../utils/dateFormatter";
+import { getTodayDateKey } from "../../daily-check-in/utils/dateFormatter";
 
 type Props = {
   accessToken: string;

@@ -1,6 +1,6 @@
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
-import { HealthOverviewContainer } from "../features/daily-check-in/components/HealthOverviewContainer";
-import QuoteContainer from "../features/daily-check-in/components/QuoteContainer";
+import { HealthOverviewContainer } from "../features/reports/components/HealthOverviewContainer";
+import QuoteContainer from "../features/QuoteContainer";
 import { Loader } from "@mantine/core";
 
 import InsightsContainer from "../features/insights/components/InsightsContainer";

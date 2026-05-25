@@ -1,6 +1,6 @@
 import { it, expect } from "vitest";
 import { calculateBurnoutScore } from "./burnoutScoreCalculator";
-import type { DailyCheckInData } from "../types/dailyCheckIn";
+import type { DailyCheckInData } from "../../daily-check-in/types/dailyCheckIn";
 
 it("handles null sleep values in calculateBurnoutScore", () => {
   const entry = {

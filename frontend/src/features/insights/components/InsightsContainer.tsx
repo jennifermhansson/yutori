@@ -1,6 +1,6 @@
 import { Loader } from "@mantine/core";
 import { useAuthenticatedUser } from "../../../hooks/useAuthenticatedUser";
-import { useBurnoutScoreData } from "../../daily-check-in/hooks/useBurnoutScoreData";
+import { useBurnoutScoreData } from "../../reports/hooks/useBurnoutScoreData";
 import { InsightsList } from "./InsightsList";
 
 export default function InsightsContainer() {

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { getBurnoutScore } from "../../../api/burnoutScore";
-import { getDateRange, getTodayDateKey } from "../utils/dateFormatter";
+import { getDateRange, getTodayDateKey } from "../../daily-check-in/utils/dateFormatter";
 import { getDailyReportByDate } from "../../../api/dailyReport";
 
 export function usePrefetchBurnoutData(accessToken: string) {
