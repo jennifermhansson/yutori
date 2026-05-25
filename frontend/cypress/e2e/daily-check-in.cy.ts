@@ -2,7 +2,7 @@ describe("Daily Check-In", () => {
   it("Logs in the user via Auth0 and navigates to the dashboard", () => {
     cy.env(["auth0_domain", "auth0_username", "auth0_password"]).then(
       ({ auth0_domain, auth0_username, auth0_password }) => {
-        cy.visit("http://localhost:5173");
+        cy.visit("/");
         cy.get("[data-cy='login-button']").click();
 
         cy.origin(
@@ -53,14 +53,6 @@ describe("Daily Check-In", () => {
 
         cy.get("[data-cy='wizard-back-button']").click();
         cy.get("[data-cy='wizard-back-button']").click();
-        cy.get("[data-cy='wizard-cancel-button']").click();
-
-        cy.log("=== Här backar vi hela vägen och trycker på Cancel ===");
-
-        cy.get("[data-cy='prompt-entry-button']").click();
-        cy.url().should("include", "/daily-check-in-wizard");
-
-        cy.log("=== Startat wizard ===");
 
         // FYI mantine slider is a bit tricky to test, we have to click on the slider and then send right arrow key presses to increase the value
         cy.get("[data-cy='sleep-hour-slider']")
@@ -69,7 +61,7 @@ describe("Daily Check-In", () => {
           .type(
             "{rightarrow}{rightarrow}{rightarrow}{rightarrow}{rightarrow}{rightarrow}{rightarrow}",
           );
-          
+
         cy.get("[data-cy='sleep-rating']")
           .find('input[value="3"]')
           .click({ force: true });

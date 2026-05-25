@@ -9,7 +9,6 @@ import {
 import * as controller from "./controller";
 import { requireAuth } from "../../auth/requireAuthWithClaims";
 
-// TODO[epic=auth]: add preHandler `requireOwnAccount`
 export default async function dailyCheckInRoutes(
   fastifyServer: FastifyInstance,
   _options: FastifyPluginOptions,
