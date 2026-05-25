@@ -1,6 +1,6 @@
 describe("Home page", () => {
   it("Makes sure start elements are visible", () => {
-    cy.visit("http://localhost:5173");
+    cy.visit("/");
 
     cy.get("[data-cy='yutori-logo']").should("be.visible");
     cy.get("[data-cy='dark-mode-toggle']").should("be.visible");
