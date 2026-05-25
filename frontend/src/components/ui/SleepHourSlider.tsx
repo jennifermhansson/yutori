@@ -26,11 +26,12 @@ export default function SleepHourSlider({ value, onChange }: Props) {
         thumbSize={26}
         styles={{ thumb: { borderWidth: 2, padding: 3 } }}
         marks={[
+          { value: 0, label: "No entry" },
           { value: 2, label: "2h" },
           { value: 4, label: "4h" },
           { value: 6, label: "6h" },
           { value: 8, label: "8h" },
-          { value: 10, label: "10" },
+          { value: 10, label: "10h" },
         ]}
         data-cy="sleep-hour-slider"
       />

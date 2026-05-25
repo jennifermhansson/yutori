@@ -6,7 +6,6 @@ type Props = {
 };
 
 export default function SleepRating({ value, onChange }: Props) {
-  const ratingValue = value ?? undefined;
   return (
     <>
       <Text size="md" fw={500} mt="md" mb="md" className="text-center">
@@ -15,8 +14,8 @@ export default function SleepRating({ value, onChange }: Props) {
       <Rating
         size={32}
         allowClear
-        value={ratingValue}
-        onChange={onChange}
+        value={value ?? 0}
+        onChange={(nextValue) => onChange(nextValue === 0 ? null : nextValue)}
         data-cy="sleep-rating"
       />
     </>
