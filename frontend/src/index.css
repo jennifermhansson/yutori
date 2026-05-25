@@ -43,6 +43,7 @@
 
 :root {
   color-scheme: light;
+  scrollbar-gutter: stable;
 }
 
 [data-mantine-color-scheme="dark"] {
@@ -56,7 +57,6 @@
   /* Background colors */
   --color-base: #11140d;
   --color-surface: #1a1f15;
-  
 
   /* Border colors */
   --color-line: #445238;
@@ -89,7 +89,6 @@
   /* Background colors */
   --color-base: #11140d;
   --color-surface: #1a1f15;
-  
 
   /* Border colors */
   --color-line: #445238;
