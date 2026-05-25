@@ -6,7 +6,7 @@ metadata:
   labels:
     grafana_dashboard: "1"
 data:
-  dashboard.json: |
+  yutori-dashboard.json: |
     {
       "title": "14 Olives Backend",
       "uid": "14-olives-doe25-group-14",
