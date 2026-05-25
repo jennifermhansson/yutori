@@ -21,8 +21,8 @@
 export type CheckIn = {
   id: number;
   userId: number;
-  sleepHours: number;
-  sleepRating: number;
+  sleepHours: number | null;
+  sleepRating: number | null;
   didWalk: boolean | null;
   didWorkout: boolean | null;
   didReflection: boolean | null;
@@ -102,8 +102,8 @@ export type CheckInUpdateInput = CheckInUpdateRequest & {
 export type CheckInEntity = {
   id: number;
   user_id: number;
-  sleep_hours: number;
-  sleep_rating: number;
+  sleep_hours: number | null;
+  sleep_rating: number | null;
   did_walk: boolean | null;
   did_workout: boolean | null;
   did_reflection: boolean | null;

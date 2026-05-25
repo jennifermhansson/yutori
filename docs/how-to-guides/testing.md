@@ -68,6 +68,19 @@ Tests the burnout score calculation logic in `burnoutScoreCalculator.ts`.
 - Returns an empty array if input is null
 - Returns the correct date and a numeric burnout score for a valid entry
 
+### burnoutScore.nulls.test.ts
+
+Covers `calculateBurnoutScore` behaviour when `sleepHours` and `sleepRating` are missing or null:
+
+- Verifies the function accepts `sleepHours: null` and `sleepRating: null` without throwing.
+- Asserts the expected numeric `burnoutScore` for the all-null case (e.g. `0` when no boolean fields contribute).
+
+### buildRadarChartData.nulls.test.ts
+
+Covers the radar-chart mapping for missing sleep values:
+
+- Verifies that the `Sleep` metric is `0` when both `sleepHours` and `sleepRating` are `null`.
+
 ---
 
 ## E2E tests

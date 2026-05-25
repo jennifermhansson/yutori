@@ -45,11 +45,7 @@ export function openDailyCheckInPromptModal({ onClose, onRegister }: Props) {
     withCloseButton: true,
     onClose,
     children: (
-      <Stack
-        align="center"
-        gap="md"
-        p="sm"
-      >
+      <Stack align="center" gap="md" p="sm">
         <Text ta="center">
           You haven't created <br />a check-in for today!
         </Text>
@@ -59,6 +55,7 @@ export function openDailyCheckInPromptModal({ onClose, onRegister }: Props) {
             onRegister();
             modals.closeAll();
           }}
+          data-cy="prompt-entry-button"
         >
           Register your day
         </Button>
