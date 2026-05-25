@@ -11,8 +11,6 @@ type UseDailyCheckInProps = {
   date: string;
 };
 
-// Manages fetching and caching data and handle state for todays check-in
-
 export function useDailyCheckIn({ accessToken, date }: UseDailyCheckInProps) {
   const [viewMode, setViewMode] = useState<DailyCheckInViewMode>("view");
   const queryClient = useQueryClient();

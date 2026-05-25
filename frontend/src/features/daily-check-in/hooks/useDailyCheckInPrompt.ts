@@ -3,8 +3,6 @@ import { getTodayDateKey } from "../utils/dateFormatter";
 
 const DAILY_CHECK_IN_PROMPT_DISMISSED_KEY = "daily-check-in-prompt-dismissed";
 
-// Handles prompt visibility using localStorage
-
 export function useDailyCheckInPrompt() {
   const [isPromptDismissed, setIsPromptDismissed] = useState(() => {
     return (

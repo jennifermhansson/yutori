@@ -1,7 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { initialDailyCheckInFormData } from "../constants/initialFormData";
 import { BOOLEAN_FIELD_GROUPS } from "../constants/dailyCheckInFields";
-import { resolveSleepHours, type SleepInputMode } from "../utils/sleepHours";
 import {
   createCheckInByDate,
   updateCheckInByDate,
@@ -46,16 +45,11 @@ export default function DailyCheckInForm({
   const [formData, setFormData] = useState<DailyCheckInData>(
     initialData ?? initialDailyCheckInFormData,
   );
-  const [sleepMode, setSleepMode] = useState<SleepInputMode>("hours");
-  const [sleepFrom, setSleepFrom] = useState("");
-  const [sleepTo, setSleepTo] = useState("");
+
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     setFormData(initialData ?? initialDailyCheckInFormData);
-    setSleepMode("hours");
-    setSleepFrom("");
-    setSleepTo("");
   }, [date, initialData]);
 
   function updateBooleanField(field: DailyCheckInBooleanField, value: boolean) {
@@ -68,13 +62,6 @@ export default function DailyCheckInForm({
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    const sleepHours = resolveSleepHours(
-      sleepMode,
-      formData.sleepHours,
-      sleepFrom,
-      sleepTo,
-    );
-
     const booleanPayload = Object.fromEntries(
       BOOLEAN_FIELD_GROUPS.flatMap((group) =>
         group.fields
@@ -84,7 +71,7 @@ export default function DailyCheckInForm({
     ) as Partial<Record<DailyCheckInBooleanField, boolean>>;
 
     const payload: DailyCheckInPayload = {
-      sleepHours,
+      sleepHours: formData.sleepHours,
       sleepRating: formData.sleepRating,
       ...booleanPayload,
     };
@@ -129,7 +116,6 @@ export default function DailyCheckInForm({
         <SleepHourSlider
           value={formData.sleepHours}
           onChange={(value) => {
-            setSleepMode("hours");
             setFormData((prev) => ({
               ...prev,
               sleepHours: value,
