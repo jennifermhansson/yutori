@@ -2,18 +2,20 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Footer from "./components/Footer";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 import { useAuth0 } from "@auth0/auth0-react";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Dashboard from "./pages/Dashboard";
 import AuthSync from "./components/auth/AuthSync";
-import Profile from "./pages/Profile";
-import DailyCheckIn from "./pages/DailyCheckIn";
-import Calendar from "./pages/Calendar";
 import { AppShell, Loader } from "@mantine/core";
 import { Navbar } from "./components/Navbar";
 import Header from "./components/Header";
 import { useHeadroom } from "@mantine/hooks";
-import DailyCheckInWizardPage from "./pages/DailyCheckInWizardPage";
+import {
+  About,
+  Calendar,
+  DailyCheckIn,
+  DailyCheckInWizard,
+  Dashboard,
+  Home,
+  Profile,
+} from "./pages";
 
 function App() {
   const { isAuthenticated, isLoading, user } = useAuth0();
@@ -43,7 +45,7 @@ function App() {
             borderColor: "var(--color-base)",
           }}
         >
-          <Header user={user} />
+          <Header user={user} isAuthenticated={isAuthenticated} />
         </AppShell.Header>
 
         <AppShell.Main pt="var(--app-shell-header-height)">
@@ -63,8 +65,11 @@ function App() {
                   path="/daily-check-in/:date"
                   element={<DailyCheckIn />}
                 />
-                <Route path="/daily-check-in-wizard/:date?" element={<DailyCheckInWizardPage />} />
-          </Route>
+                <Route
+                  path="/daily-check-in-wizard/:date?"
+                  element={<DailyCheckInWizard />}
+                />
+              </Route>
             </Routes>
           </main>
 

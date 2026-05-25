@@ -1,5 +1,5 @@
 import dayjs from "dayjs";
-import { daysPerDateRange, type DateRange } from "../types/burnoutScore";
+import { daysPerDateRange, type DateRange } from "../../reports/types/burnoutScore";
 
 export const API_DATE_FORMAT = "YYYY-MM-DD";
 

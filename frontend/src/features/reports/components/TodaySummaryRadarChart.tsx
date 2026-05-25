@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { RadarChart } from "@mantine/charts";
-import type { DailyCheckInData } from "../types/dailyCheckIn";
+import type { DailyCheckInData } from "../../daily-check-in/types/dailyCheckIn";
 import { buildRadarChartData } from "../utils/buildRadarChartData";
 
 type Props = {

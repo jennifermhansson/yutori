@@ -1,8 +1,8 @@
 import { DatePicker } from "@mantine/dates";
 import { Indicator } from "@mantine/core";
 
-import { getTodayDateKey, toApiDate } from "../utils/dateFormatter";
-import { Icons } from "../../../components/ui/iconsLibrary";
+import { getTodayDateKey, toApiDate } from "./daily-check-in/utils/dateFormatter";
+import { Icons } from "../components/ui/iconsLibrary";
 
 type Props = {
   value: string;

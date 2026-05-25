@@ -19,6 +19,7 @@ function DarkMode() {
     <Menu position="bottom-end" shadow="md" withinPortal>
       <Menu.Target>
         <ActionIcon
+          size="xl"
           data-cy="dark-mode-toggle"
           variant="outline"
           color={dark ? "yellow" : "blue"}
@@ -26,9 +27,9 @@ function DarkMode() {
           aria-label="Change color scheme"
         >
           {dark ? (
-            <LightMode style={{ width: 18, height: 18 }} />
+            <LightMode style={{ width: "100%" }} />
           ) : (
-            <DarkModeIcon style={{ width: 18, height: 18 }} />
+            <DarkModeIcon style={{ width: "100%" }} />
           )}
         </ActionIcon>
       </Menu.Target>

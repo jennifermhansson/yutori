@@ -1,5 +1,5 @@
 import { Card, Group, Stack, Text, Title } from "@mantine/core";
-import { toDisplayDate } from "../utils/dateFormatter";
+import { toDisplayDate } from "../../daily-check-in/utils/dateFormatter";
 import type { BurnoutScorePoint } from "../types/burnoutScore";
 
 type Props = {

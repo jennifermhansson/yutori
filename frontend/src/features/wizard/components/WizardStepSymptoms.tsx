@@ -1,4 +1,4 @@
-import { SymptomsSwitchGroup } from "../../../components/ui/SymptomsSwitchGroup";
+import { SymptomsSwitchGroup } from "../../daily-check-in/components/SymptomsSwitchGroup";
 import type {
   DailyCheckInData,
   DailyCheckInBooleanField,

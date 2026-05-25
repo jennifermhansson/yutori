@@ -1,5 +1,5 @@
-import SleepHourSlider from "../../../components/ui/SleepHourSlider";
-import SleepRating from "../../../components/ui/SleepRating";
+import SleepHourSlider from "../../daily-check-in/components/SleepHourSlider";
+import SleepRating from "../../daily-check-in/components/SleepRating";
 
 type Props = {
   sleepHours: number | null;

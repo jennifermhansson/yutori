@@ -1,5 +1,5 @@
 import { Card, Stack, Text } from "@mantine/core";
-import { getRandomQuote } from "../../../api/quoteOfTheDay";
+import { getRandomQuote } from "../api/quoteOfTheDay";
 import { useMemo } from "react";
 
 export default function QuoteContainer() {

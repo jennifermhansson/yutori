@@ -1,12 +1,12 @@
 import { ActionIcon, Group, Popover, Stack, Text } from "@mantine/core";
 import { MiniCalendar } from "@mantine/dates";
-import { Icons } from "../../../components/ui/iconsLibrary";
+import { Icons } from "../components/ui/iconsLibrary";
 import {
   addDays,
   subtractDays,
   toApiDate,
   toDisplayDate,
-} from "../utils/dateFormatter";
+} from "./daily-check-in/utils/dateFormatter";
 
 type DateNavigatorProps = {
   date: string;
@@ -29,10 +29,7 @@ export function DateNavigator({
 
   return (
     <Stack gap="xs">
-      <Group
-        gap="sm"
-        align="center"
-      >
+      <Group gap="sm" align="center">
         <ActionIcon
           type="button"
           variant="outline"
@@ -43,18 +40,9 @@ export function DateNavigator({
           <Icons.ArrowLeft className="h-4 w-4" />
         </ActionIcon>
 
-        <Popover
-          position="bottom"
-          withArrow
-          shadow="md"
-        >
+        <Popover position="bottom" withArrow shadow="md">
           <Popover.Target>
-            <Text
-              fw={500}
-              miw={130}
-              ta="center"
-              style={{ cursor: "pointer" }}
-            >
+            <Text fw={500} miw={130} ta="center" style={{ cursor: "pointer" }}>
               {toDisplayDate(date)}
             </Text>
           </Popover.Target>

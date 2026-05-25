@@ -1,4 +1,4 @@
-import type { DailyCheckInData } from "../types/dailyCheckIn";
+import type { DailyCheckInData } from "../../daily-check-in/types/dailyCheckIn";
 
 export type RadarPoint = {
   metric: string;
