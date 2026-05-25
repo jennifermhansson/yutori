@@ -3,6 +3,7 @@ kind: ServiceMonitor
 metadata:
   name: ${STACK_NAME}-backend
   labels:
+    app: ${STACK_NAME}-backend
     release: monitoring
 spec:
   selector:
