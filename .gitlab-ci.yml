@@ -81,7 +81,7 @@ unit test:
     - npm run test:unit -- --coverage
   coverage: '/All files\s+\|\s+(\d+\.\d+)/'
   rules:
-    - when: always
+    - if: $CI_MERGE_REQUEST_ID
 
 build frontend:
   stage: build
