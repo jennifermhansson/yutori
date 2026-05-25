@@ -2,18 +2,20 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Footer from "./components/Footer";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 import { useAuth0 } from "@auth0/auth0-react";
-import Home from "./pages/HomePage";
-import About from "./pages/AboutPage";
-import Dashboard from "./pages/DashboardPage";
 import AuthSync from "./components/auth/AuthSync";
-import Profile from "./pages/Profile";
-import DailyCheckIn from "./pages/DailyCheckInPage";
-import Calendar from "./pages/CalendarPage";
 import { AppShell, Loader } from "@mantine/core";
 import { Navbar } from "./components/Navbar";
 import Header from "./components/Header";
 import { useHeadroom } from "@mantine/hooks";
-import DailyCheckInWizardPage from "./pages/DailyCheckInWizardPage";
+import {
+  About,
+  Calendar,
+  DailyCheckIn,
+  DailyCheckInWizard,
+  Dashboard,
+  Home,
+  Profile,
+} from "./pages";
 
 function App() {
   const { isAuthenticated, isLoading, user } = useAuth0();
@@ -65,7 +67,7 @@ function App() {
                 />
                 <Route
                   path="/daily-check-in-wizard/:date?"
-                  element={<DailyCheckInWizardPage />}
+                  element={<DailyCheckInWizard />}
                 />
               </Route>
             </Routes>

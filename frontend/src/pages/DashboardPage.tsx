@@ -6,7 +6,7 @@ import { Loader } from "@mantine/core";
 import InsightsContainer from "../features/insights/components/InsightsContainer";
 import CheckInPrompt from "../features/wizard/components/CheckInPrompt";
 
-export default function Dashboard() {
+export function Dashboard() {
   const { accessToken, isAuthenticated, isLoading } = useAuthenticatedUser();
 
   if (isLoading) return <Loader color="var(--color-focus)" />;

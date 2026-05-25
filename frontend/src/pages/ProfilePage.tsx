@@ -2,7 +2,7 @@ import LogoutButton from "../components/LogoutButton";
 import DarkMode from "../components/ui/DarkMode";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 
-const Profile = () => {
+export const Profile = () => {
   const { user } = useAuthenticatedUser();
   return (
     <div>

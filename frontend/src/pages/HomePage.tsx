@@ -4,7 +4,7 @@ import { Overlay } from "@mantine/core";
 import { useAuth0 } from "@auth0/auth0-react";
 import { useNavigate } from "react-router-dom";
 
-const Home = () => {
+export const Home = () => {
   const { isAuthenticated } = useAuth0();
   const navigate = useNavigate();
   return (
@@ -40,4 +40,3 @@ const Home = () => {
   );
 };
 
-export default Home;

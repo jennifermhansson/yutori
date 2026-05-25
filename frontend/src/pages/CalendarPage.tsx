@@ -10,7 +10,7 @@ import MonthlyCalendar from "../features/MonthlyCalendar";
 import { useBurnoutScoreData } from "../features/reports/hooks/useBurnoutScoreData";
 import { Icons } from "../components/ui/iconsLibrary";
 
-const CalendarPage = () => {
+export const Calendar = () => {
   const [selectedDate, setSelectedDate] = useState(getTodayDateKey());
   const { accessToken, isLoading, tokenError } = useAuthenticatedUser();
   const navigate = useNavigate();
@@ -58,5 +58,3 @@ const CalendarPage = () => {
     </div>
   );
 };
-
-export default CalendarPage;
