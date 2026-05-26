@@ -50,7 +50,6 @@ const { clientOrigin, port } = getServerConfig();
 
 await fastifyServer.register(fastifyAuth0Api, { domain, audience });
 
-// TODO: Review CORS and helmet settings for deployment compatibility.
 async function registerPlugins(clientOrigin: string) {
   await fastifyServer.register(fastifyCors, {
     origin: clientOrigin,
