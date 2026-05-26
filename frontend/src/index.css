@@ -40,29 +40,31 @@
   --button-border-color-hover: #9B4A08;
 
   /* navbar menu buttons */
-  --navbar-icon-color: #ffffff;
+  --navbar-icon-color: #000000;
   --navbar-button-bg: #F6E4C0;
   --navbar-button-border: #F6E4C0;
 
   /* navbar menu buttons hover */
-  --navbar-icon-color-hover: #ffffff;
+  --navbar-icon-color-hover: #000000;
   --navbar-button-bg-hover: #F8D99A;
   --navbar-button-border-hover: #F8D99A;
 
     /* navbar menu buttons active */
   --navbar-icon-color-active: #BC6C25;
   --navbar-button-bg-active: #F8D99A;
-  --navbar-button-border-active: #FAF7F2;
+  --navbar-button-border-active: #BC6C25;
 
 }
 
 :root {
   color-scheme: light;
   scrollbar-gutter: stable;
+  --mantine-color-body: var(--body-bg);
 }
 
 [data-mantine-color-scheme="dark"] {
   color-scheme: dark;
+  --mantine-color-body: var(--body-bg);
 
   /* text colors */
   --text-main-color: #ffffff;
@@ -113,19 +115,20 @@
     /* navbar menu buttons active */
   --navbar-icon-color-active: #B4C06F;
   --navbar-button-bg-active: #2e2e2e;
-  --navbar-button-border-active: #424242;
+  --navbar-button-border-active: #B4C06F;
 
 }
 
 
 
+body {
+  background-color: var(--body-bg);
+  color: var(--text-main-color);
+  width: 100%;
+  min-height: 100vh;
+}
+
 @layer base {
-  body {
-    background-color: var(--color-base);
-    color: var(--color-main);
-    width: 100%;
-    min-height: 100vh;
-  }
   /*   h1 {
     font-size: 26px;
     font-weight: bold;
