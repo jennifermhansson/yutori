@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: arial, system-ui, sans-serif;
+  --font-sans: arial, system-ui, sans-serif; /*
+  */
 
   /* Primary colors */
   --color-primary: #606c38;
