@@ -9,6 +9,7 @@ import { ColorSchemeScript, MantineProvider } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
 import { ModalsProvider } from "@mantine/modals";
 import "./index.css";
+import "../src/styles/mantine.css";
 
 import App from "./App.tsx";
 import { Auth0Provider } from "@auth0/auth0-react";

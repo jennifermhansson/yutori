@@ -9,7 +9,10 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { toChartDate, toDisplayDate } from "../../daily-check-in/utils/dateFormatter";
+import {
+  toChartDate,
+  toDisplayDate,
+} from "../../daily-check-in/utils/dateFormatter";
 import type { BurnoutScorePoint } from "../types/burnoutScore";
 
 const CHART_MARGIN_TOP = 8;
@@ -35,7 +38,13 @@ function ChartTooltip({ label, payload }: ChartTooltipProps) {
   if (!payload?.length || !label) return null;
 
   return (
-    <Paper withBorder shadow="md" radius="md" p="md" bg="white">
+    <Paper
+      withBorder
+      shadow="md"
+      radius="md"
+      p="md"
+      bg="white"
+    >
       <Stack gap="xs">
         <Text fw={700}>{toDisplayDate(label as string)}</Text>
 
@@ -57,7 +66,10 @@ function ChartTooltip({ label, payload }: ChartTooltipProps) {
               <Text size="sm">Score</Text>
             </Group>
 
-            <Text size="sm" fw={600}>
+            <Text
+              size="sm"
+              fw={600}
+            >
               {item.value}
             </Text>
           </Group>
@@ -105,12 +117,24 @@ export function BurnoutRadarGraph({ data }: Props) {
               x2={0}
               y2={plotBottom}
             >
-              <stop offset="0%" stopColor="#f18577" />
-              <stop offset="52%" stopColor="#e7c58b" />
-              <stop offset="100%" stopColor="rgba(215,220,150,0.42)" />
+              <stop
+                offset="0%"
+                stopColor="#BC6C25"
+              />
+              <stop
+                offset="52%"
+                stopColor="#e7c58b"
+              />
+              <stop
+                offset="100%"
+                stopColor="rgba(215,220,150,0.42)"
+              />
             </linearGradient>
           </defs>
-          <CartesianGrid vertical={false} strokeDasharray="3 3" />
+          <CartesianGrid
+            vertical={false}
+            strokeDasharray="3 3"
+          />
           <XAxis
             dataKey="date"
             tickFormatter={(value: string) => toChartDate(value)}
