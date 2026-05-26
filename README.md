@@ -122,3 +122,6 @@ Tips för en härlig resa tillsammans:
 * Hellre 10 små commits än 1 väldigt stor.
 * Kör 'git pull origin main' ofta i din branch för att hålla dig synkad.
 * .gitignore finns av en anledning. Använd den!
+
+
+For more information read the [documentation](./docs/)
