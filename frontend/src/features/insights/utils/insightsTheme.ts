@@ -2,30 +2,30 @@ import type { InsightsCategory } from "../types/insights";
 
 export const insightTheme = {
   sleep: {
-    icon: "var(--icon-sleep)",
+    icon: "var(--icon-color)",
   },
 
   health: {
-    icon: "var(--icon-health)",
+    icon: "var(--icon-color)",
   },
 
   stress: {
-    icon: "var(--icon-stress)",
+    icon: "var(--button-border-color-sec",
   },
 
   focus: {
-    icon: "var(--icon-focus)",
+    icon: "var(--navbar-button-bg-active)",
   },
 
   mindfulness: {
-    icon: "var(--icon-mindfulness)",
+    icon: "var(--navbar-button-bg-active)",
   },
 
   study: {
-    icon: "var(--icon-study)",
+    icon: "var(--button-bg-color)",
   },
   motivation: {
-    icon: "var(--icon-mindfulness)",
+    icon: "var(--button-bg-color)",
   },
 } satisfies Record<
   InsightsCategory,
