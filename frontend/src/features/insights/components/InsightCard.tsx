@@ -22,7 +22,7 @@ export function InsightCard({ insight }: Props) {
       <div
         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
         style={{
-          background: "var(--color-surface-secondary)",
+          background: "var(--card-bg)",
           color: theme.icon,
         }}
       >
@@ -33,7 +33,7 @@ export function InsightCard({ insight }: Props) {
         <div className="flex flex-wrap items-center gap-2">
           <h3
             className="font-semibold"
-            style={{ color: "var(--color-main)" }}
+            style={{ color: "var( --text-main-color)" }}
           >
             {insight.title}
           </h3>
@@ -43,8 +43,8 @@ export function InsightCard({ insight }: Props) {
               key={tag}
               className="rounded-full px-2 py-0.5 text-xs font-medium"
               style={{
-                background: "var(--color-primary)",
-                color: "var(--color-base)",
+                background: "var(--tags-bg-color)",
+                color: "var(--tags-bg-text)",
               }}
             >
               {tag}
@@ -54,7 +54,7 @@ export function InsightCard({ insight }: Props) {
 
         <p
           className="mt-1 text-sm leading-6"
-          style={{ color: "var(--color-text)" }}
+          style={{ color: "var(--text-main-color)" }}
         >
           {insight.description}
         </p>

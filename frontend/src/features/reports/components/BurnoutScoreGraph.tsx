@@ -46,7 +46,12 @@ function ChartTooltip({ label, payload }: ChartTooltipProps) {
       bg="white"
     >
       <Stack gap="xs">
-        <Text fw={700}>{toDisplayDate(label as string)}</Text>
+        <Text
+          fw={700}
+          c="black"
+        >
+          {toDisplayDate(label as string)}
+        </Text>
 
         {payload.slice(0, 1).map((item) => (
           <Group
@@ -63,12 +68,18 @@ function ChartTooltip({ label, payload }: ChartTooltipProps) {
                   backgroundColor: item.color ?? "#e7c58b",
                 }}
               />
-              <Text size="sm">Score</Text>
+              <Text
+                size="sm"
+                c="black"
+              >
+                Score
+              </Text>
             </Group>
 
             <Text
               size="sm"
               fw={600}
+              c="black"
             >
               {item.value}
             </Text>

@@ -11,7 +11,7 @@ export default function InsightsContainer() {
   if (isLoading) {
     return (
       <div className="flex h-75 items-center justify-center">
-        <Loader color="var(--color-focus)" />
+        <Loader color="var(--icon-color)" />
       </div>
     );
   }
