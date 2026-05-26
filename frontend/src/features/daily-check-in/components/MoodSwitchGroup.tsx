@@ -24,14 +24,22 @@ export function MoodSwitchGroup({ title, fields, formData, onChange }: Props) {
       align="center"
       className="w-full rounded-2xl border border-line bg-white p-6 shadow-sm shadow-black/5"
     >
-      <Title order={5} >
-        {title}
-      </Title>
+      <Title order={5}>{title}</Title>
 
-      <SimpleGrid cols={{ base: 2, sm: 3, md: 4 }} spacing="md">
+      <SimpleGrid
+        cols={{ base: 2, sm: 3, md: 4 }}
+        spacing="md"
+      >
         {fields.map((field) => (
-          <Stack key={field.name} align="center" gap={4}>
-            <Text size="sm" ta="center">
+          <Stack
+            key={field.name}
+            align="center"
+            gap={4}
+          >
+            <Text
+              size="sm"
+              ta="center"
+            >
               {field.emoji ?? ""} {field.label}
             </Text>
 
@@ -43,7 +51,12 @@ export function MoodSwitchGroup({ title, fields, formData, onChange }: Props) {
               }
               size="md"
               radius="xl"
-              color="indigo"
+              withThumbIndicator
+              classNames={{
+                input: "switch-input",
+                track: "switch-track",
+                thumb: "switch-thumb",
+              }}
             />
           </Stack>
         ))}
