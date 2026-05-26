@@ -1,45 +1,59 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: arial, system-ui, sans-serif; /*
-  */
 
-  /* Primary colors */
-  --color-primary: #606c38;
-  --color-primary-hover: #4b552b;
-  --color-secondary: #283618;
+    /* text colors */
+  --text-main-color: #000000;
+  --text-muted-color: #808080;
+  --text-accent-color: #9B4A08;
 
-  /* Background colors */
-  --color-base: #efefef;
-  --color-surface: #ffffff;
 
-  /* Border colors */
-  --color-line: #2b2e2e;
-  --color-focus: #bc6c25;
+ /* background colors */
+  --body-bg: #FAF7F2;
+  
+  --container-bg: #ffffff;
+  --container-border: #F7F4EC;
 
-  /*Text colors */
-  --color-main: #283618;
-  --color-muted: #6b7280;
-  --color-inverted: #fefae0;
+  --card-bg: #F7F4EC;
+  --card-border: #F7F4EC;
 
-  /* Status colors */
-  --color-success: #22c55e;
-  --color-error: #ef4444;
-  --color-warning: #f59e0b;
-  --color-info: #bc6c25;
-  /* Insight backgrounds */
-  /* Soft icon tones */
+  --header-bg-color: #F6E4C0;
+  --navbar-bg-color: #F6E4C0;
+  
+  
 
-  --icon-sleep: #bc6c25; /* focus/info */
-  --icon-health: #606c38; /* primary */
-  --icon-focus: #283618; /* secondary/main */
-  --icon-mindfulness: #7c8570; /* muted olive */
-  --icon-study: #8b6f47; /* warm earthy */
-  --icon-stress: #a3a380; /* soft sand */
-  --pill-color: #606c38;
+/*buttons */
 
-  /* Shadows */
-  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.06);
+  /* primary colors */
+  --button-text-color: #ffffff;
+  --button-bg-color: #BC6C25;
+  --button-border-color: #BC6C25;
+
+ /* secondary colors */
+  --button-text-color-sec: #BC6C25;
+  --button-bg-color-sec: #00ffffff;
+  --button-border-color-sec: #BC6C25;
+
+ /* hover colors */
+  --button-text-color-hover: #ffffff;
+  --button-bg-color-hover: #9B4A08;
+  --button-border-color-hover: #9B4A08;
+
+  /* navbar menu buttons */
+  --navbar-icon-color: #ffffff;
+  --navbar-button-bg: #F6E4C0;
+  --navbar-button-border: #F6E4C0;
+
+  /* navbar menu buttons hover */
+  --navbar-icon-color-hover: #ffffff;
+  --navbar-button-bg-hover: #F8D99A;
+  --navbar-button-border-hover: #F8D99A;
+
+    /* navbar menu buttons active */
+  --navbar-icon-color-active: #BC6C25;
+  --navbar-button-bg-active: #F8D99A;
+  --navbar-button-border-active: #FAF7F2;
+
 }
 
 :root {
@@ -50,62 +64,60 @@
 [data-mantine-color-scheme="dark"] {
   color-scheme: dark;
 
-  /* Primary colors */
-  --color-primary: #b4c06f;
-  --color-primary-hover: #cfd98a;
-  --color-secondary: #dde5c4;
+  /* text colors */
+  --text-main-color: #ffffff;
+  --text-muted-color: #8D8D8D;
+  --text-accent-color: #B4C06F;
 
-  /* Background colors */
-  --color-base: #11140d;
-  --color-surface: #1a1f15;
 
-  /* Border colors */
-  --color-line: #445238;
-  --color-focus: #d38a41;
+ /* background colors */
+  --body-bg: #242424;
+  
+  --container-bg: #1e1e1e;
+  --container-border: #2f2f2f;
 
-  /* Text colors */
-  --color-main: #f4f2e8;
-  --color-muted: #aab29b;
-  --color-inverted: #11140d;
+  --card-bg: #2e2e2e;
+  --card-border: ##424242;
 
-  /* Status colors */
-  --color-success: #57c97f;
-  --color-error: #f58b8b;
-  --color-warning: #f4c15f;
-  --color-info: #d38a41;
+  --header-bg-color: #1B1B1B;
+  --navbar-bg-color: #1B1B1B;
+
+
+/*buttons */
+
+  /* primary colors */
+  --button-text-color: #000000;
+  --button-bg-color: #B4C06F;
+  --button-border-color: #B4C06F;
+
+ /* secondary colors */
+  --button-text-color-sec: #B4C06F;
+  --button-bg-color-sec: #00000000;
+  --button-border-color-sec: #B4C06F;
+
+ /* hover colors */
+  --button-text-color-hover: #000000;
+  --button-bg-color-hover: #A9BB3F;
+  --button-border-color-hover: #A9BB3F;
+
+  /* navbar menu buttons */
+  --navbar-icon-color: #ffffff;
+  --navbar-button-bg: #1B1B1B;
+  --navbar-button-border: #1B1B1B;
+
+  /* navbar menu buttons hover */
+  --navbar-icon-color-hover: #ffffff;
+  --navbar-button-bg-hover: #2e2e2e;
+  --navbar-button-border-hover: #424242;
+
+    /* navbar menu buttons active */
+  --navbar-icon-color-active: #B4C06F;
+  --navbar-button-bg-active: #2e2e2e;
+  --navbar-button-border-active: #424242;
+
 }
 
-:root {
-  color-scheme: light;
-}
 
-[data-mantine-color-scheme="dark"] {
-  color-scheme: dark;
-
-  /* Primary colors */
-  --color-primary: #b4c06f;
-  --color-primary-hover: #cfd98a;
-  --color-secondary: #dde5c4;
-
-  /* Background colors */
-  --color-base: #11140d;
-  --color-surface: #1a1f15;
-
-  /* Border colors */
-  --color-line: #445238;
-  --color-focus: #d38a41;
-
-  /* Text colors */
-  --color-main: #f4f2e8;
-  --color-muted: #aab29b;
-  --color-inverted: #11140d;
-
-  /* Status colors */
-  --color-success: #57c97f;
-  --color-error: #f58b8b;
-  --color-warning: #f4c15f;
-  --color-info: #d38a41;
-}
 
 @layer base {
   body {
