@@ -1,30 +1,60 @@
-# User Schemas
+# Schemas
 
-Technical description of request/response schemas in the users module.
+This page summarizes the main database tables and API shapes. For exact validation rules, see `backend/src/modules/entries/schema.ts`.
 
-## Overview
+## Database (tables)
 
-Schemas define the expected structure and validation rules for user-related API endpoints.
+- **users**
+  - Purpose: authenticated user profile data.
+  - Key fields: `id`, `auth0_sub`, `username`, `email`, `created_at`, `updated_at`.
+  - Constraints: `auth0_sub`, `username`, and `email` are unique and required.
+  - Notes: `updated_at` is maintained by a database trigger.
 
-- Location: `backend/src/modules/users/schemas.ts`
-- Uses Fastify's schema validation for endpoints (create, update, get, delete).
-- Ensures request bodies and parameters conform to expected types and formats.
+- **daily_check_ins**
+  - Purpose: one daily check-in record per user.
+  - Key fields: `id`, `user_id`, `sleep_hours`, `sleep_rating`, boolean check fields, `check_in_date`, `created_at`, `updated_at`.
+  - Constraints: `user_id` references `users.id`; `sleep_hours` is `0–12`; `sleep_rating` is `1–5`; one record per user per day.
+  - Notes: `updated_at` is maintained by a database trigger.
 
-## Main Schemas
+## Relationship
 
-- `createUserSchema`: Requires `username` and `email` with validation for string length and email format.
-- `getUserByIdSchema`, `updateUserSchema`, `deleteUserSchema`: Validate parameters and request bodies for user operations.
+```mermaid
+erDiagram
+  USERS ||--o{ DAILY_CHECK_INS : has
+  USERS {
+    int id PK
+    string auth0_sub UK
+    string username UK
+    string email UK
+  }
+  DAILY_CHECK_INS {
+    int id PK
+    int user_id FK
+    date check_in_date
+  }
+```
 
-## Troubleshooting
+## API request/response schemas
 
-- If requests are rejected, check that the request matches the schema (required fields, types, formats).
-- Look for typos or missing properties in schema definitions.
+- Response envelope:
+  - Success: `{ "success": true, "data": ... }`
+  - Error: see [Error Response Format](../how-to-guides/error-handling.md#error-response-format)
 
-## FAQ
+- `User` response
+  - Fields: `id`, `username`, `email`.
 
-- **Why use schemas?**
-  To validate incoming data and provide clear API contracts.
+- Create / update user request
+  - Body: `username` (1–30 chars), `email` (valid email).
+  - `PATCH` accepts partial updates.
 
-## References
+- Daily check-in create / update
+  - Body:
+    - `checkInDate` (optional date string; the route date is the source of truth when present).
+    - `sleepHours` (`integer|null`, `0–12`).
+    - `sleepRating` (`integer|null`, `1–5`).
+    - Boolean check fields, each optional and strictly boolean.
+  - Validation: additional properties are rejected.
 
-- [Fastify Schema Validation](https://www.fastify.io/docs/latest/Reference/Validation-and-Serialization/)
+## Constraints & behavior
+
+- One check-in per user per day is enforced by the database.

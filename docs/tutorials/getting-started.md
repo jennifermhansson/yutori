@@ -1,17 +1,15 @@
 # Getting Started
 
+A short guide to run the project locally for the first time.
+
 ## Table of Contents
 - [Getting Started](#getting-started)
   - [Table of Contents](#table-of-contents)
   - [Prerequisites](#prerequisites)
-  - [Feature Details](#feature-details)
-    - [Cloning the Repository](#cloning-the-repository)
-    - [Running the Project](#running-the-project)
-    - [Git Workflow](#git-workflow)
-      - [Starting a new branch](#starting-a-new-branch)
-      - [Branch naming](#branch-naming)
-      - [Committing](#committing)
-      - [Pushing and opening a merge request](#pushing-and-opening-a-merge-request)
+  - [Clone the Repository](#clone-the-repository)
+  - [Local Setup](#local-setup)
+  - [Verify the App is running](#verify-the-app-is-running)
+  - [Stop the project](#stop-the-project)
   - [References](#references)
 
 ---
@@ -19,92 +17,64 @@
 ## Prerequisites
 
 - [Docker Desktop](https://docs.docker.com/desktop/) (Windows/macOS) or [Docker Engine](https://docs.docker.com/engine/) (Linux)
-- Access to the project repository
 - Git installed
+- Access to the repository
 
 ---
 
-## Feature Details
-
-### Cloning the Repository
+## Clone the Repository
 
 SSH:
+
 ```bash
 git clone git@git.chas-lab.dev:chas-challenge-2026/grupp-14/14-olives.git
 cd 14-olives
 ```
 
 HTTPS:
+
 ```bash
 git clone https://git.chas-lab.dev/chas-challenge-2026/grupp-14/14-olives.git
 cd 14-olives
 ```
-
 > SSH requires an SSH key added to your GitLab account.
 
----
 
-### Running the Project
+
+
+## Local Setup
+
+Docker Compose reads environment variables from the root `.env` file.
+
+1. Copy the example file:
 
 ```bash
 cp .env.example .env
+```
+
+2. Start the project:
+
+```bash
 docker compose up --build
+# add ’-d’ for detached
 ```
 
-The backend will be available at [http://localhost:3000](http://localhost:3000). See [Run in Docker](../how-to-guides/run-in-docker.md) for the full command reference.
+## Verify the App is running
 
----
+Open this URL after the containers start: http://localhost:5173 (frontend)
 
-### Git Workflow
 
-#### Starting a new branch
 
-Always sync with `main` before branching:
+## Stop the project
 
 ```bash
-git checkout main
-git pull origin main
-git checkout -b <branch-name>
+docker compose down
 ```
 
-#### Branch naming
-
-| Prefix | Use for |
-|---|---|
-| `feature/` | New functionality |
-| `fix/` | Bug fixes |
-| `chore/` | Maintenance |
-| `docs/` | Documentation |
-
-Example: `feature/user-auth`, `fix/login-crash`
-
-#### Committing
-
+To remove the database volume too:
 ```bash
-git add .
-git commit -m "type: short description"
+docker compose down -v
 ```
-
-| Prefix | Use for |
-|---|---|
-| `feat:` | New functionality |
-| `fix:` | Bug fixes |
-| `chore:` | Maintenance |
-| `docs:` | Documentation |
-
-Example: `feat: add user authentication`
-
-Prefer several small commits over one large one. Pull from `main` often to stay in sync.
-
-#### Pushing and opening a merge request
-
-```bash
-git push -u origin <branch-name>
-```
-
-Then open a merge request at the [repository](https://git.chas-lab.dev/chas-challenge-2026/grupp-14/14-olives), assign a reviewer, and merge once the pipeline is green and the code is approved.
-
----
 
 ## References
 
