@@ -22,7 +22,12 @@ export function MoodSwitchGroup({ title, fields, formData, onChange }: Props) {
     <Stack
       gap="sm"
       align="center"
-      className="w-full rounded-2xl border border-line bg-white p-6 shadow-sm shadow-black/5"
+      className="w-full border p-6 shadow-(--shadow-soft)"
+      style={{
+        background: "var(--container-bg)",
+        borderColor: "var(--container-border)",
+        borderRadius: "var(--container-border-radius)",
+      }}
     >
       <Title order={5}>{title}</Title>
 

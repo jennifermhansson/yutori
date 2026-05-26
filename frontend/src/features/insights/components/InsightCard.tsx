@@ -11,7 +11,14 @@ export function InsightCard({ insight }: Props) {
   const theme = insightTheme[insight.category];
 
   return (
-    <article className="flex gap-4 py-5">
+    <article
+      className="flex gap-4 p-4 border"
+      style={{
+        background: "var(--card-bg)",
+        borderColor: "var(--card-border)",
+        borderRadius: "var(--card-border-radius)",
+      }}
+    >
       <div
         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
         style={{

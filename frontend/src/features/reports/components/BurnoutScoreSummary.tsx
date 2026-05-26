@@ -9,7 +9,14 @@ export function BurnoutScoreSummary({ data }: Props) {
   const latestScore = data[0];
 
   return (
-    <Card withBorder>
+    <Card
+      withBorder
+      style={{
+        background: "var(--card-bg)",
+        borderColor: "var(--card-border)",
+        borderRadius: "var(--card-border-radius)",
+      }}
+    >
       <Stack gap="xs">
         <Title size={"0.8rem"}>Burnout Risk</Title>
         {latestScore ? (
