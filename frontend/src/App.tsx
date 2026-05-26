@@ -24,7 +24,7 @@ function App() {
   if (isLoading) {
     return (
       <div className="min-h-screen w-full flex items-center justify-center">
-        <Loader color="var(--color-focus)" />
+        <Loader color="var(--icon-color)" />
       </div>
     );
   }

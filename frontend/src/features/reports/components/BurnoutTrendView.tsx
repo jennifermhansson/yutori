@@ -54,8 +54,13 @@ export function BurnoutTrendView({ accessToken, range }: Props) {
 
   if (isLoading && filteredData.length === 0) {
     return (
-      <Stack w="100%" align="center" justify="center" h="350px">
-        <Loader />
+      <Stack
+        w="100%"
+        align="center"
+        justify="center"
+        h="350px"
+      >
+        <Loader color="var(--icon-color)" />{" "}
       </Stack>
     );
   }
