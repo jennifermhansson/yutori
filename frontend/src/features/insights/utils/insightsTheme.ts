@@ -14,11 +14,11 @@ export const insightTheme = {
   },
 
   focus: {
-    icon: "var(--navbar-button-bg-active)",
+    icon: "var(--tags-bg-color)",
   },
 
   mindfulness: {
-    icon: "var(--navbar-button-bg-active)",
+    icon: "var(---tags-bg-color)",
   },
 
   study: {

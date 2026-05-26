@@ -43,8 +43,8 @@ export function InsightCard({ insight }: Props) {
               key={tag}
               className="rounded-full px-2 py-0.5 text-xs font-medium"
               style={{
-                background: "var(--taps-bg-color-hover)",
-                color: "var(--text-accent-color)",
+                background: "var(--tags-bg-color)",
+                color: "var(--tags-bg-text)",
               }}
             >
               {tag}

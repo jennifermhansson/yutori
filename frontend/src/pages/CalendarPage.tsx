@@ -17,7 +17,7 @@ export const Calendar = () => {
   const { checkIns } = useBurnoutScoreData(accessToken ?? "");
   const checkInDates = checkIns.map((c) => toApiDate(c.checkInDate));
 
-  if (isLoading) return <Loader color="var(--color-primary)" />;
+  if (isLoading) return <Loader color="var(--icon-color)" />;
   if (tokenError) return <p>{tokenError}</p>;
 
   function handleDateChange(date: string) {
@@ -42,7 +42,10 @@ export const Calendar = () => {
             >
               Overview
             </h2>
-            <Icons.Calendar size={24} style={{ color: "var(--icon-health)" }} />
+            <Icons.Calendar
+              size={24}
+              style={{ color: "var(--icon-health)" }}
+            />
           </div>
 
           <p className="text-md text-center leading-7 text-muted">
