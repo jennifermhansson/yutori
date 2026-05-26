@@ -17,12 +17,12 @@ export function TodaySummaryRadarChart({ checkIn }: Props) {
       series={[
         {
           name: "score",
-          color: "var(--color-primary)",
+          color: "var(--button-border-color)",
           opacity: 0.35,
         },
       ]}
       withDots
-      gridColor="var(--color-primary)"
+      gridColor="var(--button-border-color)"
       radarChartProps={{
         margin: { right: 16, left: 16 },
       }}
@@ -30,7 +30,7 @@ export function TodaySummaryRadarChart({ checkIn }: Props) {
         tickSize: 1,
         tick: {
           fontSize: "0.45rem",
-          fill: "var(--color-primary)",
+          fill: "var(--button-border-color)",
         },
       }}
     />
