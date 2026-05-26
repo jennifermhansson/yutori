@@ -121,7 +121,7 @@ export function BurnoutRadarGraph({ data }: Props) {
             interval={0}
           />
           <YAxis
-            domain={[0, 120]}
+            domain={[0, 100]}
             tickLine={false}
             axisLine={false}
             tick={{ fontSize: 12, fill: "#4f4f4f" }}
