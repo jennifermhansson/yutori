@@ -29,8 +29,14 @@ export function DateNavigator({
 
   return (
     <Stack gap="xs">
-      <Group gap="sm" align="center">
+      <Group
+        gap="sm"
+        align="center"
+      >
         <ActionIcon
+          classNames={{
+            root: "action-icon",
+          }}
           type="button"
           variant="outline"
           size="lg"
@@ -40,9 +46,18 @@ export function DateNavigator({
           <Icons.ArrowLeft className="h-4 w-4" />
         </ActionIcon>
 
-        <Popover position="bottom" withArrow shadow="md">
+        <Popover
+          position="bottom"
+          withArrow
+          shadow="md"
+        >
           <Popover.Target>
-            <Text fw={500} miw={130} ta="center" style={{ cursor: "pointer" }}>
+            <Text
+              fw={500}
+              miw={130}
+              ta="center"
+              style={{ cursor: "pointer" }}
+            >
               {toDisplayDate(date)}
             </Text>
           </Popover.Target>
@@ -60,6 +75,9 @@ export function DateNavigator({
         </Popover>
 
         <ActionIcon
+          classNames={{
+            root: "action-icon",
+          }}
           type="button"
           variant="outline"
           size="lg"
