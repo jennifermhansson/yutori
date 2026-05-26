@@ -14,9 +14,15 @@ export function TodaySummaryRadarChart({ checkIn }: Props) {
     <RadarChart
       data={radarData}
       dataKey="metric"
-      series={[{ name: "score", color: "indigo.6", opacity: 0.35 }]}
+      series={[
+        {
+          name: "score",
+          color: "var(--button-border-color)",
+          opacity: 0.35,
+        },
+      ]}
       withDots
-      gridColor="var(--mantine-color-gray-3)"
+      gridColor="var(--button-border-color)"
       radarChartProps={{
         margin: { right: 16, left: 16 },
       }}
@@ -24,7 +30,7 @@ export function TodaySummaryRadarChart({ checkIn }: Props) {
         tickSize: 1,
         tick: {
           fontSize: "0.45rem",
-          fill: "var(--mantine-color-gray-9)",
+          fill: "var(--button-border-color)",
         },
       }}
     />

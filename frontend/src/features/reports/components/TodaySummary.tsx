@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import { Button, Loader, Stack, Text, SimpleGrid, Center } from "@mantine/core";
-import { calculateScoreFromEntry } from "../utils/burnoutScoreCalculator"; 
+import { Loader, Stack, Text, SimpleGrid, Center } from "@mantine/core";
+import { calculateScoreFromEntry } from "../utils/burnoutScoreCalculator";
 import { useDailyCheckIn } from "../../daily-check-in/hooks/useDailyCheckIn";
 import { BurnoutScoreSummary } from "./BurnoutScoreSummary";
 import { TodaySummaryRadarChart } from "./TodaySummaryRadarChart";
@@ -26,7 +26,12 @@ export function TodaySummary({ accessToken }: Props) {
 
   if (isLoading) {
     return (
-      <Stack w="100%" align="center" justify="center" h="350px">
+      <Stack
+        w="100%"
+        align="center"
+        justify="center"
+        h="350px"
+      >
         <Loader />
       </Stack>
     );
@@ -38,15 +43,22 @@ export function TodaySummary({ accessToken }: Props) {
         <Center>
           <Text c="dimmed">No entry created for today.</Text>
         </Center>
-        <Button onClick={() => navigate("/daily-check-in")} data-cy="create-entry-button">
+        <button
+          className="bg-primary m-5 p-5 rounded-2xl text-inverted cursor-pointer"
+          onClick={() => navigate("/daily-check-in")}
+          data-cy="create-entry-button"
+        >
           Create Today's Entry
-        </Button>
+        </button>
       </Stack>
     );
   }
 
   return (
-    <SimpleGrid cols={2} spacing="md">
+    <SimpleGrid
+      cols={2}
+      spacing="md"
+    >
       <BurnoutScoreSummary
         data={[
           {

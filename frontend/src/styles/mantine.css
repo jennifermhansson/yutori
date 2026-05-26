@@ -1,0 +1,83 @@
+.switch-track {
+  background-color: var(--card-bg) !important;
+  border-color: var(--button-border-color-sec) !important;
+
+  --switch-color: var(--button-bg-color);
+}
+
+.switch-thumb {
+  background-color: var(--container-bg) !important;
+  border-color: var(--button-border-color) !important;
+}
+
+.switch-input:checked + .switch-track {
+  background-color: var(--button-bg-color) !important;
+  border-color: var(--button-border-color) !important;
+
+  --switch-color: var(--button-bg-color);
+}
+
+.switch-input:checked + .switch-track .switch-thumb {
+  background-color: var(--button-text-color) !important;
+  border-color: var(--button-text-color) !important;
+}
+
+.slider-track {
+  background-color: var(--container-border) !important;
+}
+
+.slider-bar {
+  background-color: var(--button-bg-color) !important;
+}
+
+.slider-thumb {
+  background-color: var(--button-bg-color) !important;
+  border: 2px solid var(--button-border-color) !important;
+  color: var(--button-bg-color) !important;
+  padding: 3px;
+}
+
+.slider-mark {
+  background-color: var(--container-bg) !important;
+  border-color: var(--button-border-color-sec) !important;
+}
+
+.slider-mark-label {
+  color: var(--text-muted-color) !important;
+  font-size: 0.75rem;
+}
+
+.calendar-day[data-selected] {
+  background-color: var(--button-bg-color-hover) !important;
+  color: var(--button-text-color-hover) !important;
+}
+
+.calendar-day[data-today][data-highlight-today]:not(
+    [data-selected],
+    [data-in-range]
+  ) {
+  background-color: var(--container-bg) !important;
+  border: 1px solid var(--button-bg-color) !important;
+  color: var(--button-bg-color) !important;
+}
+
+.calendar-day .mantine-Indicator-indicator {
+  background-color: var(--text-accent-color) !important;
+  border-color: var(--container-bg) !important;
+  z-index: 2;
+}
+
+.action-icon {
+  background-color: var(--container-bg) !important;
+  border-color: var(--button-border-color-sec) !important;
+  color: var(--button-text-color-sec) !important;
+}
+
+.action-icon:hover {
+  background-color: var(--button-border-color-hover) !important;
+  color: var(--button-text-color-hover) !important;
+}
+
+.action-icon[data-disabled] {
+  opacity: 0.5;
+}
