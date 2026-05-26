@@ -9,8 +9,18 @@ type Props = {
 export default function SleepHourSlider({ value, onChange }: Props) {
   const sliderValue = value ?? undefined;
   return (
-    <Box w="100%" mt="md" pb="xl" className="mx-auto max-w-2xl">
-      <Text size="md" fw={500} mb="md" className="text-center">
+    <Box
+      w="100%"
+      mt="md"
+      pb="xl"
+      className="mx-auto max-w-2xl"
+    >
+      <Text
+        size="md"
+        fw={500}
+        mb="md"
+        className="text-center"
+      >
         How long was your sleep? <br />
       </Text>
 

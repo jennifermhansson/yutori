@@ -9,6 +9,7 @@ import { ColorSchemeScript, MantineProvider } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
 import { ModalsProvider } from "@mantine/modals";
 import "./index.css";
+import "../src/styles/mantine.css";
 
 import App from "./App.tsx";
 import { Auth0Provider } from "@auth0/auth0-react";
@@ -27,7 +28,7 @@ const queryClient = new QueryClient();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ColorSchemeScript defaultColorScheme="auto" />
+    <ColorSchemeScript defaultColorScheme="light" />
     <Auth0Provider
       domain={domain}
       clientId={clientId}
@@ -39,7 +40,7 @@ createRoot(document.getElementById("root")!).render(
       }}
     >
       <QueryClientProvider client={queryClient}>
-        <MantineProvider defaultColorScheme="auto">
+        <MantineProvider defaultColorScheme="light">
           <Notifications />
           <ModalsProvider>
             <App />
