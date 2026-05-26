@@ -1,5 +1,8 @@
 import dayjs from "dayjs";
-import { daysPerDateRange, type DateRange } from "../../reports/types/burnoutScore";
+import {
+  daysPerDateRange,
+  type DateRange,
+} from "../../reports/types/burnoutScore";
 
 export const API_DATE_FORMAT = "YYYY-MM-DD";
 
@@ -12,7 +15,18 @@ export function toDisplayDate(date: string | Date) {
 }
 
 export function toChartDate(date: string | Date) {
-  return dayjs(date).format("D MMM");
+  return dayjs(date).format("D/M");
+}
+
+export function formatTrailingRangeLabel(days: number): string {
+  const today = dayjs();
+  const start = today.subtract(days - 1, "day");
+
+  if (start.year() === today.year()) {
+    return `${start.format("MMM D")} – ${today.format("MMM D, YYYY")}`;
+  }
+
+  return `${start.format("MMM D, YYYY")} – ${today.format("MMM D, YYYY")}`;
 }
 
 export function getTodayDateKey() {
