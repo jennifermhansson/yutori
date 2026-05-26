@@ -28,7 +28,7 @@ const queryClient = new QueryClient();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ColorSchemeScript defaultColorScheme="auto" />
+    <ColorSchemeScript defaultColorScheme="light" />
     <Auth0Provider
       domain={domain}
       clientId={clientId}
