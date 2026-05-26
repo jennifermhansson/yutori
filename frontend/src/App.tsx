@@ -41,8 +41,9 @@ function App() {
         <AppShell.Header
           className="border-b shadow-(--shadow-soft)"
           style={{
-            background: "var(--color-surface)",
-            borderColor: "var(--color-base)",
+            background: "var(--header-bg-color)",
+            borderColor: "var(--header-bg-color)",
+            borderBottomWidth: "1px",
           }}
         >
           <Header user={user} isAuthenticated={isAuthenticated} />

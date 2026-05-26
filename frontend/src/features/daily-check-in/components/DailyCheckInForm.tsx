@@ -112,7 +112,14 @@ export default function DailyCheckInForm({
         </div>
       </div>
 
-      <div className="w-full rounded-2xl border border-line bg-white p-6 shadow-sm shadow-black/5">
+      <div
+        className="w-full border p-6 shadow-(--shadow-soft)"
+        style={{
+          background: "var(--container-bg)",
+          borderColor: "var(--container-border)",
+          borderRadius: "var(--container-border-radius)",
+        }}
+      >
         <SleepHourSlider
           value={formData.sleepHours}
           onChange={(value) => {
@@ -158,7 +165,7 @@ export default function DailyCheckInForm({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-lg border px-4 py-2 font-semibold"
+            className="btn-secondary"
           >
             Cancel
           </button>

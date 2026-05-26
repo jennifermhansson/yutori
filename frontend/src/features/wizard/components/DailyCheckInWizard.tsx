@@ -166,7 +166,7 @@ export default function DailyCheckInWizard({
               <button
                 type="button"
                 onClick={onCancel}
-                className="bg-muted text-inverted rounded-lg px-4 py-2 text-sm cursor-pointer"
+                className="btn-secondary text-sm"
                 data-cy="wizard-cancel-button"
               >
                 Cancel
