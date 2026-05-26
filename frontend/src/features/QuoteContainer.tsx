@@ -5,9 +5,26 @@ import { useMemo } from "react";
 export default function QuoteContainer() {
   const quote = useMemo(() => getRandomQuote(), []);
   return (
-    <Card withBorder w="100%">
-      <Stack w="100%" h="150px" align="center" justify="center">
-        <Text fs="italic" ta="center">
+    <Card
+      withBorder
+      w="100%"
+      style={{
+        background: "var(--container-bg)",
+        borderColor: "var(--container-border)",
+        borderRadius: "var(--container-border-radius)",
+        boxShadow: "var(--shadow-soft)",
+      }}
+    >
+      <Stack
+        w="100%"
+        h="150px"
+        align="center"
+        justify="center"
+      >
+        <Text
+          fs="italic"
+          ta="center"
+        >
           "{quote.text}"
         </Text>
         <Text fw={600} ta="center">

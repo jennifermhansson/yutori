@@ -28,10 +28,11 @@ export const Calendar = () => {
     <div>
       <div className="mx-auto mb-6 max-w-140 px-1">
         <div
-          className="flex flex-col gap-5 rounded-4xl border shadow-(--shadow-soft) bg-surface p-7"
+          className="flex flex-col gap-5 border shadow-(--shadow-soft) bg-surface p-7"
           style={{
-            background: "var(--color-surface)",
-            borderColor: "var(--color-base)",
+            background: "var(--container-bg)",
+            borderColor: "var(--container-border)",
+            borderRadius: "var(--container-border-radius)",
           }}
         >
           <div className="flex items-center justify-center gap-2">
