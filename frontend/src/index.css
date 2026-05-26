@@ -54,6 +54,21 @@
   --navbar-button-bg-active: #F8D99A;
   --navbar-button-border-active: #BC6C25;
 
+
+/* ===== app-wide tokens (theme-independent) ===== */
+
+  /* border radius */
+  --container-border-radius: 16px;
+  --card-border-radius: 8px;
+  --button-border-radius: 8px;
+
+  /* shadows */
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  /* transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+
 }
 
 :root {
@@ -73,16 +88,16 @@
 
 
  /* background colors */
-  --body-bg: #242424;
+  --body-bg: #343434;
   
-  --container-bg: #1e1e1e;
+  --container-bg: #1b1b1b;
   --container-border: #2f2f2f;
 
   --card-bg: #2e2e2e;
   --card-border: ##424242;
 
-  --header-bg-color: #1B1B1B;
-  --navbar-bg-color: #1B1B1B;
+  --header-bg-color: #121212;
+  --navbar-bg-color: #121212;
 
 
 /*buttons */
@@ -158,4 +173,12 @@ body {
   background-color: transparent !important;
   border: 1px solid var(--color-primary) !important;
   color: var(--color-main) !important;
+}
+
+/* Apply --button-border-radius to every button across the app.
+   Navbar buttons are <a> (NavLink) so they're naturally excluded;
+   :not(nav ...) keeps it that way if buttons are added there later. */
+button:not(nav button),
+.mantine-Button-root:not(nav .mantine-Button-root) {
+  border-radius: var(--button-border-radius);
 }

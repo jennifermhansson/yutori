@@ -30,10 +30,11 @@ export function InsightsList({ checkIns }: Props) {
       </div>
 
       <div
-        className="rounded-3xl border p-6 shadow-(--shadow-soft)"
+        className="border p-6 shadow-(--shadow-soft)"
         style={{
-          background: "var(--color-surface)",
-          borderColor: "var(--color-base)",
+          background: "var(--container-bg)",
+          borderColor: "var(--container-border)",
+          borderRadius: "var(--container-border-radius)",
         }}
       >
         <div className="divide-y divide-base">

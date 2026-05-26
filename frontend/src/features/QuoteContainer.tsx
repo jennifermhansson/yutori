@@ -21,6 +21,12 @@ export default function QuoteContainer() {
     <Card
       withBorder
       w="100%"
+      style={{
+        background: "var(--container-bg)",
+        borderColor: "var(--container-border)",
+        borderRadius: "var(--container-border-radius)",
+        boxShadow: "var(--shadow-soft)",
+      }}
     >
       <Stack
         w="100%"
