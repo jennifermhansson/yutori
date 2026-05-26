@@ -33,6 +33,7 @@ export function openDeleteModal({
     },
     cancelProps: {
       disabled: isDeleting,
+      className: "btn-secondary",
     },
     onConfirm,
   });

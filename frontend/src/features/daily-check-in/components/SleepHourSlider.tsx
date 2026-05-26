@@ -15,16 +15,30 @@ export default function SleepHourSlider({ value, onChange }: Props) {
       </Text>
 
       <Slider
-        thumbChildren={<Icons.Sleep size={16} />}
+        thumbChildren={
+          <Icons.Sleep size={16} style={{ color: "var(--decoration-stroke)" }} />
+        }
         min={0}
         max={12}
         step={1}
         value={sliderValue}
         onChange={onChange}
-        color="blue"
         size="md"
         thumbSize={26}
-        styles={{ thumb: { borderWidth: 2, padding: 3 } }}
+        styles={{
+          thumb: {
+            borderWidth: 2,
+            padding: 3,
+            borderColor: "var(--decoration-stroke)",
+            backgroundColor: "var(--container-bg)",
+          },
+          bar: { backgroundColor: "var(--decoration-stroke)" },
+          mark: {
+            borderColor: "var(--text-main-color)",
+            backgroundColor: "transparent",
+            borderWidth: 2,
+          },
+        }}
         marks={[
           { value: 0, label: "No entry" },
           { value: 2, label: "2h" },

@@ -31,7 +31,7 @@
 
  /* secondary colors */
   --button-text-color-sec: #BC6C25;
-  --button-bg-color-sec: #00ffffff;
+  --button-bg-color-sec: "trasparent";
   --button-border-color-sec: #BC6C25;
 
  /* hover colors */
@@ -54,8 +54,28 @@
   --navbar-button-bg-active: #F8D99A;
   --navbar-button-border-active: #BC6C25;
 
+   /* decoration strokes, labels, icons */
+
+   --decoration-stroke: #9B4A08;
+   --icon-color: #9B4A08;
+
+   /* taps */
+   --taps-bg-color: #F7F4EC;
+   --taps-border-color: #F6E4C0;
+   --taps-text-color: #000000;
+
+   --taps-bg-color-hover: #F6E4C0;
+   --taps-border-color-hover: #F6E4C0;
+   --taps-text-color-hover: #000000;
+
+   --taps-bg-color-checked: #9B4A08;
+   --taps-border-color-checked: #9B4A08;
+   --taps-text-color-checked: #ffffff;
+
 
 /* ===== app-wide tokens (theme-independent) ===== */
+
+
 
   /* border radius */
   --container-border-radius: 16px;
@@ -94,7 +114,7 @@
   --container-border: #2f2f2f;
 
   --card-bg: #2e2e2e;
-  --card-border: ##424242;
+  --card-border: #424242;
 
   --header-bg-color: #121212;
   --navbar-bg-color: #121212;
@@ -109,7 +129,7 @@
 
  /* secondary colors */
   --button-text-color-sec: #B4C06F;
-  --button-bg-color-sec: #00000000;
+  --button-bg-color-sec: "trasparent";
   --button-border-color-sec: #B4C06F;
 
  /* hover colors */
@@ -131,6 +151,10 @@
   --navbar-icon-color-active: #B4C06F;
   --navbar-button-bg-active: #2e2e2e;
   --navbar-button-border-active: #B4C06F;
+
+  /* decoration strokes, labels, icons */
+   --decoration-stroke: #FFD43B;
+   --icon-color: #FFD43B;
 
 }
 
@@ -175,10 +199,67 @@ body {
   color: var(--color-main) !important;
 }
 
-/* Apply --button-border-radius to every button across the app.
+/* Apply --button-* design tokens to every button across the app.
    Navbar buttons are <a> (NavLink) so they're naturally excluded;
    :not(nav ...) keeps it that way if buttons are added there later. */
 button:not(nav button),
 .mantine-Button-root:not(nav .mantine-Button-root) {
+  background-color: var(--button-bg-color);
+  color: var(--button-text-color);
+  border: 1px solid var(--button-border-color);
   border-radius: var(--button-border-radius);
+  font-weight: 700;
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+  transition: background-color var(--transition-base),
+              border-color var(--transition-base),
+              color var(--transition-base);
+}
+
+button:not(nav button):hover,
+.mantine-Button-root:not(nav .mantine-Button-root):hover {
+  background-color: var(--button-bg-color-hover);
+  color: var(--button-text-color-hover);
+  border-color: var(--button-border-color-hover);
+}
+
+/* Opt-in secondary style: add the `btn-secondary` class to a button. */
+button.btn-secondary:not(nav button),
+.mantine-Button-root.btn-secondary {
+  background-color: var(--button-bg-color-sec);
+  color: var(--button-text-color-sec);
+  border-color: var(--button-border-color-sec);
+}
+
+/* "Tap" pills — multi-select choice (label wraps a hidden checkbox). */
+.tap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--container-border);
+  border-radius: var(--button-border-radius);
+  background-color: transparent;
+  color: var(--text-main-color);
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--transition-base),
+              border-color var(--transition-base),
+              color var(--transition-base);
+}
+
+.tap:has(input:checked),
+.tap[data-active="true"] {
+  background-color: var(--taps-bg-color);
+  border-color: var(--taps-bg-color);
+}
+
+.tap-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
 }

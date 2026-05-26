@@ -37,7 +37,7 @@ export function InsightsList({ checkIns }: Props) {
           borderRadius: "var(--container-border-radius)",
         }}
       >
-        <div className="divide-y divide-base">
+        <div className="flex flex-col gap-3">
           {insights.map((insight) => (
             <InsightCard
               key={insight.id}
