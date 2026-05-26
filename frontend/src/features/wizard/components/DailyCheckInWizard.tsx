@@ -78,15 +78,9 @@ export default function DailyCheckInWizard({
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col items-center space-y-6">
-      <h2 className="text-center text-lg text-main">
-        Quick Check-in
-      </h2>
-
       <div className="w-full max-w-md rounded-2xl p-8 ">
         <div className="mb-6 flex items-center justify-between">
-          <span className="text-sm  text-main">
-            Step {currentStep} of 3
-          </span>
+          <span className="text-sm  text-main">Step {currentStep} of 3</span>
         </div>
 
         <div className="mb-8 min-h-200px">
@@ -94,7 +88,10 @@ export default function DailyCheckInWizard({
             <div>
               <h2 className="mb-6 text-lg font-bold">How did you sleep?</h2>
               <div className="flex justify-center m-10">
-                <Icons.Sleep size={150} color="grey" />
+                <Icons.Heart
+                  size={70}
+                  color="#F8D99A"
+                />
               </div>
               <WizardStepSleep
                 sleepHours={formData.sleepHours}
@@ -111,11 +108,17 @@ export default function DailyCheckInWizard({
 
           {currentStep === 2 && (
             <div>
-              <h2 className="mb-6 text-lg font-bold" data-cy="symptoms-title">
+              <h2
+                className="mb-6 text-lg font-bold"
+                data-cy="symptoms-title"
+              >
                 Any physical symptoms?
               </h2>
               <div className="flex justify-center m-10">
-                <Icons.Leaf size={150} color="grey" />
+                <Icons.Sprout
+                  size={70}
+                  color="#F8D99A"
+                />
               </div>
               <WizardStepSymptoms
                 values={formData}
@@ -126,11 +129,17 @@ export default function DailyCheckInWizard({
 
           {currentStep === 3 && (
             <div>
-              <h2 className="mb-6 text-lg font-bold" data-cy="mood-title">
+              <h2
+                className="mb-6 text-lg font-bold"
+                data-cy="mood-title"
+              >
                 How is your mood today?
               </h2>
               <div className="flex justify-center m-10">
-                <Icons.Rose size={150} color="grey" />
+                <Icons.Sun
+                  size={70}
+                  color="#F8D99A"
+                />
               </div>
               <WizardStepMood
                 formData={formData}
@@ -145,10 +154,11 @@ export default function DailyCheckInWizard({
             <button
               type="button"
               onClick={onEscape}
-              className=" cursor-pointer "
+              className="bg-[var(--navbar-button-bg-hover)] text-[var(--muted-text)] rounded-2xl p-1 flex items-center cursor-pointer"
               data-cy="wizard-advanced-form-button"
             >
-              Advanced form
+              Do advanced check-in
+              <Icons.ArrowRight size={20} />
             </button>
           </div>
           <div className="flex justify-between">
@@ -180,7 +190,7 @@ export default function DailyCheckInWizard({
                 onClick={handleFinish}
                 data-cy="wizard-finish-button"
               >
-                {isSubmitting ? "Saving..." : "Finish"}
+                {isSubmitting ? "Saving..." : "Done"}
               </button>
             ) : (
               <button
