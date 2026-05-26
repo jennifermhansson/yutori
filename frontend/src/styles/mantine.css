@@ -1,67 +1,81 @@
 .switch-track {
-  background-color: var(--color-base) !important;
-  border-color: var(--color-line) !important;
+  background-color: var(--card-bg) !important;
+  border-color: var(--button-border-color-sec) !important;
+
+  --switch-color: var(--button-bg-color);
 }
 
 .switch-thumb {
-  background-color: var(--color-inverted) !important;
-  border-color: var(--color-line) !important;
+  background-color: var(--container-bg) !important;
+  border-color: var(--button-border-color) !important;
 }
 
 .switch-input:checked + .switch-track {
-  background-color: var(--color-secondary) !important;
-  border-color: var(--color-primary) !important;
+  background-color: var(--button-bg-color) !important;
+  border-color: var(--button-border-color) !important;
 
-  --switch-color: var(--color-primary);
+  --switch-color: var(--button-bg-color);
+}
+
+.switch-input:checked + .switch-track .switch-thumb {
+  background-color: var(--button-text-color) !important;
+  border-color: var(--button-text-color) !important;
 }
 
 .slider-track {
-  background-color: var(--color-base) !important;
+  background-color: var(--container-border) !important;
 }
 
 .slider-bar {
-  background-color: var(--color-primary) !important;
+  background-color: var(--button-bg-color) !important;
 }
 
 .slider-thumb {
-  background-color: var(--color-surface) !important;
-  border: 2px solid var(--color-primary) !important;
-  color: var(--color-primary) !important;
+  background-color: var(--button-bg-color) !important;
+  border: 2px solid var(--button-border-color) !important;
+  color: var(--button-bg-color) !important;
   padding: 3px;
 }
 
 .slider-mark {
-  border-color: var(--color-line) !important;
-  background-color: var(--color-surface) !important;
+  background-color: var(--container-bg) !important;
+  border-color: var(--button-border-color-sec) !important;
 }
 
 .slider-mark-label {
-  color: var(--color-muted) !important;
+  color: var(--text-muted-color) !important;
   font-size: 0.75rem;
 }
 
 .calendar-day[data-selected] {
-  background-color: var(--color-primary) !important;
-  color: var(--color-inverted) !important;
+  background-color: var(--button-bg-color-hover) !important;
+  color: var(--button-text-color-hover) !important;
 }
 
 .calendar-day[data-today][data-highlight-today]:not(
     [data-selected],
     [data-in-range]
   ) {
-  background-color: transparent !important;
-  border: 1px solid var(--color-primary) !important;
-  color: var(--color-main) !important;
+  background-color: var(--container-bg) !important;
+  border: 1px solid var(--button-bg-color) !important;
+  color: var(--button-bg-color) !important;
+}
+
+.calendar-day .mantine-Indicator-indicator {
+  background-color: var(--text-accent-color) !important;
+  border-color: var(--container-bg) !important;
+  z-index: 2;
 }
 
 .action-icon {
-  background-color: var(--color-surface) !important;
-  border-color: var(--color-line) !important;
-  color: var(--color-main) !important;
+  background-color: var(--container-bg) !important;
+  border-color: var(--button-border-color-sec) !important;
+  color: var(--button-text-color-sec) !important;
 }
 
 .action-icon:hover {
-  background-color: var(--color-base) !important;
+  background-color: var(--button-border-color-hover) !important;
+  color: var(--button-text-color-hover) !important;
 }
 
 .action-icon[data-disabled] {

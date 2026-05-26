@@ -27,7 +27,7 @@ export function openDeleteModal({
       cancel: "Cancel",
     },
     confirmProps: {
-      color: "var(--color-primary)",
+      color: "var(--button-bg-color)",
       loading: isDeleting,
       disabled: isDeleting,
     },
@@ -55,7 +55,7 @@ export function openDailyCheckInPromptModal({ onClose, onRegister }: Props) {
         </Text>
 
         <button
-          className="bg-primary m-5 p-5 rounded-2xl text-inverted cursor-pointer"
+          className="bg-[var(--button-bg-color)] m-5 p-5 rounded-2xl text-[var(--button-text-color)] cursor-pointer"
           onClick={() => {
             onRegister();
             modals.closeAll();
