@@ -32,7 +32,7 @@ export function TodaySummary({ accessToken }: Props) {
         justify="center"
         h="350px"
       >
-        <Loader />
+        <Loader color="var(--icon-color)" />
       </Stack>
     );
   }

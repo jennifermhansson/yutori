@@ -6,7 +6,7 @@ export function SuccessMessage() {
     message: "Your daily check-in was succesfully saved🌟",
     autoClose: 3000,
     position: "top-center",
-    color: "var(--color-focus)",
+    color: "var(--icon-color)",
   });
 }
 
@@ -16,7 +16,7 @@ export function DeleteMessage() {
     message: "Your daily check-in was succesfully deleted👍",
     autoClose: 3000,
     position: "top-center",
-    color: "var(--color-focus)",
+    color: "var(--icon-color)",
   });
 }
 
@@ -26,6 +26,6 @@ export function ErrorMessage() {
     message: "Unknown error, please try again!",
     autoClose: 3000,
     position: "top-center",
-    color: "var(--color-focus)",
+    color: "var(--icon-color)",
   });
 }

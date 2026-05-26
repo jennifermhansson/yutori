@@ -23,7 +23,7 @@ export function DailyCheckInWizardPage() {
   if (!accessToken) {
     return (
       <div className="flex min-h-screen w-full items-center justify-center">
-        <Loader color="var(--color-focus)" />
+        <Loader color="var(--icon-color)" />
       </div>
     );
   }
