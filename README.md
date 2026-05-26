@@ -1,6 +1,31 @@
 # 14-olives
-Välkomna till projektet! 
-Andryan, Anna, Christoffer, Jennifer, Juri, Leo, Moises, Philip, Viktor
+
+**Välkomna till vårt projekt!**
+
+/ Andryan, Anna, Christoffer, Jennifer, Juri, Leo, Moises, Philip, Viktor
+
+---
+
+- [14-olives](#14-olives)
+  - [Komma igång](#komma-igång)
+    - [1. Klona repot](#1-klona-repot)
+    - [2. Installera Docker (Obligatoriskt!)](#2-installera-docker-obligatoriskt)
+        - [Windows/MacOS](#windowsmacos)
+        - [Linux](#linux)
+    - [3. Starta utvecklingsmiljön](#3-starta-utvecklingsmiljön)
+    - [Dokumentation](#dokumentation)
+    - [4. Stoppa utvecklingsmiljön](#4-stoppa-utvecklingsmiljön)
+    - [5. Rensa allt (tar bort databasdata)](#5-rensa-allt-tar-bort-databasdata)
+    - [6. Om Dockerfile eller docker-compose ändrats](#6-om-dockerfile-eller-docker-compose-ändrats)
+  - [Arbetsflöde](#arbetsflöde)
+    - [Branch-namngivning](#branch-namngivning)
+    - [Commit-meddelanden](#commit-meddelanden)
+    - [1. Skapa ny branch](#1-skapa-ny-branch)
+    - [2. Skriva kod](#2-skriva-kod)
+    - [3. Pusha din kod](#3-pusha-din-kod)
+    - [4. Skapa Merge Request](#4-skapa-merge-request)
+
+---
 
 ## Komma igång
 ### 1. Klona repot
@@ -42,6 +67,15 @@ docker compose logs -f frontend # se loggar för frontend
 - Backend:      http://localhost:3000
 - Frontend:     http://localhost:5173
 - PostgreSQL:   localhost:5432
+
+### Dokumentation
+
+För fler och mer detaljerade instruktioner, se dokumentationen i `docs`-mappen:
+
+- [Getting Started](docs/tutorials/getting-started.md)
+- [Run in Docker](docs/how-to-guides/run-in-docker.md)
+- [Configuration Reference](docs/reference/config.md)
+- [API Reference](docs/reference/api.md)
 
 ### 4. Stoppa utvecklingsmiljön
 ```bash
