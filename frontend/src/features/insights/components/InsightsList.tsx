@@ -15,18 +15,14 @@ export function InsightsList({ checkIns }: Props) {
   }
 
   return (
-    <section className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-2">
-          <h2 className="text-2xl font-semibold text-(--color-text)">
-            Insights
-          </h2>
+    <section className="flex flex-col gap-2">
+      <div className="flex items-center gap-2">
+        <h2 className="text-2xl font-semibold text-(--color-text)">Insights</h2>
 
-          <Icons.Insights
-            size={22}
-            style={{ color: "var(--color-primary)" }}
-          />
-        </div>
+        <Icons.Insights
+          size={22}
+          style={{ color: "var(--icon-color)" }}
+        />
       </div>
 
       <div
