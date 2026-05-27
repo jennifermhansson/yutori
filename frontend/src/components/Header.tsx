@@ -10,6 +10,15 @@ type Props = {
 };
 
 function Header({ user, isAuthenticated }: Props) {
+  function getBadgeName(user: AuthState["user"]) {
+    const name = user?.name;
+
+    if (!name || name.includes("@")) {
+      return user?.nickname ?? "User";
+    }
+
+    return name.split(" ")[0];
+  }
   return (
     <header className="h-(--app-shell-header-height) mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
       <Link
@@ -23,9 +32,7 @@ function Header({ user, isAuthenticated }: Props) {
 
       <div className="flex items-center gap-4">
         {isAuthenticated && (
-          <Badge color="var(--decoration-stroke)">
-            {user?.name?.split(" ")[0]}
-          </Badge>
+          <Badge color="var(--decoration-stroke)">{getBadgeName(user)}</Badge>
         )}
       </div>
     </header>
