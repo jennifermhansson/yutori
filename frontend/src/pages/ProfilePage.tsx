@@ -33,24 +33,24 @@ export const Profile = () => {
           </div>
 
           <div className="w-full max-w-md rounded-[var(--card-border-radius)] border border-[var(--container-border)] bg-[var(--container-bg)] p-6 text-left">
-            <div className="flex flex-col gap-4">
-              <div>
+            <div className="flex min-w-0 flex-col gap-4">
+              <div className="min-w-0">
                 <p className="text-sm font-medium text-[var(--text-muted-color)]">
                   Nickname
                 </p>
 
-                <p className="text-lg font-semibold text-[var(--text-main-color)]">
-                  {user?.nickname}
+                <p className="break-words text-lg font-semibold text-[var(--text-main-color)]">
+                  {user?.nickname || "No nickname"}
                 </p>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <p className="text-sm font-medium text-[var(--text-muted-color)]">
                   Email
                 </p>
 
-                <p className="text-lg font-semibold text-[var(--text-main-color)]">
-                  {user?.email}
+                <p className="break-words text-lg font-semibold text-[var(--text-main-color)]">
+                  {user?.email || "No email"}
                 </p>
               </div>
             </div>
