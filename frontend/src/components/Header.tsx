@@ -9,6 +9,7 @@ type Props = {
 };
 
 function Header({ user, isAuthenticated }: Props) {
+  const firstName = user?.name?.split(" ")[0];
   return (
     <>
       <header className="h-(--app-shell-header-height) flex items-center justify-between mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -21,7 +22,7 @@ function Header({ user, isAuthenticated }: Props) {
         <div className="flex items-center gap-4">
           {isAuthenticated && (
             <Badge color="var(--decoration-stroke)">
-              {user?.nickname ?? user?.name}
+              {user?.name?.split(" ")[0]}
             </Badge>
           )}
         </div>
