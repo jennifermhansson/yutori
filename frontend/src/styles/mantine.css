@@ -11,10 +11,10 @@
 }
 
 .switch-input:checked + .switch-track {
-  background-color: var(--button-bg-color) !important;
-  border-color: var(--button-border-color) !important;
+  background-color: var(--decoration-stroke) !important;
+  border-color: var(--decoration-stroke) !important;
 
-  --switch-color: var(--button-bg-color);
+  --switch-color: var(--decoration-stroke);
 }
 
 .switch-input:checked + .switch-track .switch-thumb {
