@@ -22,8 +22,8 @@ docker compose up
  
 - Frontend: http://localhost:5173
 - Backend: http://localhost:3000
-→ [docs/tutorials/getting-started.md](docs/tutorials/getting-started.md)
- 
+→ [docs/how-to-guides/run-in-docker.md](docs/how-to-guides/run-in-docker.md)
+
 ---
  
 ## Workflow
