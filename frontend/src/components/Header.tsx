@@ -9,7 +9,7 @@ type Props = {
 };
 
 function Header({ user, isAuthenticated }: Props) {
-  const firstName = user?.name?.split(" ")[0];
+  
   return (
     <>
       <header className="h-(--app-shell-header-height) flex items-center justify-between mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

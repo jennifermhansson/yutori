@@ -1,7 +1,10 @@
 import { DatePicker } from "@mantine/dates";
 import { Indicator } from "@mantine/core";
 
-import { getTodayDateKey, toApiDate } from "./daily-check-in/utils/dateFormatter";
+import {
+  getTodayDateKey,
+  toApiDate,
+} from "./daily-check-in/utils/dateFormatter";
 import { Icons } from "../components/ui/iconsLibrary";
 
 type Props = {
@@ -18,7 +21,7 @@ export default function MonthlyCalendar({
   const checkInDateSet = new Set(checkInDates);
 
   return (
-    <div className="flex mx-auto justify-center w-full max-w-90 px-3 sm:px-4">
+    <div className="mx-auto flex w-full max-w-90 justify-center px-3 sm:px-4">
       <DatePicker
         size="lg"
         value={value}
@@ -28,26 +31,55 @@ export default function MonthlyCalendar({
         nextIcon={<Icons.ArrowRight size={20} />}
         classNames={{
           calendarHeaderLevel:
-            "text-base font-semibold text-[var(--color-main)]",
+            "text-base font-semibold text-[var(--text-main-color)]",
+
           calendarHeaderControl:
-            "h-9 w-9 rounded-full hover:bg-[var(--color-base)]",
+            "h-9 w-9 rounded-full transition-colors hover:bg-[var(--button-bg-color)]",
 
           monthsListControl:
-            "text-base font-medium transition-colors hover:bg-[var(--color-base)]",
+            "text-base font-medium transition-colors hover:bg-[var(--button-bg-color)]",
 
           yearsListControl:
-            "text-base font-medium transition-colors hover:bg-[var(--color-base)]",
+            "text-base font-medium transition-colors hover:bg-[var(--button-bg-color)]",
 
-          day: "calendar-day rounded-full transition-colors hover:bg-[var(--color-base)]",
+          day: "calendar-day rounded-full transition-colors hover:bg-[var(--button-bg-color)]",
         }}
         styles={{
           datePickerRoot: {
-            "--mantine-primary-color-filled": "var(--color-primary)",
+            "--mantine-primary-color-filled": "var(--button-bg-color)",
             "--mantine-primary-color-filled-hover":
               "var(--color-primary-hover)",
             "--mantine-primary-color-contrast": "var(--color-inverted)",
             "--mantine-primary-color-light": "var(--color-base)",
           },
+
+          calendarHeaderLevel: {
+            color: "var(--text-main-color)",
+            fontWeight: 600,
+          },
+
+          calendarHeaderControl: {
+            color: "var(--text-main-color)",
+          },
+
+          weekday: {
+            color: "var(--text-muted-color)",
+            fontWeight: 600,
+            fontSize: "0.85rem",
+          },
+
+          monthCell: {
+            padding: "0.2rem",
+          },
+
+          day: {
+            width: 44,
+            height: 44,
+            fontSize: "1rem",
+            color: "var(--text-main-color)",
+            borderRadius: "9999px",
+          },
+
           monthsList: {
             borderCollapse: "separate",
             borderSpacing: "18px 14px",
@@ -57,7 +89,8 @@ export default function MonthlyCalendar({
             width: 64,
             height: 48,
             borderRadius: 12,
-            backgroundColor: "var(--pill-color)",
+            backgroundColor: "transparent",
+            color: "var(--text-main-color)",
           },
 
           yearsList: {
@@ -70,13 +103,7 @@ export default function MonthlyCalendar({
             height: 48,
             borderRadius: 12,
             backgroundColor: "var(--pill-color)",
-          },
-
-          day: {
-            width: 44,
-            height: 44,
-            fontSize: "1rem",
-            color: "var(--color-muted<)",
+            color: "var(--text-main-color)",
           },
         }}
         onChange={(date) => {
