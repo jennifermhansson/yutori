@@ -1,7 +1,7 @@
 # Yutori — by 14 Olives
  
-[![pipeline status](https://git.chas-lab.dev/chas-challenge-2026/grupp-14/14-olives/badges/main/pipeline.svg)](https://git.chas-lab.dev/chas-challenge-2026/grupp-14/14-olives/-/commits/main)
-[![coverage report](https://git.chas-lab.dev/chas-challenge-2026/grupp-14/14-olives/badges/main/coverage.svg)](https://git.chas-lab.dev/chas-challenge-2026/grupp-14/14-olives/-/commits/main)
+[![pipeline status](https://git.chas-lab.dev/chas-challenge-2026/grupp-14/14-olives/badges/main/pipeline.svg)](https://git.chas-lab.dev/chas-challenge-2026/grupp-14/14-olives/-/pipelines)
+[![coverage report](https://git.chas-lab.dev/chas-challenge-2026/grupp-14/14-olives/badges/main/coverage.svg)](https://git.chas-lab.dev/chas-challenge-2026/grupp-14/14-olives/-/pipelines?ref=main)
  
 Yutori is a burnout tracking tool that helps monitor stress and wellbeing through daily check-ins.
  

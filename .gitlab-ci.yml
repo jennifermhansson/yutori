@@ -82,6 +82,7 @@ unit test:
   coverage: '/All files\s+\|\s+(\d+\.\d+)/'
   rules:
     - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
 
 build frontend:
   stage: build
