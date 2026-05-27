@@ -15,9 +15,16 @@ type Props = {
   fields: Field[];
   formData: DailyCheckInData;
   onChange: (field: DailyCheckInBooleanField, value: boolean) => void;
+  hotkeys?: Partial<Record<DailyCheckInBooleanField, string>>;
 };
 
-export function MoodSwitchGroup({ title, fields, formData, onChange }: Props) {
+export function MoodSwitchGroup({
+  title,
+  fields,
+  formData,
+  onChange,
+  hotkeys,
+}: Props) {
   return (
     <Stack
       gap="sm"
@@ -41,13 +48,23 @@ export function MoodSwitchGroup({ title, fields, formData, onChange }: Props) {
             align="center"
             gap={4}
           >
-            <Text
-              size="sm"
-              ta="center"
-            >
-              {field.emoji ?? ""} {field.label}
-            </Text>
+            {(() => {
+              const hotkey = hotkeys?.[field.name];
 
+              return (
+                <Text
+                  size="sm"
+                  ta="center"
+                >
+                  {field.emoji ?? ""} {field.label}
+                  {hotkey ? (
+                    <span className="ml-2 hidden rounded-md border border-line bg-background px-1.5 py-0.5 text-xs font-semibold uppercase text-muted lg:inline-block">
+                      {hotkey}
+                    </span>
+                  ) : null}
+                </Text>
+              );
+            })()}
             <Switch
               data-cy="mood-switch"
               checked={formData[field.name] === true}

@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { initialDailyCheckInFormData } from "../constants/initialFormData";
 import { BOOLEAN_FIELD_GROUPS } from "../constants/dailyCheckInFields";
 import {
@@ -18,6 +18,12 @@ import { MoodSwitchGroup } from "./MoodSwitchGroup";
 import { ErrorMessage } from "../../../components/ui/NotificationSystem";
 import { openDeleteModal } from "../../../components/ui/ModalsManager";
 import { Icons } from "../../../components/ui/iconsLibrary";
+import {
+  createAdvancedFormHotkeys,
+  isDesktopHotkeysEnabled,
+  normalizeHotkey,
+  shouldIgnoreHotkeyTarget,
+} from "../utils/advancedFormHotkeys";
 
 type Props = {
   accessToken: string;
@@ -47,6 +53,10 @@ export default function DailyCheckInForm({
   );
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const advancedFormHotkeys = useMemo(
+    () => createAdvancedFormHotkeys(BOOLEAN_FIELD_GROUPS),
+    [],
+  );
 
   useEffect(() => {
     setFormData(initialData ?? initialDailyCheckInFormData);
@@ -58,6 +68,32 @@ export default function DailyCheckInForm({
       [field]: value,
     }));
   }
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (!isDesktopHotkeysEnabled()) return;
+      if (event.defaultPrevented) return;
+      if (event.repeat) return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (shouldIgnoreHotkeyTarget(event.target)) return;
+
+      const normalizedKey = normalizeHotkey(event.key);
+      const targetField = advancedFormHotkeys.byKey.get(normalizedKey);
+      if (!targetField) return;
+
+      event.preventDefault();
+      setFormData((prev) => ({
+        ...prev,
+        [targetField]: prev[targetField] !== true,
+      }));
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [advancedFormHotkeys.byKey]);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -150,6 +186,7 @@ export default function DailyCheckInForm({
           fields={group.fields}
           formData={formData}
           onChange={updateBooleanField}
+          hotkeys={advancedFormHotkeys.byField}
         />
       ))}
       <div className="flex justify-center gap-3">
