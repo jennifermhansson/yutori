@@ -175,7 +175,7 @@ export default function DailyCheckInWizard({
               <button
                 type="button"
                 onClick={() => setCurrentStep((prev) => (prev - 1) as 1 | 2)}
-                className="bg-muted text-inverted rounded-lg px-4 py-2 text-sm cursor-pointer "
+                className="btn-secondary text-sm rounded-lg px-4 py-2 text-sm cursor-pointer "
                 data-cy="wizard-back-button"
               >
                 Back
