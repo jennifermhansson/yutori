@@ -81,3 +81,15 @@
 .action-icon[data-disabled] {
   opacity: 0.5;
 }
+
+.button-mode {
+  background: transparent;
+  color: var(--icon-color);
+  border-color: var(--icon-color);
+}
+
+.button-mode:hover {
+  background: transparent;
+  color: var(--icon-color);
+  border-color: var(--button-bg-color-hover);
+}
