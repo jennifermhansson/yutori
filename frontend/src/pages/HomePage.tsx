@@ -21,10 +21,13 @@ export const Home = () => {
         <div className="absolute inset-0 bg-base opacity-50"></div>
 
         <div className="relative z-10 flex flex-col items-center gap-4 text-main text-center p-6">
-          <h1 data-cy="home-heading" className="text-4xl font-bold">
+          <h1
+            data-cy="home-heading"
+            className="text-4xl font-bold"
+          >
             Welcome to Yutori
           </h1>
-          <p className="text-xs">A project by the 14 olives</p>
+          <p className="text-xs">A project by 14 olives</p>
           {!isAuthenticated && <LoginButton />}
           {isAuthenticated && (
             <button
@@ -39,4 +42,3 @@ export const Home = () => {
     </Overlay>
   );
 };
-
