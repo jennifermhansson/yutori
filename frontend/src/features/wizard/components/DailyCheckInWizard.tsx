@@ -90,7 +90,7 @@ export default function DailyCheckInWizard({
               <div className="flex justify-center m-10">
                 <Icons.Heart
                   size={70}
-                  color="#F8D99A"
+                  style={{ color: "var(--icon-color)" }}
                 />
               </div>
               <WizardStepSleep
@@ -117,7 +117,7 @@ export default function DailyCheckInWizard({
               <div className="flex justify-center m-10">
                 <Icons.Sprout
                   size={70}
-                  color="#F8D99A"
+                  color="#94892e"
                 />
               </div>
               <WizardStepSymptoms
@@ -138,7 +138,7 @@ export default function DailyCheckInWizard({
               <div className="flex justify-center m-10">
                 <Icons.Sun
                   size={70}
-                  color="#F8D99A"
+                  color="var-(--icon-color)"
                 />
               </div>
               <WizardStepMood
@@ -175,7 +175,7 @@ export default function DailyCheckInWizard({
               <button
                 type="button"
                 onClick={() => setCurrentStep((prev) => (prev - 1) as 1 | 2)}
-                className="bg-muted text-inverted rounded-lg px-4 py-2 text-sm cursor-pointer "
+                className="btn-secondary text-sm rounded-lg px-4 py-2 text-sm cursor-pointer "
                 data-cy="wizard-back-button"
               >
                 Back

@@ -6,26 +6,26 @@ export const insightTheme = {
   },
 
   health: {
-    icon: "var(--icon-color)",
+    icon: "var(--icon-color)",    
   },
 
   stress: {
-    icon: "var(--button-border-color-sec",
+   icon: "var(--icon-color)",
   },
 
   focus: {
-    icon: "var(--tags-bg-color)",
+    icon: "var(--icon-color)",
   },
 
   mindfulness: {
-    icon: "var(---tags-bg-color)",
+   icon: "var(--icon-color)",
   },
 
   study: {
-    icon: "var(--button-bg-color)",
+   icon: "var(--icon-color)",
   },
   motivation: {
-    icon: "var(--button-bg-color)",
+    icon: "var(--icon-color)",
   },
 } satisfies Record<
   InsightsCategory,

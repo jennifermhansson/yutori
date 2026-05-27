@@ -17,9 +17,16 @@ import {
   Profile,
 } from "./pages";
 
+const HEADER_REVEAL_SCROLL_DISTANCE = 500;
+const HEADER_TOP_VISIBLE_THRESHOLD = 80;
+
 function App() {
   const { isAuthenticated, isLoading, user } = useAuth0();
-  const { pinned } = useHeadroom();
+  const { scrollProgress } = useHeadroom({
+    fixedAt: HEADER_TOP_VISIBLE_THRESHOLD,
+    scrollDistance: HEADER_REVEAL_SCROLL_DISTANCE,
+  });
+  const isHeaderVisible = scrollProgress >= 1;
 
   if (isLoading) {
     return (
@@ -35,7 +42,7 @@ function App() {
 
       <AppShell
         withBorder={false}
-        header={{ height: 100, collapsed: !pinned, offset: true }}
+        header={{ height: 100, collapsed: !isHeaderVisible, offset: true }}
         footer={{ height: 75, offset: true }}
       >
         <AppShell.Header
@@ -46,22 +53,43 @@ function App() {
             borderBottomWidth: "1px",
           }}
         >
-          <Header user={user} isAuthenticated={isAuthenticated} />
+          <Header
+            user={user}
+            isAuthenticated={isAuthenticated}
+          />
         </AppShell.Header>
 
         <AppShell.Main pt="var(--app-shell-header-height)">
           <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
             <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/about" element={<About />} />
+              <Route
+                path="/"
+                element={<Home />}
+              />
+              <Route
+                path="/about"
+                element={<About />}
+              />
 
               <Route
                 element={<ProtectedRoute isAuthenticated={isAuthenticated} />}
               >
-                <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/profile" element={<Profile />} />
-                <Route path="/calendar" element={<Calendar />} />
-                <Route path="/daily-check-in" element={<DailyCheckIn />} />
+                <Route
+                  path="/dashboard"
+                  element={<Dashboard />}
+                />
+                <Route
+                  path="/profile"
+                  element={<Profile />}
+                />
+                <Route
+                  path="/calendar"
+                  element={<Calendar />}
+                />
+                <Route
+                  path="/daily-check-in"
+                  element={<DailyCheckIn />}
+                />
                 <Route
                   path="/daily-check-in/:date"
                   element={<DailyCheckIn />}
