@@ -6,7 +6,7 @@ export const insightTheme = {
   },
 
   health: {
-    icon: "var(--icon-color)",
+    icon: "var(--icon-color)",    
   },
 
   stress: {
