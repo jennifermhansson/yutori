@@ -32,7 +32,12 @@ function Header({ user, isAuthenticated }: Props) {
 
       <div className="flex items-center gap-4">
         {isAuthenticated && (
-          <Badge color="var(--decoration-stroke)">{getBadgeName(user)}</Badge>
+          <Badge
+            color="var(--decoration-stroke)"
+            className="max-w-[140px] truncate"
+          >
+            {getBadgeName(user)}
+          </Badge>
         )}
       </div>
     </header>
