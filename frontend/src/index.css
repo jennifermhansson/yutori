@@ -52,8 +52,9 @@
 
   /* decoration strokes, labels, icons */
 
-  --decoration-stroke: #9b4a08;
-  --icon-color: #9b4a08;
+  --decoration-stroke: #94892e;
+  --icon-color: #94892e;
+  --decoration-text-color: #fff;
 
   /* taps */
   --taps-bg-color: #f7f4ec;
@@ -68,8 +69,8 @@
   --taps-border-color-checked: #9b4a08;
   --taps-text-color-checked: #ffffff;
 
-  --tags-bg-color: #f6e4c0;
-  --tags-bg-text: #9b4a08;
+  --tags-bg-color: #94892e;
+  --tags-bg-text: #fff;
 
   /* ===== app-wide tokens (theme-independent) ===== */ /* border radius */
   --container-border-radius: 16px;
@@ -144,11 +145,12 @@
   --navbar-button-border-active: #b4c06f;
 
   /* decoration strokes, labels, icons */
-  --decoration-stroke: #ffd43b;
-  --icon-color: #ffd43b;
+  --decoration-stroke: #f4c931;
+  --icon-color: #f4c931;
+  --decoration-text-color: #000;
 
-  --tags-bg-color: #a9bb3f;
-  --tags-bg-text: #ffffff;
+  --tags-bg-color: #f4c931;
+  --tags-bg-text: #000;
 }
 
 body {

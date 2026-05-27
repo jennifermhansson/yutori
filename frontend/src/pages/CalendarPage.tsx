@@ -27,6 +27,22 @@ export const Calendar = () => {
   return (
     <div>
       <div className="mx-auto mb-6 max-w-140 px-1">
+        <div className="flex items-center justify-center gap-2">
+          <h2
+            className="text-3xl font-bold"
+            style={{ color: "var(--color-main)" }}
+          >
+            Calendar
+          </h2>
+          <Icons.Calendar
+            size={24}
+            style={{ color: "var(--icon-health)" }}
+          />
+        </div>
+        <p className="text-md text-center leading-7 text-muted mb-4">
+          Explore your past check-ins and notice moments of balance along the
+          way.
+        </p>
         <div
           className="flex flex-col gap-5 border shadow-(--shadow-soft) bg-surface p-7"
           style={{
@@ -35,23 +51,6 @@ export const Calendar = () => {
             borderRadius: "var(--container-border-radius)",
           }}
         >
-          <div className="flex items-center justify-center gap-2">
-            <h2
-              className="text-3xl font-bold"
-              style={{ color: "var(--color-main)" }}
-            >
-              Overview
-            </h2>
-            <Icons.Calendar
-              size={24}
-              style={{ color: "var(--icon-health)" }}
-            />
-          </div>
-
-          <p className="text-md text-center leading-7 text-muted">
-            Explore your past check-ins and notice moments of balance along the
-            way.
-          </p>
           <MonthlyCalendar
             value={selectedDate}
             onChange={handleDateChange}

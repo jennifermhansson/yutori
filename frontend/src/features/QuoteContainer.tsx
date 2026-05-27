@@ -23,11 +23,21 @@ export default function QuoteContainer() {
       >
         <Text
           fs="italic"
+          size="lg"
           ta="center"
+          style={{
+            color: "var(--main-color)",
+          }}
         >
           "{quote.text}"
         </Text>
-        <Text fw={600} ta="center">
+        <Text
+          fw={600}
+          ta="center"
+          style={{
+            color: "var(--text-muted-color)",
+          }}
+        >
           — {quote.author}
         </Text>
       </Stack>

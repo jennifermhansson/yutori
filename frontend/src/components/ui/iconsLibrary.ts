@@ -22,6 +22,7 @@ import {
   Moon,
   Trash2,
   HeartHandshake,
+  SquareChartGantt,
 } from "lucide-react";
 
 export const Icons = {
@@ -49,7 +50,8 @@ export const Icons = {
   Leaf,
   Rose,
   Delete: Trash2,
-  HeartHandshake
+  HeartHandshake,
+  Overview: SquareChartGantt,
 } as const;
 
 export const insightIconMap = {
