@@ -162,7 +162,7 @@ export function BurnoutRadarGraph({ data }: Props) {
             tick={{ fontSize: 12, fill: "#4f4f4f" }}
             width={44}
             label={{
-              value: "Burnout Score",
+              value: "Burnout Risk",
               angle: -90,
               position: "insideLeft",
               style: { fontSize: 12, fill: "#4f4f4f", textAnchor: "middle" },

@@ -1,3 +1,4 @@
+import { Avatar } from "@mantine/core";
 import LogoutButton from "../components/LogoutButton";
 import DarkMode from "../components/ui/DarkMode";
 import { Icons } from "../components/ui/iconsLibrary";
@@ -11,7 +12,14 @@ export const Profile = () => {
       <section className="rounded-[var(--container-border-radius)] border border-[var(--card-border)] bg-[var(--card-bg)] p-8 shadow-[var(--shadow-soft)]">
         <div className="flex flex-col items-center gap-6 text-center">
           <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[var(--container-bg)] text-[var(--icon-color)]">
-            <Icons.Profile size={40} />
+            {user?.picture ? (
+              <Avatar
+                src={user.picture}
+                size={80}
+              />
+            ) : (
+              <Icons.Profile size={40} />
+            )}
           </div>
 
           <div className="space-y-2">
